@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mastering Claude 3.5 Sonnet for Agentic Workflows | FlowStack AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#eceef0",
+                    "inverse-on-surface": "#eff1f3",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e6e8ea",
+                    "on-background": "#191c1e",
+                    "surface": "#f7f9fb",
+                    "tertiary-fixed-dim": "#d2bbff",
+                    "primary": "#000000",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#5a00c6",
+                    "secondary-fixed": "#dbe1ff",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "on-tertiary-container": "#9863ff",
+                    "inverse-surface": "#2d3133",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "on-primary-fixed-variant": "#474747",
+                    "secondary": "#0051d5",
+                    "outline": "#7e7576",
+                    "tertiary-container": "#25005a",
+                    "tertiary-fixed": "#eaddff",
+                    "surface-bright": "#f7f9fb",
+                    "on-surface-variant": "#45464d",
+                    "surface-variant": "#e0e3e5",
+                    "surface-dim": "#d8dadc",
+                    "on-surface": "#191c1e",
+                    "on-tertiary-fixed": "#25005a",
+                    "tertiary": "#000000",
+                    "on-secondary-fixed": "#00174b",
+                    "surface-tint": "#5e5e5e",
+                    "surface-container-low": "#f2f4f6",
+                    "outline-variant": "#c6c6cd",
+                    "secondary-container": "#346cef",
+                    "primary-container": "#1b1b1b",
+                    "error": "#ba1a1a",
+                    "background": "#f7f9fb",
+                    "on-primary-container": "#848484",
+                    "inverse-primary": "#c6c6c6",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#e2e2e2",
+                    "on-secondary-fixed-variant": "#003ea7",
+                    "on-primary-fixed": "#1b1b1b",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#fefcff",
+                    "surface-container-highest": "#e0e3e5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "container-max": "1280px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                    "label-xs": ["Geist"],
+                    "headline-xl": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-md": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "label-sm": ["Geist"]
+            },
+            "fontSize": {
+                    "label-xs": ["10px", {"lineHeight": "12px", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #0d1117; color: #e6edf3; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .progress-bar { width: 0%; transition: width 0.1s; }
+        ::-webkit-scrollbar { height: 4px; width: 4px; }
+        ::-webkit-scrollbar-thumb { background: #346cef; border-radius: 10px; }
+        .toc-collapsed { max-height: 0; overflow: hidden; }
+        .toc-expanded { max-height: 500px; }
+        .cinematic-navy { background-color: #0d1117; }
+        .architectural-border { border: 1px solid rgba(198, 202, 205, 0.1); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-md text-on-surface antialiased bg-inverse-surface">
+<!-- Sticky Top Bar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-inverse-surface/90 backdrop-blur-md border-b border-outline-variant/10 shadow-sm">
+<div class="flex justify-between items-center px-4 h-16">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">account_tree</span>
+<span class="font-headline-md text-headline-md font-bold tracking-tight text-on-primary">FlowStack AI</span>
+</div>
+<div class="flex gap-4">
+<button class="active:scale-95 transition-transform"><span class="material-symbols-outlined text-on-surface-variant">share</span></button>
+<button class="active:scale-95 transition-transform"><span class="material-symbols-outlined text-on-surface-variant">bookmark</span></button>
+</div>
+</div>
+<!-- Reading Progress Bar -->
+<div class="h-[2px] w-full bg-outline-variant/20">
+<div class="h-full bg-secondary shadow-[0_0_8px_rgba(0,81,213,0.5)] progress-bar" id="progress"></div>
+</div>
+</header>
+<main class="pt-20 pb-24 max-w-full overflow-x-hidden">
+<!-- Hero Section -->
+<section class="px-margin-mobile py-8 border-b border-outline-variant/10 bg-gradient-to-b from-inverse-surface to-transparent">
+<div class="flex gap-2 mb-4">
+<span class="px-2 py-0.5 bg-secondary/20 text-secondary font-label-sm text-label-sm rounded uppercase tracking-wider">Tutorial</span>
+<span class="px-2 py-0.5 bg-surface-container-highest/20 text-on-surface-variant font-label-sm text-label-sm rounded uppercase tracking-wider">12 Min Read</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-primary-fixed mb-4">Mastering Claude 3.5 Sonnet for Agentic Workflows</h1>
+<p class="text-on-surface-variant font-body-lg text-body-lg mb-6 leading-relaxed">Discover how to leverage Claude's advanced reasoning capabilities to build self-correcting, autonomous AI agents.</p>
+<div class="flex items-center gap-3 py-4 border-t border-outline-variant/10">
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden">
+<img alt="Author" class="w-full h-full object-cover" data-alt="A professional headshot of a senior software engineer with a neutral background, styled in high-contrast black and white photography. The lighting is soft but directional, highlighting professional expertise and a technical authority persona. The image is crisp, modern, and fits a high-end technical editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqR5FDNua8zADmwCu2FmuS9pZ0cAmIanJWoOYlhVLFsY1TvSDfy1EgtdDjcZN6MY-iTI8peNel9E56tmiG7wgfuIHAEkm9xnD32acfDp_yeKbuwzgQwRT1qvADXdf54RFBz2sCoOEpviS1XaqxwZB-NoB2xj3QJRO3sChS9rkeMKHaPN8B4vOiohA4nW3UWz1uORinKlyQ5mXLXSw6SkQpqvfoClzIw-QoKb2T4Wl0ezM_rLHn5Btilck6OjaxI_zXAOgUbyWKcTw"/>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-primary-fixed">By Marcus Sterling</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">Lead Automation Architect</p>
+</div>
+</div>
+</section>
+<!-- Collapsible Table of Contents -->
+<section class="mx-margin-mobile mt-6 p-4 architectural-border bg-surface-container-lowest/5 rounded-lg">
+<button class="flex justify-between items-center w-full text-on-primary-fixed" onclick="toggleToC()">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-widest">Table of Contents</span>
+<span class="material-symbols-outlined transition-transform" id="toc-icon">expand_more</span>
+</button>
+<nav class="toc-collapsed transition-all duration-300 ease-in-out" id="toc-content">
+<ul class="pt-4 space-y-3 font-body-md text-on-surface-variant">
+<li><a class="hover:text-secondary transition-colors block" href="#introduction">01. Understanding the Agentic Shift</a></li>
+<li><a class="hover:text-secondary transition-colors block" href="#prompt-engineering">02. Advanced Prompt Engineering for Logic</a></li>
+<li><a class="hover:text-secondary transition-colors block" href="#tool-use">03. Designing Tool Definition Schemas</a></li>
+<li><a class="hover:text-secondary transition-colors block" href="#error-handling">04. Self-Correction &amp; Loop Prevention</a></li>
+<li><a class="hover:text-secondary transition-colors block" href="#optimization">05. Token Management &amp; Performance</a></li>
+</ul>
+</nav>
+</section>
+<!-- Article Body -->
+<article class="px-margin-mobile py-8 font-body-md text-body-md leading-relaxed space-y-8 text-on-surface-variant">
+<p id="introduction">The evolution of Large Language Models (LLMs) has reached a critical juncture with the release of Claude 3.5 Sonnet. While previous models functioned primarily as sophisticated text generators, Claude 3.5 demonstrates an innate capacity for <strong class="text-on-primary-fixed">agentic reasoning</strong>—the ability to plan, execute tools, and verify outcomes without constant human intervention.</p>
+<div class="my-10 relative overflow-hidden architectural-border h-48 rounded-lg flex items-center justify-center bg-surface-container-lowest/10">
+
+<div class="relative z-10 text-center px-6">
+<p class="font-label-xs text-label-xs text-secondary uppercase tracking-[0.2em] mb-2">Visualizing Flow</p>
+<p class="font-headline-md text-headline-md text-on-primary font-bold">The Recursive Logic Loop</p>
+</div>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-primary-fixed pt-4" id="prompt-engineering">02. Advanced Prompt Engineering for Logic</h2>
+<p>To maximize Sonnet's performance, your prompts must move beyond simple instructions. Implementing a "Thinking Phase" block within your XML-structured prompts allows the model to map out its logic before generating any executable code or tool calls.</p>
+<!-- Code Block -->
+<div class="my-6 rounded-lg overflow-hidden architectural-border bg-primary-container">
+<div class="flex justify-between items-center px-4 py-2 bg-inverse-surface border-b border-outline-variant/10">
+<span class="font-label-xs text-label-xs text-on-surface-variant">system_prompt.xml</span>
+<button class="text-on-surface-variant hover:text-secondary"><span class="material-symbols-outlined text-[18px]">content_copy</span></button>
+</div>
+<div class="p-4 overflow-x-auto font-mono text-sm leading-6 whitespace-pre text-secondary-fixed"><code>&lt;system_prompt&gt;
+  &lt;instruction&gt;
+    Always use the &lt;thinking&gt; tag to evaluate 
+    the user request against available tools.
+  &lt;/instruction&gt;
+  &lt;constraints&gt;
+    - Be concise.
+    - Validate tool inputs.
+  &lt;/constraints&gt;
+&lt;/system_prompt&gt;</code></div>
+</div>
+<!-- Mobile Ad / Affiliate Box -->
+<aside class="p-6 my-10 bg-secondary/5 architectural-border rounded-lg border-l-4 border-l-secondary">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary text-3xl">terminal</span>
+<div>
+<p class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mb-1">Recommended Stack</p>
+<p class="font-headline-md text-headline-md text-on-primary-fixed mb-2">Build with LangChain</p>
+<p class="font-body-md text-body-md mb-4">Streamline your Claude integration with LangChain's orchestration layer. Highly recommended for production-grade agentic loops.</p>
+<a class="inline-flex items-center gap-2 font-label-sm text-label-sm font-bold text-secondary uppercase tracking-tighter active:scale-95 transition-transform" href="#">
+                            View API Pricing <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</aside>
+<h2 class="font-headline-md text-headline-md text-on-primary-fixed pt-4" id="tool-use">03. Designing Tool Definition Schemas</h2>
+<p>Sonnet is exceptionally sensitive to tool descriptions. A vague description often leads to "hallucinated" parameters. Ensure every JSON schema is strictly typed and includes clear examples of expected values.</p>
+<p>When an agent fails to execute a tool correctly, it’s rarely a lack of intelligence; it’s usually an ambiguity in the schema definition or a lack of specific constraints in the environment context.</p>
+<!-- Newsletter Signup Block -->
+<section class="mt-16 p-8 bg-surface-container-lowest/5 architectural-border rounded-xl text-center">
+<div class="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-6">
+<span class="material-symbols-outlined text-secondary text-3xl">mail</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-primary mb-2">Automate Your Intelligence</h3>
+<p class="font-body-md text-on-surface-variant mb-6 px-4">Get the latest technical teardowns on LLM orchestration and agentic design every Tuesday.</p>
+<div class="flex flex-col gap-3">
+<input class="bg-primary-container border border-outline-variant/30 text-on-primary px-4 py-3 rounded-lg focus:ring-1 focus:ring-secondary focus:border-secondary outline-none" placeholder="Enter your work email" type="email"/>
+<button class="bg-secondary text-on-secondary font-label-sm text-label-sm py-4 rounded-lg font-bold uppercase tracking-widest active:scale-[0.98] transition-all">Subscribe to Newsletter</button>
+</div>
+<p class="font-label-xs text-label-xs text-on-surface-variant mt-4">No spam. Only deep-dives.</p>
+</section>
+</article>
+<!-- Related Articles Slider -->
+<section class="py-12 px-margin-mobile border-t border-outline-variant/10">
+<h4 class="font-label-sm text-label-sm font-bold uppercase tracking-widest text-on-primary-fixed mb-6">Related Workflows</h4>
+<div class="flex gap-4 overflow-x-auto pb-4 -mx-2 px-2 snap-x">
+<!-- Card 1 -->
+<div class="min-w-[280px] snap-start architectural-border bg-surface-container-lowest/5 rounded-lg overflow-hidden group">
+<div class="h-40 overflow-hidden">
+<img alt="AI Code" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A macro shot of a computer screen displaying complex code in a dark mode editor. The lighting is cinematic with neon blue and purple accents from the code highlighting. The depth of field is shallow, creating a tech-focused, professional atmosphere consistent with high-level AI development." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMAhODLEASP5gBscWlRlilPH7Q4-3JkZ9eTEHqh0cMs1MjtGmfbuoQMHVjLL_zO8aEe8OfCKh8tdQOsb0HFVUY1aep1inbvU6z8L4HiSjvZH9Hi8S8xjP4yzcBLXSpyxTYIb5pN8VKnJULfW4Y-gvVNjvyDOzze6SZY3UEvApUM7t7nkwNUjzVX3YRFv8U30cUKQP9h98pNIKUuvtNEdy1Dmcxp688rVhKYifsRgFzkhv2zK959f2Bhob9E38G9iNQOWkdnmbZ35U"/>
+</div>
+<div class="p-4">
+<p class="font-label-xs text-label-xs text-secondary mb-1 uppercase">Architecture</p>
+<h5 class="font-label-sm text-label-sm text-on-primary-fixed font-bold leading-tight">Mastering Vector DBs with Claude</h5>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="min-w-[280px] snap-start architectural-border bg-surface-container-lowest/5 rounded-lg overflow-hidden group">
+<div class="h-40 overflow-hidden">
+<img alt="Network" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="An abstract visualization of a neural network or complex graph system, featuring delicate glowing lines and nodes against a deep obsidian background. The visual style is architectural and clean, using a minimal color palette of electric blue and slate grey to evoke precision and technical authority." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq4TsTbhX9RSX-fTJYTc5E8qJp2oZdgIQSem_rjHnnp6MQ1t6arVIFvvZbbdUBIHwKDeQdZSYOET5zsYXgv2xVPzMHYCYPRQM-f4pZSGjCFpp8WKJQkLl1-APjNVv4wNFreUtqcOTh2uT5_51Ne6vYwZ8P1_2n-iz7lDvRfBXjm5GuMt9PBNzGyJaKRKj_R4Z5Hu8hNy5rRLeW8bHPT1TYPv2uGCZ46iN5IeFjdMZTK91-H2UsH1jP8a2WfzXBrYqjCG9QNiUVBRs"/>
+</div>
+<div class="p-4">
+<p class="font-label-xs text-label-xs text-secondary mb-1 uppercase">DevOps</p>
+<h5 class="font-label-sm text-label-sm text-on-primary-fixed font-bold leading-tight">Autonomous CI/CD with Sonnet</h5>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-inverse-surface border-t border-outline-variant/10 px-margin-mobile py-12 pb-32">
+<div class="flex flex-col gap-8">
+<span class="font-headline-md text-headline-md font-bold text-on-primary tracking-tight">FlowStack AI</span>
+<div class="grid grid-cols-2 gap-8">
+<div class="flex flex-col gap-3">
+<h6 class="font-label-xs text-label-xs text-on-surface-variant font-bold uppercase">Resources</h6>
+<a class="font-body-md text-on-surface-variant" href="#">Documentation</a>
+<a class="font-body-md text-on-surface-variant" href="#">API Reference</a>
+</div>
+<div class="flex flex-col gap-3">
+<h6 class="font-label-xs text-label-xs text-on-surface-variant font-bold uppercase">Company</h6>
+<a class="font-body-md text-on-surface-variant" href="#">Status</a>
+<a class="font-body-md text-on-surface-variant" href="#">Privacy</a>
+</div>
+</div>
+<p class="text-on-surface-variant font-label-xs text-label-xs opacity-60">© 2024 FlowStack AI. Technical Authority in Automation.</p>
+</div>
+</footer>
+<!-- Sticky Next Article Snackbar -->
+<div class="fixed bottom-4 left-4 right-4 z-[60] bg-surface-container-highest/95 backdrop-blur-xl architectural-border rounded-xl p-4 shadow-2xl translate-y-24 transition-transform duration-500" id="next-article">
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-secondary/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary">skip_next</span>
+</div>
+<div class="overflow-hidden">
+<p class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-tighter">Up Next</p>
+<p class="font-label-sm text-label-sm font-bold text-on-primary truncate">Advanced RAG Architectures</p>
+</div>
+</div>
+<button class="bg-secondary text-on-secondary px-4 py-2 rounded font-label-sm text-label-sm font-bold uppercase active:scale-95 transition-all shrink-0">
+                Read Now
+            </button>
+</div>
+<!-- Micro-progress for snackbar auto-show logic -->
+<div class="absolute bottom-0 left-0 h-1 bg-secondary rounded-b-xl w-[40%]"></div>
+</div>
+<script>
+        // Progress Bar Logic
+        window.addEventListener('scroll', () => {
+            const h = document.documentElement, 
+                  b = document.body,
+                  st = 'scrollTop',
+                  sh = 'scrollHeight';
+            const percent = (h[st] || b[st]) / ((h[sh] || b[sh]) - h.clientHeight) * 100;
+            document.getElementById('progress').style.width = percent + '%';
+
+            // Show 'Next Article' snackbar near bottom
+            const snackbar = document.getElementById('next-article');
+            if (percent > 85) {
+                snackbar.classList.remove('translate-y-24');
+                snackbar.classList.add('translate-y-0');
+            } else {
+                snackbar.classList.add('translate-y-24');
+                snackbar.classList.remove('translate-y-0');
+            }
+        });
+
+        // ToC Toggle Logic
+        function toggleToC() {
+            const content = document.getElementById('toc-content');
+            const icon = document.getElementById('toc-icon');
+            if (content.classList.contains('toc-collapsed')) {
+                content.classList.remove('toc-collapsed');
+                content.classList.add('toc-expanded');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('toc-collapsed');
+                content.classList.remove('toc-expanded');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Click outside ToC to close (optional mobile UX polish)
+        document.addEventListener('click', (e) => {
+            const toc = document.getElementById('toc-content').parentElement;
+            const content = document.getElementById('toc-content');
+            if (!toc.contains(e.target) && content.classList.contains('toc-expanded')) {
+                toggleToC();
+            }
+        });
+    </script>
+</body></html>

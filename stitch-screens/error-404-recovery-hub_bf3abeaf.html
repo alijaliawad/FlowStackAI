@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;family=Geist+Mono&amp;family=Geist:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .tech-border {
+            border: 1px solid #c6c6cd; /* outline-variant */
+        }
+        .glow-hover:hover {
+            box-shadow: 0 4px 20px -5px rgba(0, 81, 213, 0.1);
+        }
+        
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .animate-fade-in-up {
+            animation: fade-in-up 0.8s ease-out forwards;
+        }
+
+        .animate-fade-in-delayed {
+            opacity: 0;
+            animation: fade-in 0.8s ease-out 0.2s forwards;
+        }
+
+        .hover-shimmer:hover {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary": "#000000",
+                        "primary-fixed": "#dae2fd",
+                        "on-background": "#191c1e",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "secondary": "#0051d5",
+                        "inverse-surface": "#2d3133",
+                        "on-primary-fixed": "#131b2e",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#565e74",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-fixed-variant": "#5a00c6",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f7f9fb",
+                        "tertiary-fixed": "#eaddff",
+                        "surface": "#f7f9fb",
+                        "primary-container": "#131b2e",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#9863ff",
+                        "on-secondary-fixed": "#00174b",
+                        "error-container": "#ffdad6",
+                        "outline": "#76777d",
+                        "on-secondary-container": "#fefcff",
+                        "secondary-container": "#316bf3",
+                        "primary-fixed-dim": "#bec6e0",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-tertiary-fixed": "#25005a",
+                        "tertiary-fixed-dim": "#d2bbff",
+                        "surface-container": "#eceef0",
+                        "outline-variant": "#c6c6cd",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary-container": "#7c839b",
+                        "background": "#f7f9fb",
+                        "primary": "#000000",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-container": "#25005a",
+                        "on-surface": "#191c1e",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-surface-variant": "#45464d",
+                        "surface-dim": "#d8dadc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "16px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "label-sm": ["Geist"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "mono": ["Geist Mono", "monospace"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- Header -->
+<nav class="fixed top-0 w-full z-50 bg-surface-container-lowest/80 backdrop-blur-md border-b border-outline-variant flex justify-between items-center px-margin-desktop h-16 w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-base">
+<span class="font-headline-md text-headline-md font-bold text-primary">FlowStack AI</span>
+</div>
+<div class="hidden md:flex gap-gutter items-center">
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer font-label-sm uppercase tracking-wider" href="#">Claude</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer font-label-sm uppercase tracking-wider" href="#">Cursor</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer font-label-sm uppercase tracking-wider" href="#">MCP</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer font-label-sm uppercase tracking-wider" href="#">AI Coding</a>
+</div>
+<div class="flex items-center gap-gutter">
+<span class="material-symbols-outlined cursor-pointer text-on-surface-variant hover:text-primary" data-icon="search">search</span>
+<button class="bg-primary text-on-primary px-6 py-2 font-label-sm font-bold uppercase transition-all active:opacity-70">Subscribe</button>
+</div>
+</nav>
+<main class="pt-16 min-h-screen">
+<!-- Hero Section -->
+<section class="relative min-h-[716px] flex flex-col items-center justify-center text-center px-margin-mobile md:px-margin-desktop overflow-hidden border-b border-outline-variant bg-transparent">
+<!-- STITCH_SHADER_START:ANIMATION_64 class="absolute inset-0 w-full h-full -z-10" -->
+<div class="absolute inset-0 w-full h-full -z-10" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_64" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_64');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+void main() {
+    vec2 uv = v_texCoord;
+    
+    // Slow, drifting noise-like pattern to simulate "lost in the stack"
+    float time = u_time * 0.15;
+    
+    // Create some flowing lines/waves
+    float wave1 = sin(uv.x * 10.0 + time) * 0.5 + 0.5;
+    float wave2 = cos(uv.y * 8.0 - time * 0.8) * 0.5 + 0.5;
+    
+    // Color palette from FlowStack AI (Deep Navy/Blue)
+    vec3 color1 = vec3(0.05, 0.09, 0.16); // surface-container-lowest dark
+    vec3 color2 = vec3(0.1, 0.2, 0.4);   // primary-darkish
+    vec3 accent = vec3(0.2, 0.4, 0.9);   // primary-fixed
+    
+    vec3 finalColor = mix(color1, color2, wave1 * wave2);
+    finalColor += accent * pow(wave1 * wave2, 4.0) * 0.3; // subtle glints
+    
+    // Edge vignetting
+    float dist = distance(uv, vec2(0.5));
+    finalColor *= 1.0 - dist * 0.6;
+    
+    gl_FragColor = vec4(finalColor, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_64 -->
+<div class="relative z-10 max-w-4xl">
+<span class="font-label-sm text-white bg-secondary/80 px-3 py-1 rounded-full uppercase tracking-widest mb-6 inline-block animate-fade-in-up">System Status: <span class="font-mono">Error 404</span></span>
+<h1 class="font-headline-xl text-headline-xl text-white mb-6 animate-fade-in-up drop-shadow-lg">404: Stack Overflow</h1>
+<div class="animate-fade-in-delayed">
+<p class="font-body-lg text-body-lg text-white/90 mb-10 max-w-2xl mx-auto drop-shadow-md">
+                    The workflow you're looking for has been deprecated or moved to a new directory. 
+                    Our neural links couldn't resolve the path you requested.
+                </p>
+<!-- Integrated Search Bar -->
+<div class="relative max-w-xl mx-auto mb-10">
+<div class="flex items-center border border-white/20 bg-white/10 backdrop-blur-md px-4 py-3 rounded-lg shadow-xl focus-within:ring-2 focus-within:ring-white/30 transition-all">
+<span class="material-symbols-outlined text-white/70 mr-3" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-white placeholder-white/50 font-body-md" placeholder="Try searching for a tutorial or tool..." type="text"/>
+<kbd class="hidden md:inline-flex items-center gap-1 border border-white/20 bg-white/5 px-2 py-0.5 rounded text-[10px] text-white/70 font-sans">
+<span class="text-xs">⌘</span>K
+                        </kbd>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-gutter">
+<a class="bg-white text-primary px-8 py-4 rounded font-label-sm font-bold uppercase transition-all hover:bg-white/90 active:scale-95 w-full sm:w-auto shadow-lg" href="/">Return to Homepage</a>
+<a class="flex items-center gap-2 text-white font-bold font-label-sm uppercase hover:underline underline-offset-8 decoration-2 decoration-white/50 transition-all" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="help">help</span>
+                        Contact Support
+                    </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Discovery Layer: Trending Tutorials -->
+<section class="py-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-10">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Trending Tutorials</h2>
+<p class="text-on-surface-variant mt-2">Resume your learning journey with our most popular AI guides.</p>
+</div>
+<a class="hidden md:flex items-center gap-2 text-secondary font-bold font-label-sm uppercase border-b-2 border-secondary/20 pb-1 hover:border-secondary transition-all" href="#">
+                View Library <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="group tech-border bg-surface-container-lowest overflow-hidden transition-all duration-300 hover:-translate-y-1 glow-hover relative">
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+<div class="aspect-video relative overflow-hidden">
+<img alt="Neural network visualization" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDceUCV6Jy20d2idAB5nv0yOtQlv33qx0uNny5eR1h0rJnY8n9bIksK0W89XjS3XiLpWEPa6muP7qg2G11_qjZ3C63JGHV2xpEy9nUZZ8bz57IK5iW6HUM3etnqHJRPP6z46Bnx7Y79zrGvH0T3SCV_dq8S-ml4XsgkPIpcXs1G_5RwoRWk296EDiYCcsnUtZiqAgKHKn6S8WNCvG8dnyAO0vweBArc7NqyMwEh4ZXnRyVNCzBFE3TnMgMMpYXyblPGx_YhgXNX0y8"/>
+<span class="absolute top-4 left-4 bg-secondary text-on-secondary text-[10px] font-bold px-2 py-1 uppercase tracking-tighter">Claude</span>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md mb-2 group-hover:text-secondary transition-colors">Mastering Claude 3.5 Sonnet</h3>
+<p class="text-on-surface-variant font-body-md line-clamp-2">Learn advanced prompt chaining and context window optimization for the latest Opus models.</p>
+<div class="mt-4 pt-4 border-t border-outline-variant flex justify-between items-center text-label-sm font-bold text-outline">
+<span>12 MIN READ</span>
+<span class="material-symbols-outlined text-secondary animate-pulse" data-icon="bolt">bolt</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group tech-border bg-surface-container-lowest overflow-hidden transition-all duration-300 hover:-translate-y-1 glow-hover relative">
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+<div class="aspect-video relative overflow-hidden">
+<img alt="Code terminal" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATLmAqYPzxSu6LSwxPjafjVEzJ0tls3m0y9u_tGJFljusc6BNkq1hstgK4FxnV4sWbXK90CnaP0KvKaG6EmWL8__dWN0dwwBU7I8G7uqXFVZtroNjz-jj1G7IJy1EmhaaeeWW2R1Cn0tftPkj3ICreEj6ngNs4IcNcQCflgo_gOZY7pXQBayTgxNwJBtAgMetz4I6Sz2qGTha1v4v1Z2CzzvFjq_avVxRCn4enFS_1WTkJspMV795Yvc4ZiEGq0tJTzncv0BaPKPM"/>
+<span class="absolute top-4 left-4 bg-tertiary-container text-on-tertiary-container text-[10px] font-bold px-2 py-1 uppercase tracking-tighter">Workflow</span>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md mb-2 group-hover:text-secondary transition-colors">Cursor Secrets Revealed</h3>
+<p class="text-on-surface-variant font-body-md line-clamp-2">Elevate your IDE experience with hidden keyboard shortcuts and MCP integration strategies.</p>
+<div class="mt-4 pt-4 border-t border-outline-variant flex justify-between items-center text-label-sm font-bold text-outline">
+<span>08 MIN READ</span>
+<span class="material-symbols-outlined text-secondary animate-pulse" data-icon="bolt">bolt</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group tech-border bg-surface-container-lowest overflow-hidden transition-all duration-300 hover:-translate-y-1 glow-hover relative">
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+<div class="aspect-video relative overflow-hidden">
+<img alt="Server room" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzcwp3XEr_F0q32T-4J0Nm61egeDGCb4lbszP8SHxUXeWfSMCQCovuJEBMaM40L3sMapG1akDhXT7L5YjcQ9YvekysJglWEVTWYqwdTgk3ujVpHOxFELQsQ88e_4AidKkF2H798cJyqwN0Yt3t_jg-UBB3Xy8LldOvXnb4t6wu2QVsCBQYA4eudq8i1Y9fWYmaA4rM3_n_oq4K1pqFZwSdj_JMly_HrtUfJLRFDWNm4XwwjYDalNHKmjJAVZaVYy-Tl_khQAEbYFs"/>
+<span class="absolute top-4 left-4 bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-1 uppercase tracking-tighter">Infrastructure</span>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md mb-2 group-hover:text-secondary transition-colors">MCP Server Setup Guide</h3>
+<p class="text-on-surface-variant font-body-md line-clamp-2">Deploy your own Model Context Protocol servers for enhanced LLM tool-calling capabilities.</p>
+<div class="mt-4 pt-4 border-t border-outline-variant flex justify-between items-center text-label-sm font-bold text-outline">
+<span>15 MIN READ</span>
+<span class="material-symbols-outlined text-secondary animate-pulse" data-icon="bolt">bolt</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Links Grid -->
+<section class="bg-surface-container-low py-20 border-y border-outline-variant">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<h2 class="font-headline-md text-headline-md text-primary mb-8 text-center uppercase tracking-widest">Global Directory</h2>
+<div class="grid grid-cols-2 md:grid-cols-5 gap-base">
+<a class="tech-border bg-surface-container-lowest p-8 flex flex-col items-center justify-center transition-all hover:bg-primary-container group" href="#">
+<span class="material-symbols-outlined text-secondary mb-4 text-3xl group-hover:text-on-primary-container" data-icon="smart_toy">smart_toy</span>
+<span class="font-label-sm font-bold uppercase group-hover:text-on-primary-container">Claude</span>
+</a>
+<a class="tech-border bg-surface-container-lowest p-8 flex flex-col items-center justify-center transition-all hover:bg-primary-container group" href="#">
+<span class="material-symbols-outlined text-secondary mb-4 text-3xl group-hover:text-on-primary-container" data-icon="code_blocks">code_blocks</span>
+<span class="font-label-sm font-bold uppercase group-hover:text-on-primary-container">Cursor</span>
+</a>
+<a class="tech-border bg-surface-container-lowest p-8 flex flex-col items-center justify-center transition-all hover:bg-primary-container group" href="#">
+<span class="material-symbols-outlined text-secondary mb-4 text-3xl group-hover:text-on-primary-container" data-icon="terminal">terminal</span>
+<span class="font-label-sm font-bold uppercase group-hover:text-on-primary-container">MCP Hub</span>
+</a>
+<a class="tech-border bg-surface-container-lowest p-8 flex flex-col items-center justify-center transition-all hover:bg-primary-container group" href="#">
+<span class="material-symbols-outlined text-secondary mb-4 text-3xl group-hover:text-on-primary-container" data-icon="bolt">bolt</span>
+<span class="font-label-sm font-bold uppercase group-hover:text-on-primary-container">AI Coding</span>
+</a>
+<a class="tech-border bg-surface-container-lowest p-8 flex flex-col items-center justify-center transition-all hover:bg-primary-container group" href="#">
+<span class="material-symbols-outlined text-secondary mb-4 text-3xl group-hover:text-on-primary-container" data-icon="settings_input_component">settings_input_component</span>
+<span class="font-label-sm font-bold uppercase group-hover:text-on-primary-container">Automation</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Newsletter Section -->
+<section class="py-20 px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto text-center">
+<div class="tech-border bg-surface-container-lowest p-12 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 blur-3xl rounded-full"></div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">The Stack Dispatch</h2>
+<p class="text-on-surface-variant font-body-md mb-8 max-w-lg mx-auto">Don't lose your flow. Get the latest AI workflows and automation tutorials delivered to your terminal inbox weekly.</p>
+<form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" onsubmit="event.preventDefault(); alert('Subscribed!')">
+<input class="flex-grow tech-border px-4 py-3 rounded bg-surface focus:ring-2 focus:ring-secondary/50 font-body-md outline-none" placeholder="email@flowstack.ai" type="email"/>
+<button class="bg-primary text-on-primary px-8 py-3 rounded font-label-sm font-bold uppercase transition-all hover:bg-secondary" type="submit">Join</button>
+</form>
+<p class="mt-6 text-label-sm text-outline uppercase tracking-tighter">Zero Spam. High Precision. Technical Focus.</p>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-high border-t border-outline-variant">
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-gutter px-margin-desktop py-20 w-full max-w-container-max mx-auto">
+<div class="col-span-2">
+<span class="font-headline-md text-headline-md font-black text-primary block mb-4">FlowStack AI</span>
+<p class="text-on-surface-variant text-label-sm mb-6 max-w-xs">The technical media hub for engineering the future with AI agents, LLMs, and high-performance workflows.</p>
+</div>
+<div>
+<h4 class="font-label-sm font-bold uppercase text-primary mb-6">Resources</h4>
+<ul class="space-y-3">
+<li><a class="text-label-sm text-on-surface-variant hover:text-secondary transition-colors underline-offset-4 hover:underline" href="#">Tutorials</a></li>
+<li><a class="text-label-sm text-on-surface-variant hover:text-secondary transition-colors underline-offset-4 hover:underline" href="#">Workflows</a></li>
+<li><a class="text-label-sm text-on-surface-variant hover:text-secondary transition-colors underline-offset-4 hover:underline" href="#">API Docs</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-sm font-bold uppercase text-primary mb-6">Legal</h4>
+<ul class="space-y-3">
+<li><a class="text-label-sm text-on-surface-variant hover:text-secondary transition-colors underline-offset-4 hover:underline" href="#">Privacy</a></li>
+<li><a class="text-label-sm text-on-surface-variant hover:text-secondary transition-colors underline-offset-4 hover:underline" href="#">Terms</a></li>
+</ul>
+</div>
+<div class="col-span-2 md:col-span-1">
+<h4 class="font-label-sm font-bold uppercase text-primary mb-6">Connect</h4>
+<ul class="space-y-3">
+<li><a class="text-label-sm text-on-surface-variant hover:text-secondary transition-colors underline-offset-4 hover:underline" href="#">Contact</a></li>
+<li><a class="text-label-sm text-on-surface-variant hover:text-secondary transition-colors underline-offset-4 hover:underline" href="#">Support</a></li>
+</ul>
+</div>
+</div>
+<div class="px-margin-desktop py-8 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-label-sm text-on-surface-variant uppercase tracking-widest">© 2024 FlowStack AI. Technical Media Hub.</p>
+<div class="flex gap-gutter">
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors" data-icon="rss_feed">rss_feed</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors" data-icon="terminal">terminal</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors" data-icon="mail">mail</span>
+</div>
+</div>
+</footer>
+<script>
+    document.addEventListener('keydown', function(event) {
+        if ((event.metaKey || event.ctrlKey) && event.key === 'k') {
+            event.preventDefault();
+            document.querySelector('input[type="text"]').focus();
+        }
+    });
+</script>
+</body></html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mastering Claude 3.5 Sonnet | FlowStack AI Editorial</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .code-block {
+            background: #1b1b1b;
+            color: #e2e2e2;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .prose-content h2 {
+            font-family: 'Geist';
+            font-size: 24px;
+            font-weight: 600;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            color: #191c1e;
+        }
+        .prose-content p {
+            font-family: 'Hanken Grotesk';
+            font-size: 18px;
+            line-height: 1.75;
+            margin-bottom: 1.5rem;
+            color: #45464d;
+        }
+        .sticky-toc {
+            top: 100px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-bright": "#f7f9fb",
+                      "on-tertiary-fixed-variant": "#5a00c6",
+                      "surface-container-low": "#f2f4f6",
+                      "tertiary-fixed": "#eaddff",
+                      "tertiary-container": "#25005a",
+                      "on-primary-fixed": "#1b1b1b",
+                      "on-secondary-fixed-variant": "#003ea7",
+                      "outline": "#7e7576",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container": "#eceef0",
+                      "surface-container-high": "#e6e8ea",
+                      "on-surface": "#191c1e",
+                      "on-background": "#191c1e",
+                      "error-container": "#ffdad6",
+                      "secondary-container": "#316bf3",
+                      "secondary-fixed": "#dbe1ff",
+                      "on-secondary": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "surface-variant": "#e0e3e5",
+                      "on-surface-variant": "#45464d",
+                      "secondary-fixed-dim": "#b4c5ff",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed-dim": "#c6c6c6",
+                      "surface": "#f7f9fb",
+                      "surface-tint": "#5e5e5e",
+                      "on-primary-fixed-variant": "#474747",
+                      "on-error": "#ffffff",
+                      "on-secondary-container": "#fefcff",
+                      "surface-dim": "#d8dadc",
+                      "tertiary-fixed-dim": "#d2bbff",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed": "#00174b",
+                      "background": "#f7f9fb",
+                      "on-tertiary-fixed": "#25005a",
+                      "inverse-primary": "#c6c6c6",
+                      "inverse-surface": "#2d3133",
+                      "outline-variant": "#cfc4c5",
+                      "error": "#ba1a1a",
+                      "surface-container-highest": "#e0e3e5",
+                      "primary-fixed": "#e2e2e2",
+                      "tertiary": "#000000",
+                      "on-primary-container": "#848484",
+                      "inverse-on-surface": "#eff1f3",
+                      "on-tertiary-container": "#9863ff",
+                      "primary-container": "#1b1b1b",
+                      "primary": "#000000",
+                      "secondary": "#0051d5"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "margin-desktop": "64px",
+                      "base": "4px",
+                      "gutter": "24px",
+                      "container-max": "1280px"
+              },
+              "fontFamily": {
+                      "body-md": ["Hanken Grotesk"],
+                      "label-sm": ["Geist"],
+                      "headline-lg": ["Geist"],
+                      "headline-md": ["Geist"],
+                      "body-lg": ["Hanken Grotesk"],
+                      "label-xs": ["Geist"],
+                      "headline-lg-mobile": ["Geist"],
+                      "headline-xl": ["Geist"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-xs": ["10px", {"lineHeight": "12px", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/95 backdrop-blur-md border-b border-outline-variant/30 shadow-sm h-16">
+<div class="flex items-center justify-between px-margin-desktop h-full max-w-container-max mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-headline-md font-headline-md font-bold text-primary">FlowStack AI</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-on-surface-variant hover:text-secondary font-label-sm text-label-sm transition-colors" href="#">Workflows</a>
+<a class="text-on-surface-variant hover:text-secondary font-label-sm text-label-sm transition-colors" href="#">Blueprints</a>
+<a class="text-on-surface-variant hover:text-secondary font-label-sm text-label-sm transition-colors" href="#">Case Studies</a>
+<a class="text-on-surface-variant hover:text-secondary font-label-sm text-label-sm transition-colors" href="#">Tutorials</a>
+<a class="text-on-surface-variant hover:text-secondary font-label-sm text-label-sm transition-colors" href="#">Pricing</a>
+<a class="text-on-surface-variant hover:text-secondary font-label-sm text-label-sm transition-colors" href="#">Docs</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group hidden lg:block">
+<div class="flex items-center bg-surface-container px-3 py-1.5 border border-outline-variant hover:border-secondary transition-all">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-label-sm w-48" placeholder="Search docs... (Cmd+K)" type="text"/>
+</div>
+</div>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-high/50 p-2 transition-colors">dark_mode</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-high/50 p-2 transition-colors">account_circle</span>
+<button class="bg-primary text-on-primary px-4 py-2 font-label-sm text-label-sm active:scale-[0.98] duration-200">Get Started</button>
+</div>
+</div>
+</nav>
+<!-- Content Wrapper -->
+<main class="pt-24 pb-20 max-w-container-max mx-auto px-margin-desktop">
+<!-- Breadcrumb -->
+<nav class="flex items-center gap-2 mb-8 text-label-sm font-label-sm text-on-surface-variant">
+<a class="hover:text-secondary" href="#">Tutorials</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-secondary" href="#">AI Engineering</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-secondary font-bold">Claude 3.5 Sonnet Guide</span>
+</nav>
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Sidebar TOC -->
+<aside class="col-span-3 hidden lg:block">
+<div class="sticky sticky-toc flex flex-col gap-6">
+<div class="text-label-sm font-label-sm text-primary tracking-widest border-l-2 border-primary pl-4 mb-2">TABLE OF CONTENTS</div>
+<ul class="space-y-4 text-on-surface-variant font-label-sm text-label-sm">
+<li><a class="hover:text-secondary transition-colors block border-l-2 border-transparent pl-4 hover:border-secondary" href="#introduction">Introduction</a></li>
+<li><a class="hover:text-secondary transition-colors block border-l-2 border-transparent pl-4 hover:border-secondary" href="#architectural-overview">Architectural Overview</a></li>
+<li><a class="hover:text-secondary transition-colors block border-l-2 border-transparent pl-4 hover:border-secondary" href="#coding-capabilities">Advanced Coding Patterns</a></li>
+<li><a class="hover:text-secondary transition-colors block border-l-2 border-transparent pl-4 hover:border-secondary" href="#comparison">Cursor vs Windsurf Performance</a></li>
+<li><a class="hover:text-secondary transition-colors block border-l-2 border-transparent pl-4 hover:border-secondary" href="#implementation">Implementation Strategies</a></li>
+<li><a class="hover:text-secondary transition-colors block border-l-2 border-transparent pl-4 hover:border-secondary" href="#conclusion">Closing Thoughts</a></li>
+</ul>
+<!-- Sidebar Ad Placeholder -->
+<div class="mt-8 p-6 bg-surface-container-high border border-outline-variant">
+<p class="text-label-xs font-label-xs text-on-surface-variant uppercase mb-2">Advertisement</p>
+<h4 class="font-headline-md text-[18px] text-primary mb-4">Deploy Models in 60s</h4>
+<button class="w-full bg-secondary text-on-secondary py-2 font-label-sm text-label-sm active:scale-95 transition-all">Deploy Now</button>
+</div>
+</div>
+</aside>
+<!-- Main Article Body -->
+<article class="col-span-12 lg:col-span-9 max-w-3xl">
+<!-- Hero Section -->
+<header class="mb-12">
+<div class="mb-4">
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant px-3 py-1 font-label-sm text-label-sm uppercase tracking-wider">Deep Dive</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-primary leading-tight mb-6">
+                        Mastering Claude 3.5 Sonnet: The Technical Authority in Prompt Engineering
+                    </h1>
+<div class="flex items-center gap-6 py-6 border-y border-outline-variant/30">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="Author" data-alt="A professional headshot of a senior software engineer in a high-contrast black and white photography style. The lighting is dramatic, highlighting sharp facial features against a dark, minimalist studio background. The overall mood is serious, expert-oriented, and corporate modern, aligning with a technical authority persona." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTMNjBaPNR8cdLEU5HJyqCWx3Us2V3RJRGGWUp1xX8_1OE5QkC3_Wh-45u9VToK0PDPtY_xo51QkMovYVLR3EJp8hdPnQg3vK_FuwLZfPWTMnS4M0zlWCi2HT_J245k7og7OX1LM2_y2L6BCItO4x8z84V1Wq25DLLuEIYd0rGGrQ2rc-N4zvphoNnfI2GK6TjjrvyZ6k3NawQoGeBj-ENpzUin7V47XazHQ3TMr8p7IMH19EDpAHvF7x2v8Yvs8HuMjzzQ76Hors"/>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-primary font-bold">Marcus Thorne</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant uppercase">Principal Architect</p>
+</div>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div class="text-on-surface-variant">
+<p class="font-label-xs text-label-xs uppercase">Published</p>
+<p class="font-label-sm text-label-sm font-bold">Nov 12, 2024</p>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div class="text-on-surface-variant">
+<p class="font-label-xs text-label-xs uppercase">Updated</p>
+<p class="font-label-sm text-label-sm font-bold">2 hours ago</p>
+</div>
+<div class="ml-auto flex gap-2">
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary">share</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary">bookmark</span>
+</div>
+</div>
+</header>
+<div class="prose-content">
+<p id="introduction">
+                        Claude 3.5 Sonnet has emerged as the definitive standard for AI-assisted engineering. Unlike its predecessors, Sonnet offers a unique blend of high-velocity inference and deep contextual reasoning that rivals larger models. In this tutorial, we will explore how to push the boundaries of this model through systematic prompt layering and advanced context windows.
+                    </p>
+<div class="my-10 relative overflow-hidden h-[400px] border border-outline-variant group">
+<img class="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" data-alt="A futuristic and technical digital visualization of a neural network interface. The image features complex blue glowing circuits and data streams flowing through a dark, high-tech server environment. The lighting is precise and cold, with sharp highlights reflecting off sleek metallic surfaces. This represents organized intelligence and advanced automation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDd1NBfikDp1MLFKfdP-MQxhsw2BCXFrnx2OEmY0JtsGQJij_diz2OSbtLRyIrMiQ-D_xQ012xzscjxs0I3cz8AtDzFVCMcoxKkcB6A2uS0174q8oUobwi2cFMzWFOJS4ZfHfCeTe627yGY6_fKQXsSaFY5pYqxeM3jfwjCevtpWMY7KSI6I-BU9jGXX3xFx--V3QPIeDdSI7eUyLghoGF39z4TwDcYQ5WKRd2Nq7P5RSTtFbq8aR7VsQG8LAakKxMYGku4u3Eu7Hk"/>
+<div class="absolute bottom-4 left-4 bg-primary/80 backdrop-blur text-white px-4 py-2 text-label-sm">
+                            Fig 1.1 — Visualization of Claude 3.5 Latency-to-Token Ratio
+                        </div>
+</div>
+<h2 id="architectural-overview">Architectural Overview</h2>
+<p>
+                        The "Technical Authority" of Sonnet lies in its 200k token context window and its ability to handle multi-step reasoning without drifting. When building automation stacks, understanding the token priority system is crucial. Sonnet prioritizes instructions found in the "system" block with significantly higher weight than user-input tokens.
+                    </p>
+<!-- Callout Card -->
+<div class="my-8 p-8 border-l-4 border-secondary bg-surface-container">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-secondary">info</span>
+<div>
+<h4 class="font-label-sm text-label-sm text-secondary font-bold uppercase mb-2">Pro Tip: System Message Optimization</h4>
+<p class="text-body-md text-on-surface">Always define the 'persona' within the first 50 tokens of the system message. For technical tasks, use 'System Architect' or 'Compiler' as the primary role to enforce syntax strictness.</p>
+</div>
+</div>
+</div>
+<h2 id="coding-capabilities">Advanced Coding Patterns</h2>
+<p>
+                        When working with Sonnet in the IDE, the model excels at "Differential Refinement." Instead of asking for a full rewrite, use technical shorthand to target specific functional blocks.
+                    </p>
+<!-- Code Block -->
+<div class="my-8 rounded shadow-lg overflow-hidden border border-outline-variant">
+<div class="flex items-center justify-between px-4 py-2 bg-primary-container text-surface-container-lowest">
+<span class="text-label-sm font-label-sm">typescript-implementation.ts</span>
+<span class="material-symbols-outlined text-[18px] cursor-pointer hover:text-secondary transition-colors">content_copy</span>
+</div>
+<pre class="code-block p-6 text-[14px] leading-relaxed overflow-x-auto"><code>async function optimizeFlowStack(input: Buffer): Promise&lt;FlowResult&gt; {
+  // Execute LLM-driven refinement with Sonnet 3.5
+  const refinement = await Claude.refine({
+    model: "claude-3-5-sonnet-20240620",
+    max_tokens: 1024,
+    temperature: 0,
+    system: "You are a code optimizer. Return ONLY optimized JSON.",
+    prompt: `Refactor the following buffer: ${input.toString('base64')}`
+  });
+
+  return JSON.parse(refinement.text);
+}</code></pre>
+</div>
+<h2 id="comparison">Cursor vs Windsurf Performance</h2>
+<p>
+                        The developer tool ecosystem is currently split between two titans of Claude integration. Our benchmarks show distinct advantages for both depending on the project scale.
+                    </p>
+<!-- Comparison Table -->
+<div class="my-10 overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high border-y border-outline-variant">
+<th class="p-4 font-label-sm text-label-sm uppercase">Feature</th>
+<th class="p-4 font-label-sm text-label-sm uppercase">Cursor</th>
+<th class="p-4 font-label-sm text-label-sm uppercase">Windsurf</th>
+</tr>
+</thead>
+<tbody class="text-body-md text-on-surface-variant">
+<tr class="border-b border-outline-variant/30">
+<td class="p-4 font-bold text-primary">Contextual Awareness</td>
+<td class="p-4">High (Repository Indexing)</td>
+<td class="p-4">Extreme (Flow-based)</td>
+</tr>
+<tr class="border-b border-outline-variant/30">
+<td class="p-4 font-bold text-primary">Inference Speed</td>
+<td class="p-4">34ms / token</td>
+<td class="p-4">29ms / token</td>
+</tr>
+<tr class="border-b border-outline-variant/30">
+<td class="p-4 font-bold text-primary">UI / UX Density</td>
+<td class="p-4">Moderate (VS Code Fork)</td>
+<td class="p-4">High (Custom IDE Shell)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Inline Ad/CTA -->
+<div class="my-12 p-10 bg-primary text-white text-center">
+<h3 class="font-headline-md text-headline-md mb-4">Want to Build Better Workflows?</h3>
+<p class="mb-8 max-w-lg mx-auto opacity-80">Join 50,000+ engineers receiving our weekly teardowns of LLM implementation patterns and automation secrets.</p>
+<div class="flex flex-col sm:flex-row gap-3 justify-center">
+<input class="bg-white/10 border border-white/20 px-6 py-3 text-white placeholder:text-white/40 focus:ring-secondary focus:border-secondary min-w-[300px]" placeholder="Enter your work email" type="email"/>
+<button class="bg-secondary text-on-secondary px-8 py-3 font-label-sm text-label-sm active:scale-95 transition-all">Subscribe</button>
+</div>
+</div>
+<h2 id="implementation">Implementation Strategies</h2>
+<p>
+                        Successful deployment of Claude 3.5 requires a "Shadow Instruction" layer. This involves maintaining an invisible set of constraints that keep the model within the technical bounds of your specific codebase.
+                    </p>
+<p>
+                        In our tests, using the Bento-grid UI pattern for data visualization helped the model understand hierarchical relationships better when processing raw CSV data.
+                    </p>
+<h2 id="conclusion">Closing Thoughts</h2>
+<p>
+                        The velocity of Claude 3.5 Sonnet makes it the tool of choice for technical authorities who cannot afford the latency of GPT-4o but require the reasoning depth of Opus. As we look towards future iterations, the patterns established here will serve as the foundation for the next generation of autonomous development agents.
+                    </p>
+</div>
+<!-- Tags -->
+<div class="mt-12 pt-8 border-t border-outline-variant/30 flex flex-wrap gap-2">
+<span class="bg-surface-container-high px-4 py-1.5 font-label-sm text-label-sm transition-colors hover:bg-secondary hover:text-on-secondary cursor-pointer">Artificial Intelligence</span>
+<span class="bg-surface-container-high px-4 py-1.5 font-label-sm text-label-sm transition-colors hover:bg-secondary hover:text-on-secondary cursor-pointer">Engineering</span>
+<span class="bg-surface-container-high px-4 py-1.5 font-label-sm text-label-sm transition-colors hover:bg-secondary hover:text-on-secondary cursor-pointer">Claude</span>
+<span class="bg-surface-container-high px-4 py-1.5 font-label-sm text-label-sm transition-colors hover:bg-secondary hover:text-on-secondary cursor-pointer">Tutorial</span>
+<span class="bg-surface-container-high px-4 py-1.5 font-label-sm text-label-sm transition-colors hover:bg-secondary hover:text-on-secondary cursor-pointer">Automation</span>
+</div>
+<!-- Related Articles Section -->
+<section class="mt-20">
+<h3 class="font-headline-md text-headline-md mb-8 border-b border-primary pb-4 inline-block">Related Technical Guides</h3>
+<div class="grid md:grid-cols-2 gap-gutter">
+<div class="group cursor-pointer">
+<div class="aspect-video bg-surface-container-high border border-outline-variant overflow-hidden mb-4 relative">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Close up of a motherboard with intricate glowing gold circuits and microchips. The background is a sleek, dark tech industrial environment with cool blue accent lights. The overall visual style is sharp, detailed, and professional, echoing a high-performance computer engineering theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkYPqJzbn9TBRA91aWyimx4YNu7Hyny707ZhT1GIXqsMk3eQwQuVpNG_GZIyIk8yilSzWi37DiCx1IchkM9cXPQzbjqjx46Cmo82rAtUWNy1wDBfwjgGLEhQh4X6xeFiBb6F9OXNTjTFHVFrAEPyo64AmLuu7fopTlD_I7LtJQeBYYuaoB6HVLYn-LQLneGY6-v4fkN1g4i-bSwh0eSmPaYKSt3fBx5JP0O-cfPVkpR2rEh1Zb7fYU3_7gKDTIyz6HDc-mr5J_ouQ"/>
+</div>
+<p class="font-label-xs text-label-xs text-secondary uppercase font-bold mb-2">Architecture</p>
+<h4 class="font-headline-md text-[20px] leading-tight group-hover:text-secondary transition-colors">Building Scalable Micro-Services with Anthropic API</h4>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-video bg-surface-container-high border border-outline-variant overflow-hidden mb-4 relative">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A macro photograph of computer code displayed on a monitor, reflecting in a dark glass surface. The syntax highlighting uses neon greens and blues against a deep black background. The focus is soft, creating a bokeh effect that suggests depth and complexity in software development. Modern, professional, and corporate technical aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_HbVrJco6-CUAzL0WqqcFaC4Ftk-AUAMbPjGTXixzJye4l4fSViZUyqXgOfIl4OfOiPIXYJG8TMsU5IBkDsokDih0aX-GrOYBhTrj6DKBMZlJ6E1c0-I0R-hw7DvcL2Wk6bpfSyFLls7IgubHptK3hpse2JbN5pJQsY-XJ-yoSK-onT62AB4npZNfX1GpqpGc_Kdal42Flenk6vi28oX5d1Sf3EUH0-HoWRGLqNuVn6VPHR728QORtJcCdzM_Bns1P8p7UhbsjJ0"/>
+</div>
+<p class="font-label-xs text-label-xs text-secondary uppercase font-bold mb-2">Development</p>
+<h4 class="font-headline-md text-[20px] leading-tight group-hover:text-secondary transition-colors">Why Windsurf is the Future of Developer Productivity</h4>
+</div>
+</div>
+</section>
+</article>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-lowest border-t border-outline-variant">
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-gutter py-12 px-margin-desktop max-w-container-max mx-auto">
+<div class="col-span-2">
+<span class="font-headline-md text-headline-md font-extrabold text-primary mb-6 block">FlowStack AI</span>
+<p class="text-on-surface-variant font-body-md text-body-md max-w-xs mb-8">Providing the technical authority in automation for modern engineering teams.</p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary">public</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary">terminal</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary">forum</span>
+</div>
+</div>
+<div>
+<h5 class="font-label-sm text-label-sm font-bold text-primary mb-4 uppercase">Platform</h5>
+<ul class="space-y-3 text-on-surface-variant font-label-sm text-label-sm">
+<li><a class="hover:text-secondary transition-colors" href="#">Features</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#">API Reference</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#">Status</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-sm text-label-sm font-bold text-primary mb-4 uppercase">Company</h5>
+<ul class="space-y-3 text-on-surface-variant font-label-sm text-label-sm">
+<li><a class="hover:text-secondary transition-colors" href="#">About Us</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#">Careers</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#">Editorial</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-sm text-label-sm font-bold text-primary mb-4 uppercase">Resources</h5>
+<ul class="space-y-3 text-on-surface-variant font-label-sm text-label-sm">
+<li><a class="hover:text-secondary transition-colors" href="#">Community</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#">Press Kit</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#">Support</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-sm text-label-sm font-bold text-primary mb-4 uppercase">Legal</h5>
+<ul class="space-y-3 text-on-surface-variant font-label-sm text-label-sm">
+<li><a class="hover:text-secondary transition-colors" href="#">Security</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#">Help Center</a></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 py-6 px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<span class="text-on-surface-variant font-label-sm text-label-sm">© 2024 FlowStack AI. Technical Authority in Automation.</span>
+<div class="flex gap-6 text-on-surface-variant font-label-sm text-label-sm">
+<a class="hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-secondary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-secondary transition-colors" href="#">Cookies</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple scroll spy for TOC
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('h2');
+            const navLinks = document.querySelectorAll('.sticky-toc ul li a');
+            
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-secondary', 'border-secondary', 'font-bold');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('text-secondary', 'border-secondary', 'font-bold');
+                }
+            });
+        });
+
+        // Command+K focus simulation
+        window.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                e.preventDefault();
+                document.querySelector('input[type="text"]').focus();
+            }
+        });
+    </script>
+</body></html>

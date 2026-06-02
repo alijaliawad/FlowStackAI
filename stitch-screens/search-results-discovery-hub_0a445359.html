@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Search Results - FlowStack AI | TechNexus Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f2f4f6",
+                        "tertiary": "#000000",
+                        "on-surface-variant": "#45464d",
+                        "on-secondary-container": "#fefcff",
+                        "background": "#f7f9fb",
+                        "outline-variant": "#c6c6cd",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "primary": "#000000",
+                        "on-tertiary-fixed": "#25005a",
+                        "tertiary-fixed": "#eaddff",
+                        "surface-bright": "#f7f9fb",
+                        "inverse-primary": "#bec6e0",
+                        "inverse-on-surface": "#eff1f3",
+                        "primary-fixed": "#dae2fd",
+                        "on-primary-container": "#7c839b",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "surface-variant": "#e0e3e5",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#25005a",
+                        "outline": "#76777d",
+                        "surface": "#f7f9fb",
+                        "on-tertiary-container": "#9863ff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#d2bbff",
+                        "surface-container": "#eceef0",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-dim": "#d8dadc",
+                        "on-surface": "#191c1e",
+                        "on-background": "#191c1e",
+                        "primary-container": "#131b2e",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "on-secondary-fixed": "#00174b",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#5a00c6",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-fixed-dim": "#bec6e0",
+                        "error": "#ba1a1a",
+                        "secondary": "#0051d5",
+                        "surface-tint": "#565e74",
+                        "secondary-container": "#316bf3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Geist"],
+                        "headline-xl": ["Geist"],
+                        "label-sm": ["Geist"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Geist"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Hanken Grotesk', sans-serif; }
+        h1, h2, h3, h4, .font-geist { font-family: 'Geist', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- TopNavBar -->
+<nav class="bg-surface-container-lowest dark:bg-surface-dim w-full sticky top-0 z-50 border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-on-primary-fixed cursor-pointer">
+                TechNexus Hub
+            </div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-secondary dark:text-secondary-fixed-dim font-bold border-b-2 border-secondary font-body-md text-body-md hover:text-secondary transition-colors duration-200 cursor-pointer active:scale-95" href="#">Explore</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-secondary transition-colors duration-200 cursor-pointer active:scale-95" href="#">Workflows</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-secondary transition-colors duration-200 cursor-pointer active:scale-95" href="#">Tutorials</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="bg-surface-container-high border-none rounded-full pl-10 pr-4 py-1.5 text-sm focus:ring-2 focus:ring-secondary w-48 transition-all" placeholder="Search..." type="text"/>
+</div>
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed cursor-pointer active:scale-95" data-icon="account_circle">account_circle</span>
+</div>
+</div>
+</nav>
+<!-- Hero Search Section -->
+<header class="bg-primary-container py-20 px-margin-mobile md:px-margin-desktop relative overflow-hidden">
+<div class="max-w-container-max mx-auto relative z-10">
+<div class="max-w-3xl mx-auto text-center">
+<h1 class="font-headline-xl text-headline-xl text-on-primary-fixed mb-8">Search FlowStack AI</h1>
+<div class="relative group">
+<input class="w-full bg-surface-container-lowest border-none py-6 px-8 rounded-lg shadow-2xl text-2xl font-semibold text-primary focus:ring-4 focus:ring-secondary transition-all" type="text" value="FlowStack AI"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 bg-secondary text-on-secondary px-6 py-3 rounded font-bold hover:bg-opacity-90 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined">search</span>
+<span>Update Results</span>
+</button>
+<div class="absolute -top-12 right-0 bg-secondary-container text-on-secondary-container px-3 py-1 rounded text-xs font-mono">
+                        CMD + K
+                    </div>
+</div>
+<div class="mt-8 flex flex-wrap justify-center gap-3 items-center">
+<span class="text-on-primary-container font-label-sm text-label-sm">TRENDING:</span>
+<button class="bg-surface-container-high/20 text-on-primary-fixed px-3 py-1 rounded-full border border-outline-variant/30 hover:bg-secondary/20 transition-all text-sm">MCP Integration</button>
+<button class="bg-surface-container-high/20 text-on-primary-fixed px-3 py-1 rounded-full border border-outline-variant/30 hover:bg-secondary/20 transition-all text-sm">Claude 3.5 Sonnet</button>
+<button class="bg-surface-container-high/20 text-on-primary-fixed px-3 py-1 rounded-full border border-outline-variant/30 hover:bg-secondary/20 transition-all text-sm">Python Automation</button>
+<button class="bg-surface-container-high/20 text-on-primary-fixed px-3 py-1 rounded-full border border-outline-variant/30 hover:bg-secondary/20 transition-all text-sm">Cursor Workflows</button>
+</div>
+</div>
+</div>
+<!-- Decorative subtle grid/mesh pattern could go here -->
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#316bf3 1px, transparent 1px); background-size: 32px 32px;"></div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 flex flex-col md:flex-row gap-gutter">
+<!-- Sidebar Filters -->
+<aside class="w-full md:w-64 shrink-0">
+<div class="sticky top-24 flex flex-col gap-8">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-4">Filters</h3>
+<p class="text-on-surface-variant text-sm mb-6">Refine your technical discovery</p>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-lg px-4 py-2 font-semibold" href="#">
+<span class="material-symbols-outlined">search</span> All Results
+                        </a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-2 transition-all" href="#">
+<span class="material-symbols-outlined">school</span> Tutorials
+                        </a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-2 transition-all" href="#">
+<span class="material-symbols-outlined">build</span> Tools
+                        </a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-2 transition-all" href="#">
+<span class="material-symbols-outlined">compare_arrows</span> Comparisons
+                        </a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-2 transition-all" href="#">
+<span class="material-symbols-outlined">account_tree</span> Workflows
+                        </a>
+</nav>
+</div>
+<div>
+<h4 class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mb-4">Technologies</h4>
+<div class="flex flex-col gap-1">
+<label class="flex items-center gap-3 px-4 py-2 hover:bg-surface-container-high rounded cursor-pointer transition-all">
+<input checked="" class="rounded border-outline text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-sm font-medium">Claude</span>
+</label>
+<label class="flex items-center gap-3 px-4 py-2 hover:bg-surface-container-high rounded cursor-pointer transition-all">
+<input checked="" class="rounded border-outline text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-sm font-medium">Cursor</span>
+</label>
+<label class="flex items-center gap-3 px-4 py-2 hover:bg-surface-container-high rounded cursor-pointer transition-all">
+<input class="rounded border-outline text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-sm font-medium">MCP</span>
+</label>
+<label class="flex items-center gap-3 px-4 py-2 hover:bg-surface-container-high rounded cursor-pointer transition-all">
+<input class="rounded border-outline text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-sm font-medium">Python</span>
+</label>
+<label class="flex items-center gap-3 px-4 py-2 hover:bg-surface-container-high rounded cursor-pointer transition-all">
+<input class="rounded border-outline text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-sm font-medium">Automation</span>
+</label>
+</div>
+</div>
+</div>
+</aside>
+<!-- Results Content -->
+<section class="flex-1 space-y-12">
+<!-- Featured Result -->
+<div class="relative group overflow-hidden bg-surface-container-lowest border border-outline-variant rounded-lg flex flex-col lg:flex-row shadow-sm hover:shadow-md transition-shadow">
+<div class="lg:w-1/2 h-64 lg:h-auto relative">
+<img class="w-full h-full object-cover" data-alt="A premium high-fidelity digital rendering of complex neural networks glowing with electric blue and deep violet light. The aesthetic is extremely modern and clean, fitting a technical media hub. Subtle light mode highlights define the structure against a deep charcoal background, evoking a sense of powerful, organized intelligence and cutting-edge artificial intelligence development." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCiWgzlTJOmYVq29F7d6HWK7rAN1id_S5m6ZHaSPUyt7iwqiA7t1PGFMixdEwJjY74zPqYcBHVu83yo6BB35wRkkgLRvjrYATU-n06hoQMdMaaLe-igSsS3NQvAFppX6-vjzyEy2gqJ3tfAsMyMrK6P7WenRPxuaimA_F_zTMPCBYmsMlnKLtgaoP5IrxQUupDKII-_YKH1uKZ3Rttne4qU4z66am7SP0A_JYJrK6YTfGOya8VqLBlANAXysydd0rVUMqRMxSdZ4I"/>
+<div class="absolute top-4 left-4 bg-secondary text-on-secondary px-3 py-1 text-xs font-bold uppercase tracking-tighter">FEATURED GUIDE</div>
+</div>
+<div class="lg:w-1/2 p-8 flex flex-col justify-center">
+<div class="flex gap-2 mb-4">
+<span class="text-xs bg-secondary-container text-on-secondary-container px-2 py-0.5 font-bold">PREMIUM</span>
+<span class="text-xs text-on-surface-variant">12 Min Read</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4 leading-tight">The Ultimate Guide to MCP: Mastery in FlowStack AI</h2>
+<p class="text-on-surface-variant text-body-md mb-6 line-clamp-2">Learn how to leverage Model Context Protocol to bridge the gap between your local environment and FlowStack AI’s powerful orchestration engine.</p>
+<a class="flex items-center gap-2 text-secondary font-bold group-hover:underline" href="#">
+                        Read full guide
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Grouped Sections -->
+<div class="space-y-16">
+<!-- Tutorials -->
+<div>
+<div class="flex justify-between items-end mb-6 border-b border-outline-variant pb-2">
+<h3 class="font-headline-md text-headline-md text-primary">Tutorials</h3>
+<a class="text-sm text-on-surface-variant hover:text-secondary" href="#">View all</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Tutorial Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-4 flex gap-4 hover:border-secondary transition-all cursor-pointer">
+<div class="w-24 h-24 shrink-0 rounded overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A sharp, technical close-up of a high-resolution laptop screen displaying elegant code in a dark mode IDE. The workspace is bathed in soft, cool blue ambient light, reflecting a professional software development environment. The focus is crisp on the syntax-highlighted lines, suggesting a deep-dive technical tutorial for expert developers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDENPszN4KwB6A2WD2XrLPqXELh7LMKLO8zkN2jMO62fv4OfQywRBmyiOWLh6dgZznhXA188omGnc69xG6G4sqDrP6qtAipOg-wC3D3Jh410S6366iaumo869VQg1Xmo_HnNx-cUs6qUbmRM95PVaSF0pkoNZKxd0RzUlUngYaay8sCT5NXQNazCs9cruemhH_s_qBXzx3EBxsXhWXCvgU_MfWLM3eyMn12b203VFYV_lldSDr6yl2pUwA8zSUvJyVVB7eNKKmF-u4"/>
+</div>
+<div>
+<h4 class="font-bold text-primary mb-1 leading-snug">Setting up FlowStack Hooks in Python</h4>
+<div class="flex items-center gap-3 text-xs text-on-surface-variant">
+<span>5 Min Read</span>
+<span class="w-1 h-1 bg-outline rounded-full"></span>
+<span class="font-bold text-secondary">FREE</span>
+</div>
+</div>
+</div>
+<!-- Tutorial Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-4 flex gap-4 hover:border-secondary transition-all cursor-pointer">
+<div class="w-24 h-24 shrink-0 rounded overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A clean, conceptual digital art piece representing data security and cyber infrastructure. The composition features abstract geometric patterns and glowing lines of light in shades of deep blue and professional slate gray. The overall mood is high-tech, precise, and secure, perfectly aligned with a corporate technical media hub's editorial authority." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlP5UgtK3Bv27H4Dg3iogRcBG8fiHjKNvgRvR-h9qH1lDLi570egl4bksIHpG_k4YK5Q3Zoim_m1m-bRI0Iolm1GT54TSDvHYx4UEzPEXMAUSjmrTiSHXGxElMbTajADzEY2YezSh1s3Oh0pydUbIyE_0XVc8e4GVRwyojgP6iIBEsJHu-n4cNcCOjU1VCPFxtd875N6W9xTFbPBsAGbvcDVG3d0WNnUBBy_rslDIxxTEHyA5005EDCCdKjsvpA5jA4xpkP4f1Dd8"/>
+</div>
+<div>
+<h4 class="font-bold text-primary mb-1 leading-snug">Securing FlowStack API Endpoints</h4>
+<div class="flex items-center gap-3 text-xs text-on-surface-variant">
+<span>8 Min Read</span>
+<span class="w-1 h-1 bg-outline rounded-full"></span>
+<span class="font-bold text-on-tertiary-container">ADVANCED</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Tools -->
+<div>
+<div class="flex justify-between items-end mb-6 border-b border-outline-variant pb-2">
+<h3 class="font-headline-md text-headline-md text-primary">Tools</h3>
+<a class="text-sm text-on-surface-variant hover:text-secondary" href="#">View all</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Tool Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded hover:shadow-lg transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-secondary-container/20 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-3xl">terminal</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-sm">4.9</span>
+</div>
+</div>
+<h4 class="font-bold text-lg text-primary mb-1">FlowStack CLI</h4>
+<p class="text-sm text-on-surface-variant mb-4">Command line interface for managing multi-agent workflows.</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-0.5 bg-surface-container-high rounded text-[10px] font-bold">BEST FOR: POWER USERS</span>
+<span class="px-2 py-0.5 bg-surface-container-high rounded text-[10px] font-bold">AUTOMATION</span>
+</div>
+</div>
+<!-- Tool Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded hover:shadow-lg transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-tertiary-container/20 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container text-3xl">monitoring</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-sm">4.7</span>
+</div>
+</div>
+<h4 class="font-bold text-lg text-primary mb-1">StackViz Visualizer</h4>
+<p class="text-sm text-on-surface-variant mb-4">Visualize your AI execution layers in real-time.</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-0.5 bg-surface-container-high rounded text-[10px] font-bold">BEST FOR: ARCHITECTS</span>
+<span class="px-2 py-0.5 bg-surface-container-high rounded text-[10px] font-bold">OPEN SOURCE</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Comparisons -->
+<div>
+<div class="flex justify-between items-end mb-6 border-b border-outline-variant pb-2">
+<h3 class="font-headline-md text-headline-md text-primary">Comparisons</h3>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded overflow-hidden">
+<div class="grid grid-cols-2 p-6 gap-8 relative">
+<div class="absolute inset-y-0 left-1/2 w-px bg-outline-variant"></div>
+<div>
+<h4 class="font-headline-md text-secondary mb-4">FlowStack Native</h4>
+<ul class="space-y-2 text-sm text-on-surface-variant">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-600 text-sm">check_circle</span> Zero-latency local agents</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-600 text-sm">check_circle</span> Deep VS Code Integration</li>
+</ul>
+</div>
+<div>
+<h4 class="font-headline-md text-on-surface-variant mb-4">Legacy Stack</h4>
+<ul class="space-y-2 text-sm text-on-surface-variant">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-error text-sm">cancel</span> 500ms+ API Latency</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-error text-sm">cancel</span> Manual workflow syncing</li>
+</ul>
+</div>
+</div>
+<div class="bg-surface-container-high p-4 text-center">
+<button class="text-secondary font-bold text-sm uppercase tracking-wider">Read Full Head-to-Head Comparison</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="flex justify-center items-center gap-2 pt-8 border-t border-outline-variant">
+<button class="w-10 h-10 flex items-center justify-center rounded border border-outline-variant hover:bg-surface-container-high">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded bg-secondary text-on-secondary font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded border border-outline-variant hover:bg-surface-container-high">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded border border-outline-variant hover:bg-surface-container-high">3</button>
+<span class="px-2">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded border border-outline-variant hover:bg-surface-container-high">12</button>
+<button class="w-10 h-10 flex items-center justify-center rounded border border-outline-variant hover:bg-surface-container-high">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<!-- Related Topics -->
+<div class="pt-12">
+<h4 class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mb-6">Related Technical Topics</h4>
+<div class="flex flex-wrap gap-3">
+<a class="px-4 py-2 bg-surface-container rounded-full text-sm font-medium hover:bg-secondary-fixed transition-all border border-outline-variant" href="#">LLM Orchestration</a>
+<a class="px-4 py-2 bg-surface-container rounded-full text-sm font-medium hover:bg-secondary-fixed transition-all border border-outline-variant" href="#">Vector Databases</a>
+<a class="px-4 py-2 bg-surface-container rounded-full text-sm font-medium hover:bg-secondary-fixed transition-all border border-outline-variant" href="#">Agentic UI</a>
+<a class="px-4 py-2 bg-surface-container rounded-full text-sm font-medium hover:bg-secondary-fixed transition-all border border-outline-variant" href="#">Prompt Engineering</a>
+<a class="px-4 py-2 bg-surface-container rounded-full text-sm font-medium hover:bg-secondary-fixed transition-all border border-outline-variant" href="#">JSON Schema Tools</a>
+<a class="px-4 py-2 bg-surface-container rounded-full text-sm font-medium hover:bg-secondary-fixed transition-all border border-outline-variant" href="#">Serverless Workflows</a>
+</div>
+</div>
+</section>
+</main>
+<!-- Newsletter CTA -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop my-20">
+<div class="bg-tertiary text-on-tertiary p-12 rounded-lg relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="relative z-10 max-w-xl">
+<h2 class="font-headline-lg text-headline-lg mb-4 text-on-tertiary">Master the Technical Edge</h2>
+<p class="text-on-tertiary-container text-body-lg mb-0 opacity-80">Weekly deep-dives into AI workflows, new tools, and performance benchmarks. No fluff, just code.</p>
+</div>
+<div class="relative z-10 w-full md:w-auto">
+<form class="flex flex-col sm:flex-row gap-3">
+<input class="bg-white/10 border border-white/20 text-white px-6 py-4 rounded focus:ring-2 focus:ring-secondary min-w-[300px]" placeholder="engineer@work.ai" type="email"/>
+<button class="bg-secondary text-on-secondary px-8 py-4 rounded font-bold hover:scale-105 transition-all">Subscribe Now</button>
+</form>
+</div>
+<!-- Atmospheric background element -->
+<div class="absolute -right-20 -bottom-20 w-64 h-64 bg-secondary/20 blur-[100px] rounded-full"></div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-highest w-full mt-20 border-t border-outline-variant dark:border-outline">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter px-margin-desktop py-16 max-w-container-max mx-auto">
+<div class="col-span-2 md:col-span-1">
+<div class="font-headline-md text-headline-md font-black text-tertiary mb-6">TechNexus Hub</div>
+<p class="text-on-surface-variant font-body-md text-body-md pr-8">The premier media engine for high-performance AI automation and workflow discovery.</p>
+</div>
+<div>
+<h5 class="font-label-sm text-label-sm font-bold uppercase mb-6 text-primary">Resources</h5>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-body-md" href="#">Documentation</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-body-md" href="#">API Reference</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-body-md" href="#">Community</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-body-md" href="#">Support</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-sm text-label-sm font-bold uppercase mb-6 text-primary">Company</h5>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-body-md" href="#">Product</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-body-md" href="#">Pricing</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-body-md" href="#">Legal</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-body-md" href="#">Privacy</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-sm text-label-sm font-bold uppercase mb-6 text-primary">Social</h5>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-secondary">code</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-secondary">terminal</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-secondary">share</span>
+</div>
+<div class="mt-8">
+<p class="text-on-surface-variant font-label-sm text-label-sm">© 2024 TechNexus Media Hub. All rights reserved.</p>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Simple micro-interaction for search bar shortcut
+        document.addEventListener('keydown', function(e) {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                e.preventDefault();
+                document.querySelector('header input').focus();
+            }
+        });
+
+        // Add some "hover lift" effects via JS for card performance
+        document.querySelectorAll('.group').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                el.style.transform = 'translateY(-2px)';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>

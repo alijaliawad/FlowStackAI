@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Tools Directory | FlowStack AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Geist Font simulation -->
+<link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#000000",
+                    "on-surface-variant": "#45464d",
+                    "surface-dim": "#d8dadc",
+                    "on-tertiary-fixed": "#25005a",
+                    "surface-container-highest": "#e0e3e5",
+                    "outline": "#76777d",
+                    "background": "#f7f9fb",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#eceef0",
+                    "inverse-primary": "#bec6e0",
+                    "surface-container-high": "#e6e8ea",
+                    "inverse-on-surface": "#eff1f3",
+                    "primary-fixed-dim": "#bec6e0",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "primary-container": "#131b2e",
+                    "tertiary-container": "#25005a",
+                    "surface-tint": "#565e74",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-container": "#7c839b",
+                    "on-tertiary-container": "#9863ff",
+                    "on-primary-fixed": "#131b2e",
+                    "on-tertiary-fixed-variant": "#5a00c6",
+                    "on-surface": "#191c1e",
+                    "surface-container-low": "#f2f4f6",
+                    "primary": "#000000",
+                    "tertiary-fixed-dim": "#d2bbff",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#c6c6cd",
+                    "surface-variant": "#e0e3e5",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#eaddff",
+                    "surface": "#f7f9fb",
+                    "inverse-surface": "#2d3133",
+                    "primary-fixed": "#dae2fd",
+                    "surface-bright": "#f7f9fb",
+                    "on-secondary-fixed": "#00174b",
+                    "secondary-fixed": "#dbe1ff",
+                    "on-secondary-container": "#fefcff",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-primary": "#ffffff",
+                    "on-background": "#191c1e",
+                    "secondary-container": "#316bf3",
+                    "on-error": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "secondary": "#0051d5",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "container-max": "1280px",
+                    "base": "4px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-md": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "label-sm": ["Geist"],
+                    "headline-xl": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "body-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Hanken Grotesk', sans-serif; background-color: #f7f9fb; color: #191c1e; }
+        .font-geist { font-family: 'Geist', sans-serif; }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant h-16">
+<nav class="flex justify-between items-center h-full px-margin-desktop max-w-container-max mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-headline-md font-headline-md font-bold text-primary tracking-tight">FlowStack AI</span>
+<div class="hidden md:flex gap-6">
+<a class="text-secondary font-bold border-b-2 border-secondary pb-1 font-body-md text-body-md" href="#">Directory</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-200 font-body-md text-body-md" href="#">Workflows</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-200 font-body-md text-body-md" href="#">Tutorials</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-200 font-body-md text-body-md" href="#">Compare</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-200 font-body-md text-body-md" href="#">Pricing</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-surface-container rounded px-3 py-1.5 border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] mr-2">search</span>
+<span class="text-label-sm text-on-surface-variant mr-4">Search tools...</span>
+<kbd class="text-[10px] bg-surface-container-highest px-1.5 py-0.5 rounded text-on-surface-variant font-mono">⌘K</kbd>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded font-label-sm hover:opacity-90 transition-all">Sign In</button>
+</div>
+</nav>
+</header>
+<main class="pt-16">
+<!-- Hero Section -->
+<section class="relative bg-primary-container text-on-primary py-24 px-margin-mobile md:px-margin-desktop overflow-hidden">
+
+<div class="relative z-10 max-w-container-max mx-auto text-center">
+<span class="inline-block bg-secondary text-on-secondary text-label-sm px-3 py-1 rounded-full mb-6 font-geist tracking-widest uppercase">The Authority in AI Workflows</span>
+<h1 class="font-headline-xl text-headline-xl mb-6 tracking-tighter">The AI Tools Directory</h1>
+<p class="text-body-lg text-on-primary-container max-w-2xl mx-auto mb-10">Discover, compare, and integrate the world's most powerful AI tools into your technical stack. High-density benchmarks and expert reviews for modern automation.</p>
+<div class="max-w-xl mx-auto flex items-center bg-surface-container-lowest p-1 rounded border-2 border-secondary shadow-xl">
+<input class="w-full bg-transparent border-none focus:ring-0 px-4 py-3 text-on-surface font-body-md" placeholder="Search by tool name, capability, or MCP protocol..." type="text"/>
+<button class="bg-secondary text-on-secondary px-8 py-3 rounded font-geist font-bold hover:bg-opacity-90 transition-all">Search</button>
+</div>
+</div>
+</section>
+<!-- Filter Section -->
+<section class="sticky top-16 z-40 bg-surface-container-lowest border-b border-outline-variant py-4">
+<div class="max-w-container-max mx-auto px-margin-desktop flex items-center gap-4 overflow-x-auto hide-scrollbar">
+<span class="material-symbols-outlined text-secondary">tune</span>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-secondary text-on-secondary font-label-sm">All Categories</button>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-surface-container text-on-surface hover:bg-secondary-fixed transition-all font-label-sm">AI Coding</button>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-surface-container text-on-surface hover:bg-secondary-fixed transition-all font-label-sm">AI Chatbots</button>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-surface-container text-on-surface hover:bg-secondary-fixed transition-all font-label-sm">AI Automation</button>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-surface-container text-on-surface hover:bg-secondary-fixed transition-all font-label-sm">AI Design</button>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-surface-container text-on-surface hover:bg-secondary-fixed transition-all font-label-sm">AI Productivity</button>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-surface-container text-on-surface hover:bg-secondary-fixed transition-all font-label-sm">MCP Servers</button>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-surface-container text-on-surface hover:bg-secondary-fixed transition-all font-label-sm">Developer Tools</button>
+</div>
+</section>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 grid grid-cols-12 gap-gutter">
+<!-- Left Content (Main) -->
+<div class="col-span-12 lg:col-span-8 space-y-16">
+<!-- Featured Tools -->
+<section>
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Featured Tools</h2>
+<p class="text-on-surface-variant font-body-md">Editor's choice for high-performance workflows.</p>
+</div>
+<a class="text-secondary font-label-sm hover:underline flex items-center gap-1" href="#">View Editorial Calendar <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Featured Card 1 -->
+<div class="group relative bg-surface-container-lowest border border-outline-variant overflow-hidden rounded-lg hover:border-secondary transition-all shadow-sm">
+<div class="aspect-video overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A high-tech digital workspace showing a complex AI coding interface with glowing neon lines and a sophisticated minimalist dashboard. The lighting is dark and cinematic with deep navy and electric blue accents, emphasizing technical precision and expert automation tools." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoGGJLlbHoij_xgA_78VPMzcQV45OjhuPg9xOYE5-lSgQnE7n1mnnOPKYdAWnkEHLznY0P_KJsBAC_zHuwPpkKp-excLwMRak7zFUEkNTFua6hd34bx1VLTxFyGZrBuYQ2Vwm_9xfRGTqiA4v-tQ_tHm6fDjW3H1K3DN76JhrIdmsl1lP_GoyassJSDvpwvDoLe_PdD3SZJJv57uul4YmQCMSgf86G_wMgrckJcBK8f31IhVNf-GsQm0FQcgclLTwKDwlm4hGRVxw"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded flex items-center justify-center text-on-primary-container font-bold">C</div>
+<div>
+<h3 class="font-headline-md text-headline-md leading-tight">Cursor</h3>
+<span class="text-label-sm text-on-surface-variant">The AI Code Editor</span>
+</div>
+</div>
+<span class="bg-secondary-fixed text-on-secondary-fixed font-label-sm px-2 py-0.5 rounded">Freemium</span>
+</div>
+<p class="text-on-surface-variant font-body-md mb-4 line-clamp-2">The next-generation code editor built for programming with AI from the ground up. Native support for Claude 3.5 Sonnet and GPT-4o.</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="text-[10px] uppercase tracking-wider font-bold text-on-surface-variant bg-surface-container px-2 py-1">Best for Large Teams</span>
+<span class="text-[10px] uppercase tracking-wider font-bold text-on-surface-variant bg-surface-container px-2 py-1">Best for React/Next.js</span>
+</div>
+<button class="w-full py-3 bg-primary text-on-primary font-geist font-bold hover:bg-secondary transition-all">Deep Dive Review</button>
+</div>
+</div>
+<!-- Featured Card 2 -->
+<div class="group relative bg-surface-container-lowest border border-outline-variant overflow-hidden rounded-lg hover:border-secondary transition-all shadow-sm">
+<div class="aspect-video overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A futuristic data center visualization with glowing server racks and intricate light trails representing high-speed AI data processing. The aesthetic is corporate modern with a technical edge, using a palette of slate grey, white, and vibrant purple highlights to create a sense of organized intelligence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlkxMPBYV9xYUdCve02fj-FDKtSPFnN5zdO6OpQYdu_A0krXRpE1o7wsMWgjOFnqc3_j5MLW0F-4g-SIs_sb0P7iglvgPop5cOcD6lbtwELLMoyZstiGg2ju4d_51o5quAFN3a50jM-dOYJozIRkb05QOe1haw_to2YJFhyTThj6SqD4r7KawmoiQQH7evwnCY6fGIoyKreFJ1V6agRE1C-lFWFlrU1hou14ylFZrUC67ceQTOAYbIoe3yWTeRJ13FIH0ZTL5MCMk"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-tertiary-container rounded flex items-center justify-center text-on-tertiary-container font-bold">W</div>
+<div>
+<h3 class="font-headline-md text-headline-md leading-tight">Windsurf</h3>
+<span class="text-label-sm text-on-surface-variant">Agentic IDE</span>
+</div>
+</div>
+<span class="bg-surface-container-highest text-on-surface font-label-sm px-2 py-0.5 rounded">Free</span>
+</div>
+<p class="text-on-surface-variant font-body-md mb-4 line-clamp-2">A high-performance IDE that treats AI as an autonomous agent. Deep context awareness through advanced indexing.</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="text-[10px] uppercase tracking-wider font-bold text-on-surface-variant bg-surface-container px-2 py-1">Best for Python</span>
+<span class="text-[10px] uppercase tracking-wider font-bold text-on-surface-variant bg-surface-container px-2 py-1">Best for Rust</span>
+</div>
+<button class="w-full py-3 bg-primary text-on-primary font-geist font-bold hover:bg-secondary transition-all">Deep Dive Review</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Comparison Engine -->
+<section class="bg-surface-container rounded-xl p-8 border border-outline-variant">
+<div class="mb-8">
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Comparison Engine</h2>
+<p class="text-on-surface-variant font-body-md">Head-to-head technical benchmarks for AI Code Editors.</p>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline">
+<th class="py-4 px-2 font-geist font-bold text-on-surface">Capability</th>
+<th class="py-4 px-2 font-geist font-bold text-primary">Cursor</th>
+<th class="py-4 px-2 font-geist font-bold text-primary">Windsurf</th>
+<th class="py-4 px-2 font-geist font-bold text-primary">VS Code + Copilot</th>
+</tr>
+</thead>
+<tbody class="text-body-md text-on-surface-variant">
+<tr class="border-b border-outline-variant">
+<td class="py-4 px-2 font-bold">Agentic Flow</td>
+<td class="py-4 px-2">Native "Composer"</td>
+<td class="py-4 px-2">Agentic Core</td>
+<td class="py-4 px-2">Plugin Dependent</td>
+</tr>
+<tr class="border-b border-outline-variant">
+<td class="py-4 px-2 font-bold">MCP Support</td>
+<td class="py-4 px-2">Partial (Beta)</td>
+<td class="py-4 px-2 text-secondary font-bold">Full Support</td>
+<td class="py-4 px-2">Experimental</td>
+</tr>
+<tr class="border-b border-outline-variant">
+<td class="py-4 px-2 font-bold">Model Choice</td>
+<td class="py-4 px-2">Multi-model</td>
+<td class="py-4 px-2">Proprietary Index</td>
+<td class="py-4 px-2">Azure Open AI</td>
+</tr>
+<tr>
+<td class="py-4 px-2 font-bold">Pricing</td>
+<td class="py-4 px-2">$20/mo</td>
+<td class="py-4 px-2">Tiered / Free</td>
+<td class="py-4 px-2">$10/mo</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-8 text-center">
+<button class="px-8 py-3 bg-secondary text-on-secondary rounded font-geist font-bold shadow-lg shadow-secondary/20">Compare More Tools</button>
+</div>
+</section>
+<!-- All Tools Grid -->
+<section>
+<div class="flex justify-between items-center mb-8">
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">All Tools</h2>
+<div class="flex gap-4">
+<select class="bg-surface-container-low border border-outline-variant text-label-sm rounded p-2 focus:ring-secondary">
+<option>Sort by: Popularity</option>
+<option>Sort by: Newest</option>
+<option>Sort by: Rating</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Tool Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-5 rounded-lg flex flex-col hover:shadow-md transition-all group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-surface-container rounded-lg border border-outline-variant flex items-center justify-center font-bold text-primary">A</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-yellow-500 text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-sm font-bold">4.9</span>
+</div>
+</div>
+<h3 class="font-headline-md text-primary mb-1">Anthropic Claude</h3>
+<p class="text-on-surface-variant font-body-md mb-4 flex-grow">Advanced AI model known for precision, safety, and 200k context window.</p>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex flex-wrap gap-2">
+<span class="text-[10px] font-bold text-on-surface-variant bg-surface-container-highest px-2 py-0.5 rounded">Freemium</span>
+</div>
+<button class="text-secondary font-label-sm hover:underline flex items-center gap-1 group-hover:translate-x-1 transition-transform">Compare <span class="material-symbols-outlined text-[14px]">add</span></button>
+</div>
+</div>
+<!-- Tool Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-5 rounded-lg flex flex-col hover:shadow-md transition-all group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-surface-container rounded-lg border border-outline-variant flex items-center justify-center font-bold text-primary">P</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-yellow-500 text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-sm font-bold">4.7</span>
+</div>
+</div>
+<h3 class="font-headline-md text-primary mb-1">Perplexity</h3>
+<p class="text-on-surface-variant font-body-md mb-4 flex-grow">AI-powered search engine providing direct answers with cited sources.</p>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex flex-wrap gap-2">
+<span class="text-[10px] font-bold text-on-surface-variant bg-surface-container-highest px-2 py-0.5 rounded">Freemium</span>
+</div>
+<button class="text-secondary font-label-sm hover:underline flex items-center gap-1 group-hover:translate-x-1 transition-transform">Compare <span class="material-symbols-outlined text-[14px]">add</span></button>
+</div>
+</div>
+<!-- Tool Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-5 rounded-lg flex flex-col hover:shadow-md transition-all group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-surface-container rounded-lg border border-outline-variant flex items-center justify-center font-bold text-primary">N</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-yellow-500 text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-sm font-bold">4.8</span>
+</div>
+</div>
+<h3 class="font-headline-md text-primary mb-1">n8n</h3>
+<p class="text-on-surface-variant font-body-md mb-4 flex-grow">Fair-code workflow automation tool. Self-hostable and node-based.</p>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex flex-wrap gap-2">
+<span class="text-[10px] font-bold text-on-surface-variant bg-surface-container-highest px-2 py-0.5 rounded">Paid</span>
+</div>
+<button class="text-secondary font-label-sm hover:underline flex items-center gap-1 group-hover:translate-x-1 transition-transform">Compare <span class="material-symbols-outlined text-[14px]">add</span></button>
+</div>
+</div>
+<!-- Tool Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-5 rounded-lg flex flex-col hover:shadow-md transition-all group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-surface-container rounded-lg border border-outline-variant flex items-center justify-center font-bold text-primary">M</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-yellow-500 text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-sm font-bold">4.6</span>
+</div>
+</div>
+<h3 class="font-headline-md text-primary mb-1">Midjourney</h3>
+<p class="text-on-surface-variant font-body-md mb-4 flex-grow">The industry standard for high-fidelity generative AI art and photography.</p>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex flex-wrap gap-2">
+<span class="text-[10px] font-bold text-on-surface-variant bg-surface-container-highest px-2 py-0.5 rounded">Paid</span>
+</div>
+<button class="text-secondary font-label-sm hover:underline flex items-center gap-1 group-hover:translate-x-1 transition-transform">Compare <span class="material-symbols-outlined text-[14px]">add</span></button>
+</div>
+</div>
+</div>
+<button class="w-full mt-10 py-4 border-2 border-dashed border-outline-variant text-on-surface-variant font-bold hover:bg-surface-container transition-all rounded-lg">Load More Tools</button>
+</section>
+</div>
+<!-- Right Sidebar -->
+<aside class="col-span-12 lg:col-span-4 space-y-12">
+<!-- Trending Tools -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6">
+<h3 class="font-headline-md text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">trending_up</span>
+                        Trending Now
+                    </h3>
+<ul class="space-y-6">
+<li class="flex items-center gap-4 group cursor-pointer">
+<span class="font-geist text-headline-md text-outline-variant group-hover:text-secondary transition-colors">01</span>
+<div>
+<h4 class="font-bold text-on-surface group-hover:text-secondary">Claude 3.5 Sonnet</h4>
+<span class="text-label-sm text-on-surface-variant">LLM Benchmarks</span>
+</div>
+</li>
+<li class="flex items-center gap-4 group cursor-pointer">
+<span class="font-geist text-headline-md text-outline-variant group-hover:text-secondary transition-colors">02</span>
+<div>
+<h4 class="font-bold text-on-surface group-hover:text-secondary">Linear + AI</h4>
+<span class="text-label-sm text-on-surface-variant">Issue Tracking</span>
+</div>
+</li>
+<li class="flex items-center gap-4 group cursor-pointer">
+<span class="font-geist text-headline-md text-outline-variant group-hover:text-secondary transition-colors">03</span>
+<div>
+<h4 class="font-bold text-on-surface group-hover:text-secondary">v0.dev</h4>
+<span class="text-label-sm text-on-surface-variant">UI Generation</span>
+</div>
+</li>
+</ul>
+</div>
+<!-- Top MCP Servers -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">dns</span>
+                            Top MCP Servers
+                        </h3>
+<span class="material-symbols-outlined text-on-surface-variant cursor-help" title="Model Context Protocol servers enable AI tools to connect with external data.">info</span>
+</div>
+<div class="space-y-4">
+<div class="p-3 bg-surface-container-lowest border border-outline-variant rounded hover:border-secondary transition-colors">
+<div class="flex justify-between mb-1">
+<span class="font-bold text-on-surface">GitHub MCP</span>
+<span class="text-label-sm text-secondary">9.4k stars</span>
+</div>
+<p class="text-[12px] text-on-surface-variant">Context for PRs, Issues, and Repos.</p>
+</div>
+<div class="p-3 bg-surface-container-lowest border border-outline-variant rounded hover:border-secondary transition-colors">
+<div class="flex justify-between mb-1">
+<span class="font-bold text-on-surface">Slack MCP</span>
+<span class="text-label-sm text-secondary">5.1k stars</span>
+</div>
+<p class="text-[12px] text-on-surface-variant">Bridge chat history into AI agents.</p>
+</div>
+<div class="p-3 bg-surface-container-lowest border border-outline-variant rounded hover:border-secondary transition-colors">
+<div class="flex justify-between mb-1">
+<span class="font-bold text-on-surface">PostgreSQL MCP</span>
+<span class="text-label-sm text-secondary">4.2k stars</span>
+</div>
+<p class="text-[12px] text-on-surface-variant">Natural language DB querying.</p>
+</div>
+</div>
+</div>
+<!-- Related Tutorials -->
+<div class="space-y-4">
+<h3 class="font-headline-md text-primary">Integration Guides</h3>
+<div class="group cursor-pointer">
+<div class="relative h-40 rounded-lg overflow-hidden mb-3">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="A macro photograph of an intricate circuit board illuminated by bioluminescent-style blue light. The setting is a dark, professional tech laboratory with soft focus on the background. The visual style is highly technical, sharp, and modern, aligning with advanced AI system tutorials." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLjPpkUo-DHSc5B0YTFVfJ3zgdLCKhK6a8sLii4URDBAp0KOMkJVmxxmS4eKjsYqlwzexQw3dqOcq0zoba35b4p83wLPodp35fmyXd2j6mq21QujOL52WiDOOO57NBuvMsyGvja8YbD-EC-V659Yb0pa3aDxOZ5_T0TZRZgj1NOYZYxE1u_0z-6F9jHUJHjt1YXf5WUW0wQeTL7dnjnv8KkunWGFHEHHT8KXLXtMegbEPnaax-fJP7kXFLK_cSMs4hP4A2U62Jmyk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<span class="absolute bottom-3 left-3 bg-secondary text-on-secondary text-[10px] font-bold px-2 py-1 rounded">GUIDE</span>
+</div>
+<h4 class="font-bold text-on-surface group-hover:text-secondary transition-colors line-clamp-2">Setting up a Multi-Agent MCP Stack in VS Code</h4>
+</div>
+<div class="group cursor-pointer">
+<div class="relative h-40 rounded-lg overflow-hidden mb-3">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="Abstract digital data visualization featuring cascading streams of white and light blue numbers over a deep midnight background. The lighting is low-key with a focus on high-contrast digital elements, creating a sense of organized, high-density information. The aesthetic is clean, technical, and corporate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCODUSwr6ewqcfcXqdw3YA59jGSsCJtH2ijL2lpWGtzS96BCobD-t0vctf9e30rLMDgd96vIG5XYzhl9xDbF2cVcgGe69QnZSP6l_Xw-Rch-tJeRiu3Dmy30swC5kgNm6Ml2Cps8zstwp1mbGy3zVOvnKHo2zI3BDNJtqTXMzwg4AVsSJeXLUqozmCJX5Bv7ExO4TVdRcfyfO9L1utOQklmsedXJZlQxUIOoCKwSTiPiOa2-ptq4duZKb2dLhcgdtDp-eOXU0pI8x8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<span class="absolute bottom-3 left-3 bg-secondary text-on-secondary text-[10px] font-bold px-2 py-1 rounded">TUTORIAL</span>
+</div>
+<h4 class="font-bold text-on-surface group-hover:text-secondary transition-colors line-clamp-2">How to build a custom AI agent for technical documentation</h4>
+</div>
+</div>
+</aside>
+</div>
+<!-- Newsletter CTA -->
+<section class="bg-primary text-on-primary py-20 px-margin-mobile">
+<div class="max-w-container-max mx-auto text-center">
+<h2 class="font-headline-xl text-headline-xl mb-4 tracking-tighter">Get the Stack</h2>
+<p class="text-body-lg text-on-primary-container max-w-xl mx-auto mb-10 opacity-80">Weekly technical deep-dives into new AI tools, benchmarking reports, and automation workflows. No fluff, just performance.</p>
+<form class="max-w-md mx-auto flex gap-2">
+<input class="flex-grow bg-white/10 border border-white/20 rounded px-4 py-3 focus:ring-secondary focus:border-secondary text-white" placeholder="Enter your work email" type="email"/>
+<button class="bg-secondary text-on-secondary px-8 py-3 rounded font-geist font-bold hover:bg-opacity-90 transition-all">Join 45k+ Pros</button>
+</form>
+<p class="mt-4 text-label-sm opacity-50">Join the world's leading AI automation community.</p>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest text-on-surface py-gutter px-margin-desktop border-t border-outline-variant">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+<div class="space-y-4">
+<span class="text-headline-sm font-headline-sm font-bold text-tertiary">FlowStack AI</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant max-w-xs">Technical Authority in Automation. We catalog the tools that define the next decade of software engineering.</p>
+</div>
+<div class="flex flex-wrap gap-8">
+<div class="flex flex-col gap-2">
+<span class="font-geist font-bold text-on-surface mb-2">Platform</span>
+<a class="font-label-sm text-on-surface-variant hover:text-secondary hover:underline transition-all" href="#">Directory</a>
+<a class="font-label-sm text-on-surface-variant hover:text-secondary hover:underline transition-all" href="#">Workflows</a>
+<a class="font-label-sm text-on-surface-variant hover:text-secondary hover:underline transition-all" href="#">Tutorials</a>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-geist font-bold text-on-surface mb-2">Company</span>
+<a class="font-label-sm text-on-surface-variant hover:text-secondary hover:underline transition-all" href="#">About</a>
+<a class="font-label-sm text-on-surface-variant hover:text-secondary hover:underline transition-all" href="#">Contact</a>
+<a class="font-label-sm text-on-surface-variant hover:text-secondary hover:underline transition-all" href="#">Privacy Policy</a>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-geist font-bold text-on-surface mb-2">Technical</span>
+<a class="font-label-sm text-on-surface-variant hover:text-secondary hover:underline transition-all" href="#">API Docs</a>
+<a class="font-label-sm text-on-surface-variant hover:text-secondary hover:underline transition-all" href="#">MCP Specs</a>
+<a class="font-label-sm text-on-surface-variant hover:text-secondary hover:underline transition-all" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto mt-16 pt-8 border-t border-outline-variant flex justify-between items-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 FlowStack AI. Technical Authority in Automation.</p>
+<div class="flex gap-4">
+<a class="text-on-surface-variant hover:text-secondary transition-all" href="#"><span class="material-symbols-outlined">share</span></a>
+<a class="text-on-surface-variant hover:text-secondary transition-all" href="#"><span class="material-symbols-outlined">language</span></a>
+</div>
+</div>
+</footer>
+<script>
+        // Keyboard shortcut simulation
+        document.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                e.preventDefault();
+                alert('Command search palette opened (Simulated)');
+            }
+        });
+    </script>
+</body></html>

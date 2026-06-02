@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Global UI styling rules.
+ * Ported VERBATIM from stitch-screens/design-system-visual-specification_3baf4c48.html (<style> block).
+ * These are canonical design-system primitives, not new design.
+ */
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.code-block {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+
+.glass-panel {
+  background: rgba(247, 249, 251, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid #cfc4c5;
+}
+
+.dark .glass-panel {
+  background: rgba(25, 28, 30, 0.8);
+  border: 1px solid #45464d;
+}
+
+/* Homepage style block (desktop-homepage-master_7cf7dfcb.html) — ported verbatim. */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(207, 196, 197, 0.3);
+}
+
+.cyan-accent {
+  color: #00d2ff;
+}
+
+::selection {
+  background: #0051d5;
+  color: white;
+}
+
+/*
+ * Article template (desktop-article-page-master_469051e6.html) — ported verbatim.
+ * Font families use the app's loaded font CSS variables instead of the source's
+ * literal 'Geist' / 'Hanken Grotesk' names, so they resolve to the self-hosted fonts.
+ */
+.prose-content h2 {
+  font-family: var(--font-geist-sans);
+  font-size: 24px;
+  font-weight: 600;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  color: #191c1e;
+}
+
+.prose-content p {
+  font-family: var(--font-hanken);
+  font-size: 18px;
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+  color: #45464d;
+}
+
+/* Scoped under .prose-content so it does not override the global .code-block font helper. */
+.prose-content .code-block {
+  background: #1b1b1b;
+  color: #e2e2e2;
+  font-family: "Courier New", Courier, monospace;
+}
+
+.sticky-toc {
+  top: 100px;
+}
+
+/* error-404-recovery-hub_559e9e5a.html — ported verbatim. */
+.tech-border {
+  border: 1px solid #e2e8f0;
+}
+
+.glow-hover:hover {
+  box-shadow: 0 4px 20px -5px rgba(0, 81, 213, 0.1);
+}
+
+/* claude-category-hub_d261ff69.html — ported verbatim. */
+.text-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, #76777d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* tools-directory-comparison-hub_a3234b35.html — ported verbatim. */
+.font-geist {
+  font-family: var(--font-geist-sans);
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* cursor-vs-windsurf-comparison_faa640a0.html — ported verbatim. */
+.hero-gradient {
+  background:
+    radial-gradient(circle at top right, #316bf315, transparent),
+    radial-gradient(circle at bottom left, #25005a10, transparent);
+}
+
+.glass-header {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cfc4c5;
+  border-radius: 10px;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}

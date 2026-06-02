@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mastering MCP with Claude Desktop | MediaHub AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#25005a",
+                    "on-secondary-container": "#fefcff",
+                    "on-tertiary-fixed-variant": "#5a00c6",
+                    "on-primary-fixed": "#131b2e",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-background": "#191c1e",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-error-container": "#93000a",
+                    "surface-bright": "#f7f9fb",
+                    "primary-fixed-dim": "#bec6e0",
+                    "inverse-surface": "#2d3133",
+                    "secondary-fixed": "#dbe1ff",
+                    "inverse-primary": "#bec6e0",
+                    "primary-container": "#131b2e",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-tertiary-fixed": "#25005a",
+                    "surface-container-high": "#e6e8ea",
+                    "secondary-container": "#316bf3",
+                    "on-secondary": "#ffffff",
+                    "background": "#f7f9fb",
+                    "tertiary-fixed": "#eaddff",
+                    "surface-variant": "#e0e3e5",
+                    "on-surface": "#191c1e",
+                    "outline": "#76777d",
+                    "primary": "#000000",
+                    "tertiary": "#000000",
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#9863ff",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#45464d",
+                    "surface-container-low": "#f2f4f6",
+                    "primary-fixed": "#dae2fd",
+                    "inverse-on-surface": "#eff1f3",
+                    "surface-dim": "#d8dadc",
+                    "surface-container": "#eceef0",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#d2bbff",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "surface-tint": "#565e74",
+                    "on-secondary-fixed": "#00174b",
+                    "secondary": "#0051d5",
+                    "outline-variant": "#c6c6cd",
+                    "surface": "#f7f9fb",
+                    "on-primary-container": "#7c839b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "container-max": "1280px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Geist"],
+                    "body-md": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-xl": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "label-sm": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .code-block {
+            background-color: #0d1117;
+            font-family: 'ui-monospace', 'Cascadia Code', 'Source Code Pro', Menlo, Monaco, Consolas, 'Courier New', monospace;
+        }
+        .pro-tip { border-left: 4px solid #316bf3; }
+        .warning { border-left: 4px solid #ba1a1a; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+    </style>
+</head>
+<body class="bg-primary-container text-white font-body-md antialiased overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-primary-container border-b border-outline-variant/10">
+<div class="flex justify-between items-center h-16 px-margin-desktop max-w-container-max mx-auto">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold tracking-tighter text-white">MEDIAHUB AI</span>
+<div class="hidden md:flex gap-6">
+<a class="font-label-sm text-label-sm text-on-primary-container hover:text-white transition-colors" href="#">Workflows</a>
+<a class="font-label-sm text-label-sm text-secondary-container font-semibold border-b-2 border-secondary-container pb-1" href="#">Tutorials</a>
+<a class="font-label-sm text-label-sm text-on-primary-container hover:text-white transition-colors" href="#">Directories</a>
+<a class="font-label-sm text-label-sm text-on-primary-container hover:text-white transition-colors" href="#">Editorial</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center bg-surface-variant/10 rounded-lg px-3 py-1.5 border border-outline-variant/20">
+<span class="material-symbols-outlined text-on-primary-container text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-label-sm w-48 placeholder:text-on-primary-container/50" placeholder="Search guides... [Cmd+K]" type="text"/>
+</div>
+<button class="font-label-sm text-label-sm px-4 py-2 hover:bg-surface-variant/10 rounded transition-all">Sign In</button>
+<button class="font-label-sm text-label-sm bg-secondary-container text-white px-4 py-2 rounded font-semibold active:scale-95 transition-transform">Join Hub</button>
+</div>
+</div>
+</nav>
+<main class="pt-24 pb-20">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 mb-8">
+<a class="font-label-sm text-label-sm text-on-primary-container hover:text-white" href="#">Home</a>
+<span class="material-symbols-outlined text-[14px] text-on-primary-container/50">chevron_right</span>
+<a class="font-label-sm text-label-sm text-on-primary-container hover:text-white" href="#">Tutorials</a>
+<span class="material-symbols-outlined text-[14px] text-on-primary-container/50">chevron_right</span>
+<span class="font-label-sm text-label-sm text-secondary-container">Claude</span>
+</nav>
+<!-- Hero Section -->
+<header class="mb-12 max-w-4xl">
+<h1 class="font-headline-xl text-headline-xl mb-4 leading-tight">Mastering the Model Context Protocol (MCP) with Claude Desktop</h1>
+<p class="font-body-lg text-body-lg text-on-primary-container mb-8 max-w-2xl">A comprehensive guide to extending your AI’s capabilities using local resources and secure data connectors for complex engineering workflows.</p>
+<div class="flex items-center gap-4">
+<img alt="Author Avatar" class="w-12 h-12 rounded-full border-2 border-secondary-container" data-alt="A professional studio portrait of a technology educator with sharp features and a kind expression. The lighting is dramatic and cinematic, using a blue-to-black gradient background to match the high-contrast technical aesthetic of the brand. The photo is high-resolution, captured on a 50mm lens with soft bokeh." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSaUWAhyWsg4eYJghxnb4AJGkbBN0GBNTiL3cArOIj9RnmFeA1QbIMJzrLxDh69xNePXLnG4G4HoVQwa7fGFv3M1tzLbJI3CXisOHivP0xUjJdcJgnzoKByeuaNQFvj3sOD7emDkKJBwDQLIPL3YRZI1wxIT8e2I7TWX0Exs__ZtvklAWNkJQMeLKkNuziC3oLWNBP6bWLomI8xHnNgZA37y-ZHQKJCO6yID_Hs6ATvhztuknYs070HjIluXHPMFPAknNUQco2y7U"/>
+<div>
+<div class="font-label-sm text-label-sm font-bold text-white">Alex Rivera</div>
+<div class="font-label-sm text-label-sm text-on-primary-container">Lead AI Strategist • Oct 24, 2024</div>
+</div>
+</div>
+</header>
+<!-- Featured Image -->
+<div class="relative w-full aspect-[21/9] mb-16 rounded-xl overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A futuristic, high-fidelity digital rendering of complex abstract connectivity nodes. Glowing neon blue and deep violet light pulses through a network of translucent glass filaments set against a midnight black void. The style is sharp, corporate-modern, and cinematic, evoking the feeling of powerful AI data streams moving through a sophisticated architecture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaozNEhcxpqwfmkOTxOPF69Z2r5O0qvV5g0wTwNUl_xgaVS9dB-3L2tMEqEhRCHEQp-amrbqUC8uByVuDlOKSX4-eEGh9tCKZt2nkPJvlWsV88c0Qu-DvLbxm34C7aRgYZm6u4qpbkgveG8LyG7TeDAtZ8heB8QyLiV5g9hnB1rfjdOdBwiI7H9l26txWcAIRegzEisw32dfeQRJHeK1N8BwSxuxtQedJM5rrZyrJygMCV8wnS7AXgNEUa1APiE8aPLCn9oVKrpTc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary-container via-transparent to-transparent opacity-60"></div>
+</div>
+<!-- Content Grid -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Left Sidebar: Sticky TOC -->
+<aside class="hidden lg:block col-span-3">
+<div class="sticky top-24 space-y-8">
+<nav>
+<h3 class="font-label-sm text-label-sm uppercase tracking-widest text-on-primary-container mb-4">Table of Contents</h3>
+<ul class="space-y-4">
+<li><a class="font-body-md text-body-md text-secondary-container border-l-2 border-secondary-container pl-4 block" href="#introduction">Introduction</a></li>
+<li><a class="font-body-md text-body-md text-on-primary-container hover:text-white pl-4 block transition-colors" href="#step-1">1. Installation</a></li>
+<li><a class="font-body-md text-body-md text-on-primary-container hover:text-white pl-4 block transition-colors" href="#step-2">2. Configuration</a></li>
+<li><a class="font-body-md text-body-md text-on-primary-container hover:text-white pl-4 block transition-colors" href="#step-3">3. Connecting Tools</a></li>
+<li><a class="font-body-md text-body-md text-on-primary-container hover:text-white pl-4 block transition-colors" href="#comparison">Comparison Analysis</a></li>
+</ul>
+</nav>
+<div class="pt-8 border-t border-outline-variant/10">
+<h3 class="font-label-sm text-label-sm uppercase tracking-widest text-on-primary-container mb-4">Share</h3>
+<div class="flex gap-4">
+<button class="w-10 h-10 rounded bg-surface-variant/5 flex items-center justify-center hover:bg-secondary-container transition-all">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+<button class="w-10 h-10 rounded bg-surface-variant/5 flex items-center justify-center hover:bg-secondary-container transition-all">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+</div>
+</aside>
+<!-- Center Article Column -->
+<article class="col-span-12 lg:col-span-6 space-y-12">
+<section class="prose prose-invert max-w-none" id="introduction">
+<p class="font-body-lg text-body-lg leading-relaxed text-on-primary-container">
+                            The Model Context Protocol (MCP) represents a paradigm shift in how we interact with LLMs. No longer confined to the static knowledge of their training data, Claude can now securely interact with your local filesystem, database, and APIs through a standardized communication layer.
+                        </p>
+</section>
+<!-- Step 1 -->
+<section id="step-1">
+<div class="flex items-center gap-3 mb-6">
+<span class="font-headline-md text-headline-md text-secondary-container opacity-50">01</span>
+<h2 class="font-headline-lg text-headline-lg">Installation</h2>
+</div>
+<p class="mb-6 text-on-primary-container">Begin by ensuring you have the latest version of Claude Desktop installed. MCP requires version 0.6.0 or higher for native server support.</p>
+<div class="code-block p-6 rounded-lg border border-outline-variant/10 relative group">
+<div class="absolute right-4 top-4 text-on-primary-container/30 font-label-sm group-hover:text-white cursor-pointer transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">content_copy</span> Copy
+                            </div>
+<pre class="text-secondary-fixed text-sm overflow-x-auto"><code># Install the MCP CLI tools
+npm install -g @modelcontextprotocol/sdk
+                            
+# Verify the installation
+mcp --version</code></pre>
+</div>
+</section>
+<!-- Callout Card -->
+<div class="pro-tip bg-secondary-container/5 p-6 rounded-r-lg">
+<div class="flex items-center gap-2 mb-2 text-secondary-container">
+<span class="material-symbols-outlined">lightbulb</span>
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider">Pro Tip</span>
+</div>
+<p class="text-on-primary-container">Use a virtual environment for MCP servers to prevent dependency conflicts between different protocol connectors.</p>
+</div>
+<!-- Step 2 -->
+<section id="step-2">
+<div class="flex items-center gap-3 mb-6">
+<span class="font-headline-md text-headline-md text-secondary-container opacity-50">02</span>
+<h2 class="font-headline-lg text-headline-lg">Configuration</h2>
+</div>
+<p class="mb-6 text-on-primary-container">The core of MCP lies in the <code class="text-secondary-fixed bg-surface-variant/10 px-1 rounded">claude_desktop_config.json</code>. This file maps specific local scripts to tools available in the UI.</p>
+<div class="code-block p-6 rounded-lg border border-outline-variant/10">
+<div class="mb-4 flex gap-2">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<div class="w-3 h-3 rounded-full bg-outline"></div>
+</div>
+<pre class="text-secondary-fixed text-sm overflow-x-auto"><code>{
+  "mcpServers": {
+    "sqlite": {
+      "command": "python",
+      "args": ["-m", "mcp_sqlite", "--db", "./data.db"]
+    }
+  }
+}</code></pre>
+</div>
+</section>
+<!-- Comparison Table -->
+<section id="comparison">
+<h2 class="font-headline-lg text-headline-lg mb-8">MCP Implementation Comparison</h2>
+<div class="overflow-x-auto rounded-lg border border-outline-variant/10">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-variant/5 border-b border-outline-variant/10">
+<tr>
+<th class="p-4 font-label-sm text-label-sm uppercase text-on-primary-container">Feature</th>
+<th class="p-4 font-label-sm text-label-sm uppercase text-white">Claude 3.5 Sonnet</th>
+<th class="p-4 font-label-sm text-label-sm uppercase text-white">GPT-4o (Custom GPT)</th>
+</tr>
+</thead>
+<tbody class="text-on-primary-container">
+<tr class="border-b border-outline-variant/5">
+<td class="p-4 font-bold text-white">Native Local MCP</td>
+<td class="p-4"><span class="material-symbols-outlined text-secondary-container">check_circle</span></td>
+<td class="p-4"><span class="material-symbols-outlined text-outline">cancel</span></td>
+</tr>
+<tr class="border-b border-outline-variant/5">
+<td class="p-4 font-bold text-white">Security Sandboxing</td>
+<td class="p-4">Enterprise Grade</td>
+<td class="p-4">Standard</td>
+</tr>
+<tr>
+<td class="p-4 font-bold text-white">Developer SDK</td>
+<td class="p-4">Open Protocol</td>
+<td class="p-4">Proprietary API</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Inline CTA -->
+<div class="glass p-8 rounded-xl flex flex-col md:flex-row items-center justify-between gap-6 border-secondary-container/20">
+<div class="flex-1">
+<h4 class="font-headline-md text-headline-md mb-2">Ready to Automate?</h4>
+<p class="text-on-primary-container">Get our curated MCP configuration template optimized for Data Analysis and Local Web Dev.</p>
+</div>
+<button class="bg-secondary-container hover:bg-secondary-container/80 text-white px-6 py-3 rounded-lg font-bold flex items-center gap-2 transition-all active:scale-95 whitespace-nowrap">
+<span class="material-symbols-outlined">download</span> Download Template
+                        </button>
+</div>
+</article>
+<!-- Right Sidebar: Stats & Related (Empty for Focus but available for Desktop Layout) -->
+<aside class="hidden lg:block col-span-3">
+<div class="space-y-8">
+<div class="p-6 border border-outline-variant/10 rounded-lg bg-surface-variant/5">
+<h4 class="font-label-sm text-label-sm uppercase tracking-widest text-on-primary-container mb-4">Tutorial Stats</h4>
+<div class="space-y-4">
+<div class="flex justify-between">
+<span class="text-on-primary-container">Difficulty</span>
+<span class="text-secondary-container font-bold">Advanced</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-primary-container">Time to Read</span>
+<span class="text-white">12 Mins</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-primary-container">Prerequisites</span>
+<span class="text-white">Python, Node.js</span>
+</div>
+</div>
+</div>
+<div>
+<h4 class="font-label-sm text-label-sm uppercase tracking-widest text-on-primary-container mb-4">Resources</h4>
+<ul class="space-y-3">
+<li><a class="flex items-center gap-2 text-on-primary-container hover:text-secondary-container transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">terminal</span> MCP Documentation</a></li>
+<li><a class="flex items-center gap-2 text-on-primary-container hover:text-secondary-container transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">data_object</span> Claude API Reference</a></li>
+</ul>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-primary-container border-t border-outline-variant/10 py-16">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-16">
+<!-- Brand & Newsletter -->
+<div class="lg:col-span-2 space-y-6">
+<span class="font-headline-lg text-headline-lg font-bold text-white">MEDIAHUB AI</span>
+<p class="text-on-primary-container max-w-sm">Elevating technical authority in the age of AI. Professional workflows, in-depth tutorials, and industry-leading analysis.</p>
+<div class="flex flex-col gap-4 max-w-md">
+<h5 class="font-label-sm text-label-sm font-bold text-white uppercase tracking-widest">Get Weekly AI Workflows</h5>
+<div class="flex gap-2">
+<input class="bg-surface-variant/5 border border-outline-variant/20 rounded px-4 py-2 flex-1 focus:border-secondary-container outline-none transition-colors" placeholder="email@company.com" type="email"/>
+<button class="bg-white text-primary-container px-6 py-2 rounded font-bold hover:bg-secondary-fixed transition-colors">Join</button>
+</div>
+</div>
+</div>
+<!-- Links 1 -->
+<div>
+<h5 class="font-label-sm text-label-sm font-bold text-white uppercase tracking-widest mb-6">Discovery</h5>
+<ul class="space-y-4">
+<li><a class="text-on-primary-container/80 hover:text-secondary-container transition-colors" href="#">Latest Tutorials</a></li>
+<li><a class="text-on-primary-container/80 hover:text-secondary-container transition-colors" href="#">Featured Workflows</a></li>
+<li><a class="text-on-primary-container/80 hover:text-secondary-container transition-colors" href="#">Tool Directory</a></li>
+<li><a class="text-on-primary-container/80 hover:text-secondary-container transition-colors" href="#">Expert Insights</a></li>
+</ul>
+</div>
+<!-- Links 2 -->
+<div>
+<h5 class="font-label-sm text-label-sm font-bold text-white uppercase tracking-widest mb-6">Company</h5>
+<ul class="space-y-4">
+<li><a class="text-on-primary-container/80 hover:text-secondary-container transition-colors" href="#">About</a></li>
+<li><a class="text-on-primary-container/80 hover:text-secondary-container transition-colors" href="#">API Status</a></li>
+<li><a class="text-on-primary-container/80 hover:text-secondary-container transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-on-primary-container/80 hover:text-secondary-container transition-colors" href="#">Contact Support</a></li>
+</ul>
+</div>
+</div>
+<!-- Bottom Row -->
+<div class="pt-8 border-t border-outline-variant/10 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-label-sm text-label-sm text-on-primary-container/50">© 2024 MediaHub AI. All rights reserved. Editorial Authority &amp; Technical Excellence.</p>
+<div class="flex gap-6">
+<a class="text-on-primary-container/50 hover:text-white" href="#"><span class="material-symbols-outlined text-[20px]">language</span></a>
+<a class="text-on-primary-container/50 hover:text-white" href="#"><span class="material-symbols-outlined text-[20px]">public</span></a>
+<a class="text-on-primary-container/50 hover:text-white" href="#"><span class="material-symbols-outlined text-[20px]">code</span></a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Simple scrollspy and interaction logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const tocLinks = document.querySelectorAll('aside nav ul li a');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= (sectionTop - 150)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                tocLinks.forEach(link => {
+                    link.classList.remove('text-secondary-container', 'border-l-2', 'border-secondary-container');
+                    link.classList.add('text-on-primary-container');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('text-secondary-container', 'border-l-2', 'border-secondary-container');
+                        link.classList.remove('text-on-primary-container');
+                    }
+                });
+            });
+
+            // Keyboard shortcut placeholder
+            document.addEventListener('keydown', (e) => {
+                if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                    e.preventDefault();
+                    document.querySelector('input[placeholder*="[Cmd+K]"]').focus();
+                }
+            });
+        });
+    </script>
+</body></html>

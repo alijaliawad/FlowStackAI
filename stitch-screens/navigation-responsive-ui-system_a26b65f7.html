@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlowStack AI | Theme Switching System</title>
+<!-- Google Fonts: Geist & Hanken Grotesk -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#fefcff",
+                        "surface-container-highest": "#e0e3e5",
+                        "secondary-container": "#316bf3",
+                        "on-primary-fixed-variant": "#474747",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-dim": "#d8dadc",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "primary-fixed": "#e2e2e2",
+                        "on-tertiary-fixed-variant": "#5a00c6",
+                        "on-surface": "#191c1e",
+                        "inverse-primary": "#c6c6c6",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "primary": "#000000",
+                        "outline": "#7e7576",
+                        "on-primary-fixed": "#1b1b1b",
+                        "on-error-container": "#93000a",
+                        "background": "#f7f9fb",
+                        "tertiary-fixed-dim": "#d2bbff",
+                        "on-primary-container": "#848484",
+                        "surface-tint": "#5e5e5e",
+                        "on-error": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#0051d5",
+                        "on-surface-variant": "#4c4546",
+                        "on-tertiary-fixed": "#25005a",
+                        "on-secondary-fixed": "#00174b",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c6c6cd",
+                        "surface-variant": "#e0e3e5",
+                        "secondary-fixed": "#dbe1ff",
+                        "surface-bright": "#f7f9fb",
+                        "tertiary": "#000000",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#25005a",
+                        "surface": "#f7f9fb",
+                        "primary-container": "#1b1b1b",
+                        "inverse-surface": "#2d3133",
+                        "surface-container-low": "#f2f4f6",
+                        "on-tertiary-container": "#9863ff",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary-fixed": "#eaddff",
+                        "on-secondary-fixed-variant": "#003ea7",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "container-max": "1280px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Geist"],
+                        "headline-xl": ["Geist"],
+                        "body-md": ["Hanken Grotesk"],
+                        "label-xs": ["Geist"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "headline-lg-mobile": ["Geist"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-xs": ["10px", {"lineHeight": "12px", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(198, 198, 205, 0.4);
+        }
+        .dark .glass-card {
+            background: rgba(27, 27, 27, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .theme-transition {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .chart-glow {
+            filter: drop-shadow(0 0 8px rgba(0, 81, 213, 0.3));
+        }
+        .dark .chart-glow {
+            filter: drop-shadow(0 0 12px rgba(180, 197, 255, 0.5));
+        }
+    </style>
+</head>
+<body class="bg-surface dark:bg-primary-container text-on-surface dark:text-on-primary-fixed transition-colors duration-500 font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/95 dark:bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant dark:border-outline/20">
+<div class="flex items-center justify-between px-margin-desktop h-16 max-w-container-max mx-auto">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold tracking-tighter text-primary dark:text-on-surface">FlowStack AI</span>
+<div class="hidden md:flex gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-secondary transition-colors duration-200" href="#">Workflows</a>
+<a class="font-label-sm text-label-sm text-secondary dark:text-secondary-fixed-dim font-bold border-b-2 border-secondary" href="#">Components</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-secondary transition-colors duration-200" href="#">Solutions</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-secondary transition-colors duration-200" href="#">Docs</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary dark:text-on-surface p-2 hover:bg-surface-container-high rounded-full transition-all active:scale-95" id="theme-icon" onclick="toggleTheme()">dark_mode</button>
+<span class="material-symbols-outlined text-primary dark:text-on-surface">search</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGGqPekjomeNhqhCoczAs30sm6q2OYQKlyFfzdhkknJAbk94bAcZlnb9TkA4POUmHfYfD2iRXAkd3IbQhOYlYqQGErFvTXK0YtHkIUBrsQAtUX5L3YoesOj5mBQeFXMqEArbhdhdVKOAapEPyXVUVbBhhY4gdNC-T8v6UPnhY-dLJolsgvsZZ-_WLwEp4p4Q3syvJdNTaUt5Q03sdZ4XWKiBkYyQgqBicHwiTbLdO3gWmABlavotwVvHebFPf5ejUigRRx-Vfb_7M"/>
+</div>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col p-4 gap-2 h-screen w-64 fixed left-0 top-16 bg-surface-container-low dark:bg-surface-container-highest border-r border-outline-variant dark:border-outline/10 z-40">
+<div class="py-4 px-2 mb-4">
+<h2 class="font-headline-md text-headline-md text-primary dark:text-on-surface">System</h2>
+<p class="font-label-xs text-label-xs text-on-surface-variant uppercase opacity-70">Architecture Dashboard</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary text-on-secondary rounded-lg active:scale-[0.98] transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-dim rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-label-sm text-label-sm">Library</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-dim rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">bolt</span>
+<span class="font-label-sm text-label-sm">Automation</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-dim rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-label-sm text-label-sm">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-dim rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-2">
+<button class="w-full py-3 bg-primary text-on-primary font-label-sm text-label-sm uppercase tracking-widest rounded transition-all active:scale-95">
+                New Workflow
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:ml-64 pt-24 px-margin-mobile md:px-margin-desktop pb-20 max-w-container-max mx-auto">
+<!-- Theme Controller Header -->
+<section class="mb-16">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-8 border-b border-outline-variant pb-8">
+<div class="max-w-2xl">
+<span class="font-label-xs text-label-xs text-secondary dark:text-secondary-fixed-dim uppercase tracking-widest mb-2 block">System Engineering</span>
+<h1 class="font-headline-xl text-headline-xl mb-4 leading-tight">Theme Switching <br/>Architecture.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant dark:text-primary-fixed-dim max-w-xl">
+                        A dual-engine visual system engineered for maximum performance. Seamlessly transition between high-velocity Dark Mode and precision-focused Light Mode.
+                    </p>
+</div>
+<div class="glass-card p-6 rounded-xl flex flex-col gap-4 min-w-[300px]">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-bold">Persistence Engine</span>
+<div class="w-12 h-6 bg-secondary rounded-full relative flex items-center px-1">
+<div class="w-4 h-4 bg-white rounded-full absolute right-1 shadow-sm"></div>
+</div>
+</div>
+<p class="font-label-xs text-label-xs text-on-surface-variant">Syncs with OS preferences automatically via the 'System Sync' protocol.</p>
+<button class="w-full bg-primary text-on-primary py-3 rounded font-label-sm text-label-sm flex items-center justify-center gap-2 transition-transform active:scale-[0.98]" onclick="toggleTheme()">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+                        Trigger Transition
+                    </button>
+</div>
+</div>
+</section>
+<!-- Bento Comparison Grid -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Article Cards Comparison -->
+<div class="md:col-span-8 group">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-md text-headline-md">Adaptive Interface Modules</h3>
+<span class="font-label-xs text-label-xs px-2 py-1 bg-surface-container-highest dark:bg-primary-container border border-outline-variant rounded">Module 01: Article</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter">
+<!-- Light Card Simulation -->
+<div class="bg-white border border-outline-variant p-6 rounded-lg theme-transition hover:border-secondary transition-all">
+<div class="w-full aspect-video bg-surface-container-low mb-4 rounded overflow-hidden">
+<img alt="Cyber security imagery" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A clean, high-contrast overhead photograph of several modern server racks with subtle blue and white led indicators blinking in the darkness. The lighting is crisp and cool, highlighting the metallic textures and precise engineering of the data center. The overall aesthetic is professional, architectural, and highly technical." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ_qACHW5JH9PnqcWWACuAEw0kYSysAPbKOb1aukgTZ0VYxTXk5Yzs9OLfv3hnjb5o5z9rRhfi7IWfuUpA_dq6Nu60g-eS3ETGmkKIZ7mKRKoYHYPM3EdZKvNs0I2KeB9ur08Ix8-qnGfJ_cjx70JwuM2RiEBbnkSfBSpFoziByptipVG4lBzawHvMP9QeY56wy7ZSbQzbbpi4AeZifmiQdeLkDl-SSlDcNAkRfFh86Pxy9AUGRC_ZssoKqAI0BPfjN4rpRSax5IM"/>
+</div>
+<span class="font-label-xs text-label-xs text-secondary uppercase mb-2 block">Engineering Journal</span>
+<h4 class="font-headline-md text-headline-md text-primary mb-2">Architecting for Scale</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Exploring the modular patterns of FlowStack's new UI engine.</p>
+</div>
+<!-- Dark Card Simulation -->
+<div class="bg-primary-container border border-white/10 p-6 rounded-lg theme-transition hover:border-secondary-fixed-dim transition-all">
+<div class="w-full aspect-video bg-black/40 mb-4 rounded overflow-hidden">
+<img alt="Cyber security imagery" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700" data-alt="A cinematic, low-light shot of an advanced technology laboratory at night. Minimalist glowing interfaces and neon blue fiber optic cables provide the primary light sources, casting long, dramatic shadows across smooth dark surfaces. The atmosphere is mysterious, futuristic, and emphasizes a high-end tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsc_vT4q2cD8eEhDc_-ruJHu76vRUtohC4Tt3MCipr1-zrsmJYxfVdLGhHwiAwiKy7P3ePtSuCdrrzirYPEL-g_W6z9o8gYwki5GKeUBkhNHrEd1TtaS9RS2jwHr8JLBk5GTgkgxYNwqkUkQq_PaZntIDV0CnApTvsycdJAh9DB9qKk8a8eIgD1LEoJAbpu0cn-16_sc15i2zo6TLYyMBsF8NQRtdKmYMFa7-cFIw76FHUipi2RzXFgjVw3c6YdeRuYqHWKNSKzLc"/>
+</div>
+<span class="font-label-xs text-label-xs text-secondary-fixed-dim uppercase mb-2 block">Technical Deep-dive</span>
+<h4 class="font-headline-md text-headline-md text-white mb-2">Neural Flow Patterns</h4>
+<p class="font-body-md text-body-md text-on-surface-variant/80">Defining the visual hierarchy within low-light environments.</p>
+</div>
+</div>
+</div>
+<!-- Glassmorphism Adaptation -->
+<div class="md:col-span-4 flex flex-col gap-gutter">
+<div class="flex-1 glass-card p-8 rounded-lg flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-[48px] text-secondary mb-4">blur_on</span>
+<h3 class="font-headline-md text-headline-md mb-2">Glass Adaptation</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Subtle frosted surfaces in light, deep dimensional blurs in dark.</p>
+<div class="mt-6 w-full h-24 rounded-lg bg-gradient-to-br from-secondary to-tertiary-container relative overflow-hidden">
+<div class="absolute inset-4 glass-card rounded-lg flex items-center justify-center font-label-xs text-label-xs">
+                            SURFACE LAYER
+                        </div>
+</div>
+</div>
+</div>
+<!-- Code Blocks Comparison -->
+<div class="md:col-span-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-md text-headline-md">High-Contrast Syntax</h3>
+<span class="font-label-xs text-label-xs px-2 py-1 bg-surface-container-highest dark:bg-primary-container border border-outline-variant rounded">Module 02: Syntax</span>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<!-- Dark Syntax (The Premium Look) -->
+<div class="bg-primary-container text-primary-fixed-dim p-6 rounded-lg font-mono text-sm border border-outline/20 relative">
+<div class="absolute top-4 right-4 text-label-xs opacity-40">DARK_THEME</div>
+<p><span class="text-secondary-fixed-dim">const</span> themeEngine = <span class="text-tertiary-fixed-dim">new</span> <span class="text-white">FlowStack</span>({</p>
+<p class="pl-4">mode: <span class="text-secondary-fixed-dim">'cinematic-dark'</span>,</p>
+<p class="pl-4">contrast: <span class="text-secondary-fixed-dim">1.2</span>,</p>
+<p class="pl-4">smoothing: <span class="text-secondary-fixed-dim">true</span></p>
+<p>});</p>
+</div>
+<!-- Light Syntax (The Sharp Look) -->
+<div class="bg-surface-container-low text-on-surface-variant p-6 rounded-lg font-mono text-sm border border-outline-variant relative">
+<div class="absolute top-4 right-4 text-label-xs opacity-40">LIGHT_THEME</div>
+<p><span class="text-secondary font-bold">const</span> themeEngine = <span class="text-primary font-bold">new</span> <span class="text-primary">FlowStack</span>({</p>
+<p class="pl-4">mode: <span class="text-secondary">'precise-light'</span>,</p>
+<p class="pl-4">contrast: <span class="text-secondary">1.0</span>,</p>
+<p class="pl-4">smoothing: <span class="text-secondary">true</span></p>
+<p>});</p>
+</div>
+</div>
+</div>
+<!-- Latency Charts Comparison -->
+<div class="md:col-span-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-md text-headline-md">Visual Data Precision</h3>
+<span class="font-label-xs text-label-xs px-2 py-1 bg-surface-container-highest dark:bg-primary-container border border-outline-variant rounded">Module 03: Telemetry</span>
+</div>
+<div class="glass-card p-6 rounded-lg h-full relative overflow-hidden group">
+<div class="flex items-center gap-4 mb-8">
+<div class="flex-1">
+<span class="font-label-xs text-label-xs opacity-60 block">AVERAGE LATENCY</span>
+<span class="font-headline-md text-headline-md text-secondary">24ms <span class="text-xs opacity-50 font-normal">(-12%)</span></span>
+</div>
+<div class="flex gap-1">
+<div class="w-1 h-4 bg-secondary/20"></div>
+<div class="w-1 h-6 bg-secondary/40"></div>
+<div class="w-1 h-8 bg-secondary"></div>
+</div>
+</div>
+<div class="relative h-32 flex items-end gap-1">
+<!-- Simulated Chart Bars -->
+<div class="flex-1 bg-secondary/10 dark:bg-secondary/20 h-[60%] chart-glow"></div>
+<div class="flex-1 bg-secondary/10 dark:bg-secondary/20 h-[40%] chart-glow"></div>
+<div class="flex-1 bg-secondary/10 dark:bg-secondary/20 h-[80%] chart-glow"></div>
+<div class="flex-1 bg-secondary/10 dark:bg-secondary/20 h-[50%] chart-glow"></div>
+<div class="flex-1 bg-secondary/10 dark:bg-secondary/20 h-[90%] chart-glow"></div>
+<div class="flex-1 bg-secondary h-[75%] chart-glow"></div>
+<div class="flex-1 bg-secondary/10 dark:bg-secondary/20 h-[65%] chart-glow"></div>
+<div class="flex-1 bg-secondary/10 dark:bg-secondary/20 h-[45%] chart-glow"></div>
+</div>
+<div class="mt-4 flex justify-between font-label-xs text-label-xs opacity-50">
+<span>08:00</span>
+<span>12:00</span>
+<span>16:00</span>
+<span>20:00</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Accessibility Section -->
+<section class="mt-20 border-t border-outline-variant pt-12">
+<div class="flex flex-col md:flex-row gap-12">
+<div class="md:w-1/3">
+<h3 class="font-headline-md text-headline-md mb-4">Accessibility &amp; Contrast</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                        FlowStack AI targets WCAG 2.1 AA compliance across all components. Our theme engine dynamically adjusts contrast ratios to ensure maximum readability in varying ambient light conditions.
+                    </p>
+<div class="flex gap-4">
+<div class="px-3 py-1 border border-outline rounded font-label-sm text-label-sm">AA 4.5:1</div>
+<div class="px-3 py-1 bg-primary text-on-primary rounded font-label-sm text-label-sm">AAA 7.0:1</div>
+</div>
+</div>
+<div class="flex-1 grid grid-cols-2 sm:grid-cols-4 gap-4">
+<div class="p-6 bg-surface-container rounded flex flex-col items-center justify-center gap-2">
+<span class="material-symbols-outlined text-secondary">visibility</span>
+<span class="font-label-sm text-label-sm">Legibility</span>
+</div>
+<div class="p-6 bg-surface-container rounded flex flex-col items-center justify-center gap-2">
+<span class="material-symbols-outlined text-secondary">palette</span>
+<span class="font-label-sm text-label-sm">Color Blind</span>
+</div>
+<div class="p-6 bg-surface-container rounded flex flex-col items-center justify-center gap-2">
+<span class="material-symbols-outlined text-secondary">text_fields</span>
+<span class="font-label-sm text-label-sm">Scaling</span>
+</div>
+<div class="p-6 bg-surface-container rounded flex flex-col items-center justify-center gap-2">
+<span class="material-symbols-outlined text-secondary">touch_app</span>
+<span class="font-label-sm text-label-sm">Targets</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-8 mt-auto bg-surface-container-lowest dark:bg-primary-container border-t border-outline-variant dark:border-outline/10">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop max-w-container-max mx-auto gap-4">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-widest text-on-surface-variant dark:text-primary-fixed">FlowStack AI</span>
+<div class="flex gap-8">
+<a class="font-label-xs text-label-xs text-on-surface-variant dark:text-on-primary-fixed-variant hover:text-secondary transition-colors duration-200" href="#">Privacy</a>
+<a class="font-label-xs text-label-xs text-on-surface-variant dark:text-on-primary-fixed-variant hover:text-secondary transition-colors duration-200" href="#">Terms</a>
+<a class="font-label-xs text-label-xs text-on-surface-variant dark:text-on-primary-fixed-variant hover:text-secondary transition-colors duration-200" href="#">Changelog</a>
+<a class="font-label-xs text-label-xs text-on-surface-variant dark:text-on-primary-fixed-variant hover:text-secondary transition-colors duration-200" href="#">Status</a>
+</div>
+<p class="font-label-xs text-label-xs text-on-surface-variant dark:text-on-primary-fixed-variant">© 2024 FlowStack AI. Built for Performance.</p>
+</div>
+</footer>
+<script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                icon.textContent = 'dark_mode';
+            } else {
+                html.classList.remove('light');
+                html.classList.add('dark');
+                icon.textContent = 'light_mode';
+            }
+        }
+
+        // Interaction for chart bars
+        document.querySelectorAll('.chart-glow').forEach(bar => {
+            bar.addEventListener('mouseover', () => {
+                bar.style.transform = 'scaleY(1.1)';
+                bar.style.transition = 'transform 0.3s ease';
+            });
+            bar.addEventListener('mouseout', () => {
+                bar.style.transform = 'scaleY(1)';
+            });
+        });
+    </script>
+</body></html>

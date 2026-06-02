@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Elias Sterling | FlowStack AI Editorial</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Hanken Grotesk', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .font-headline {
+            font-family: 'Geist', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(19, 27, 46, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(118, 119, 125, 0.2);
+        }
+        .architectural-border {
+            border: 1px solid rgba(118, 119, 125, 0.2);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#eceef0",
+                      "surface-bright": "#f7f9fb",
+                      "secondary-fixed": "#dbe1ff",
+                      "primary-fixed-dim": "#bec6e0",
+                      "on-tertiary-fixed": "#25005a",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "tertiary-fixed-dim": "#d2bbff",
+                      "on-primary-fixed": "#131b2e",
+                      "secondary-container": "#316bf3",
+                      "outline": "#76777d",
+                      "inverse-surface": "#2d3133",
+                      "surface-dim": "#d8dadc",
+                      "tertiary-fixed": "#eaddff",
+                      "on-primary-container": "#7c839b",
+                      "surface-container-high": "#e6e8ea",
+                      "error-container": "#ffdad6",
+                      "surface-container-low": "#f2f4f6",
+                      "secondary-fixed-dim": "#b4c5ff",
+                      "error": "#ba1a1a",
+                      "on-background": "#191c1e",
+                      "on-tertiary-fixed-variant": "#5a00c6",
+                      "tertiary": "#000000",
+                      "inverse-primary": "#bec6e0",
+                      "background": "#f7f9fb",
+                      "on-surface": "#191c1e",
+                      "primary-fixed": "#dae2fd",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "inverse-on-surface": "#eff1f3",
+                      "surface-container-highest": "#e0e3e5",
+                      "on-error": "#ffffff",
+                      "on-tertiary-container": "#9863ff",
+                      "surface-variant": "#e0e3e5",
+                      "tertiary-container": "#25005a",
+                      "on-error-container": "#93000a",
+                      "surface-tint": "#565e74",
+                      "primary-container": "#131b2e",
+                      "primary": "#000000",
+                      "on-surface-variant": "#45464d",
+                      "on-secondary-container": "#fefcff",
+                      "on-secondary-fixed": "#00174b",
+                      "on-secondary-fixed-variant": "#003ea8",
+                      "on-primary": "#ffffff",
+                      "outline-variant": "#c6c6cd",
+                      "secondary": "#0051d5",
+                      "surface": "#f7f9fb"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "container-max": "1280px",
+                      "margin-desktop": "64px",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "headline-xl": ["Geist"],
+                      "body-lg": ["Hanken Grotesk"],
+                      "headline-lg": ["Geist"],
+                      "headline-md": ["Geist"],
+                      "headline-lg-mobile": ["Geist"],
+                      "body-md": ["Hanken Grotesk"],
+                      "label-sm": ["Geist"]
+              },
+              "fontSize": {
+                      "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-primary-container text-on-primary-fixed selection:bg-secondary-container selection:text-white">
+<!-- Top Navigation Anchor -->
+<header class="sticky top-0 z-50 bg-primary-container/80 backdrop-blur-md border-b border-outline-variant/20">
+<div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold tracking-tight text-on-primary-fixed">FlowStack AI</div>
+<nav class="hidden md:flex space-x-8">
+<a class="text-on-surface-variant hover:text-secondary-fixed transition-colors font-body-md" href="#">Workflows</a>
+<a class="text-on-surface-variant hover:text-secondary-fixed transition-colors font-body-md" href="#">Tutorials</a>
+<a class="text-secondary-fixed font-bold border-b-2 border-secondary font-body-md" href="#">Authors</a>
+<a class="text-on-surface-variant hover:text-secondary-fixed transition-colors font-body-md" href="#">Editorial</a>
+</nav>
+<div class="flex items-center space-x-6">
+<span class="material-symbols-outlined text-on-primary-container cursor-pointer hover:text-secondary-fixed">search</span>
+<span class="material-symbols-outlined text-on-primary-container cursor-pointer hover:text-secondary-fixed">settings_brightness</span>
+<button class="bg-secondary text-white px-6 py-2 rounded font-label-sm uppercase tracking-wider hover:bg-secondary-container transition-all">Sign In</button>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-desktop py-12">
+<!-- Hero: Author Profile Section -->
+<section class="relative mb-20">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Profile Image & Quick Identity -->
+<div class="lg:col-span-4 space-y-8">
+<div class="relative group">
+<div class="absolute -inset-1 bg-gradient-to-tr from-secondary to-tertiary-container rounded blur opacity-25 group-hover:opacity-40 transition duration-1000"></div>
+<img alt="Elias Sterling" class="relative w-full aspect-square object-cover grayscale hover:grayscale-0 transition-all duration-500 architectural-border" data-alt="A cinematic, high-contrast black and white portrait of a man in his late 30s with a sharp, intellectual gaze. He is wearing a dark, structured blazer in a minimalist architectural studio with soft, directional lighting. The atmosphere is professional, technical, and sophisticated, perfectly aligned with a dark-themed premium editorial interface using deep navy and slate tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCnQUhj-wffRYM2LrZ8CIRb9BIxpvS-2L8gLXxVUNx6lZQzuDpU0FQeCMOtAwrFgF23-WOFNmUQnxpebBkwbY0hbqwNdz16Y4c73HoyJwKtclbfUd-cF378J_x2Cs1wU-Iz0sNeJj03_8BdxbaUN7WGMg2b-cWfQDe7ve7BunzJOWh6wsFp2PZp-cj8aDhqRfukXlmZjY1oTMOlyXyCKS01JF6gysJYM4MFmjL_urKrD8zBrkJx7dDlJ5kOIibh_IhDGQxh7pW2g0"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="bg-secondary text-white text-[10px] font-bold px-2 py-1 uppercase tracking-tighter">Verified Authority</span>
+</div>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-2 gap-px bg-outline-variant/20 architectural-border">
+<div class="bg-primary-container p-6">
+<div class="text-on-primary-container font-label-sm uppercase mb-1">Total Articles</div>
+<div class="text-headline-md font-headline-md font-bold">142</div>
+</div>
+<div class="bg-primary-container p-6">
+<div class="text-on-primary-container font-label-sm uppercase mb-1">Readers</div>
+<div class="text-headline-md font-headline-md font-bold">890k+</div>
+</div>
+<div class="bg-primary-container p-6 col-span-2">
+<div class="flex items-center justify-between">
+<div>
+<div class="text-on-primary-container font-label-sm uppercase mb-1">Verification Status</div>
+<div class="text-body-md font-bold text-secondary-fixed">Tier 1 Technical Auditor</div>
+</div>
+<span class="material-symbols-outlined text-secondary-fixed text-4xl" data-weight="fill">verified_user</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bio & Expertise -->
+<div class="lg:col-span-8 space-y-10">
+<div>
+<h1 class="font-headline-xl text-headline-xl text-white mb-2">Elias Sterling</h1>
+<p class="text-secondary-fixed font-headline-md text-headline-md opacity-80 mb-6">Lead Editorial Architect</p>
+<div class="flex flex-wrap gap-3 mb-8">
+<span class="px-4 py-1.5 bg-secondary-container/20 border border-secondary/30 text-secondary-fixed text-label-sm uppercase tracking-widest">Claude 3.5 Sonnet</span>
+<span class="px-4 py-1.5 bg-tertiary-container/20 border border-tertiary-fixed-dim/30 text-tertiary-fixed-dim text-label-sm uppercase tracking-widest">MCP Architecture</span>
+<span class="px-4 py-1.5 bg-on-primary-fixed-variant/20 border border-outline/30 text-on-primary-fixed-variant text-label-sm uppercase tracking-widest">Agentic Workflows</span>
+</div>
+<div class="prose prose-invert max-w-none">
+<p class="text-body-lg text-on-primary-container leading-relaxed mb-6">
+                                With over a decade of experience at the intersection of technical documentation and automation strategy, Elias leads the editorial direction at FlowStack AI. His work focuses on the systematization of LLM interactions and the deployment of Model Context Protocol (MCP) in enterprise environments. 
+                            </p>
+<p class="text-body-lg text-on-primary-container leading-relaxed">
+                                Formerly a systems architect at several Tier 1 tech firms, Elias now translates complex agentic frameworks into actionable, verified editorial content. He ensures every workflow published under the FlowStack banner meets rigorous technical standards for scalability and safety.
+                            </p>
+</div>
+</div>
+<!-- Call to Action -->
+<div class="flex gap-4">
+<button class="bg-white text-primary px-8 py-4 rounded-sm font-bold flex items-center gap-3 hover:bg-secondary-fixed transition-all group">
+                            Follow Updates
+                            <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<button class="border border-outline/40 text-white px-8 py-4 rounded-sm font-bold hover:bg-white/5 transition-all">
+                            View Public Repo
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+<!-- Main Content: Latest Contributions -->
+<div class="lg:col-span-8 space-y-12">
+<div class="flex items-end justify-between border-b border-outline-variant/10 pb-4">
+<h2 class="font-headline-lg text-headline-lg text-white">Latest Contributions</h2>
+<a class="text-secondary-fixed text-label-sm uppercase tracking-widest hover:underline" href="#">Browse All 142 Articles</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Contribution Card 1 -->
+<div class="group space-y-4">
+<div class="overflow-hidden architectural-border bg-black aspect-video relative">
+<img alt="MCP Server Implementation" class="w-full h-full object-cover opacity-60 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" data-alt="A complex 3D abstract visualization of server racks and interconnected digital nodes. Glowing blue lines and neon violet pulses represent data flow and neural connections in a dark, high-tech void. The aesthetic is clean, sharp, and corporate modern, utilizing cinematic lighting to emphasize technical precision and AI integration." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlni2FqhuGsgsANQYGXxom5nDfyYzOalHMVMVihrfPkT8N4a3z1VAuAyHvePFzOUIHYKRReLeAG10iqS3mK-nCs2YOrQv74X7ip_rf3NR9N4B7HlEe9l_5ByJKzbte5Z1-Qkc0RzEzKTTAuPRILK4Z0NtYAqaf_9LATsBJgEAG3DQtDzuvMDG3gM2LKh-XiEA_mlq2MjdfUYbMWO-qnVSHqFMrziYll63bXUPb9XFjqp4hN96HiTLkV1BJh6uRp1czd4_avuAdBWg"/>
+<div class="absolute top-4 left-4 bg-secondary-container text-white text-[10px] font-bold px-2 py-1 uppercase">Technical Guide</div>
+</div>
+<div class="space-y-2">
+<div class="text-on-primary-container text-label-sm uppercase tracking-tighter">October 14, 2024</div>
+<h3 class="font-headline-md text-headline-md text-white group-hover:text-secondary-fixed transition-colors">Implementing Custom MCP Servers for Local Database Context</h3>
+<p class="text-body-md text-on-primary-container line-clamp-2">A deep dive into bridging the gap between Claude 3.5 and your proprietary SQL schemas using the Model Context Protocol.</p>
+</div>
+</div>
+<!-- Contribution Card 2 -->
+<div class="group space-y-4">
+<div class="overflow-hidden architectural-border bg-black aspect-video relative">
+<img alt="Agentic Loops" class="w-full h-full object-cover opacity-60 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" data-alt="Minimalist geometric abstraction of a circular feedback loop made of glass and glowing fiber optic elements. The background is a deep midnight blue with subtle atmospheric fog. Sharp architectural lines and high-end lighting create a sense of advanced automation and editorial authority in a technical media hub environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8Amn4PtVlcKaPhSaDS3z2p78Jx-gnBrScnoBb6DKmDmT2sjQbwYXIJppVrAZfr8w1l4nPXayDOIbn5cGCrGvsS_qXGB16BtAjHUcCVUTc_NOZ0jdQma_vT8_N6LokXviyNG7uJ3Mbi0Lenq9-GcZe7ygxtqqC-JzTxqjAfhTIbIlemtC_kP0GEzOIeZAj_dZyRkUhSg3wb6rD9I9JJp6A_PORxIYATkpGAFvjIbJegZDjo9pIVfDJkQ-O09Ykw8sU74CrS2udh04"/>
+<div class="absolute top-4 left-4 bg-tertiary-container text-on-tertiary-container text-[10px] font-bold px-2 py-1 uppercase">Workflow Theory</div>
+</div>
+<div class="space-y-2">
+<div class="text-on-primary-container text-label-sm uppercase tracking-tighter">October 09, 2024</div>
+<h3 class="font-headline-md text-headline-md text-white group-hover:text-secondary-fixed transition-colors">The Hierarchy of Agentic Loops: Beyond Simple Prompting</h3>
+<p class="text-body-md text-on-primary-container line-clamp-2">Exploring multi-step recursive reasoning architectures and how to prevent 'agentic drift' in production pipelines.</p>
+</div>
+</div>
+<!-- Contribution Card 3 -->
+<div class="group space-y-4">
+<div class="overflow-hidden architectural-border bg-black aspect-video relative">
+<img alt="Automation Scalability" class="w-full h-full object-cover opacity-60 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" data-alt="A breathtaking satellite view of a digital earth glowing with intricate networks of white light across a deep indigo surface. The image represents global connectivity and massive data scale. The lighting is crisp and sophisticated, following a high-velocity media hub aesthetic that values readability and information density within a technical framework." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSFy0aQ-4ogvgCXBo5z44wdD3isks8vcCDOdnrKoztWcoE5-ub4mmiDD1IMnhdGeaHWxeZtWi99fnFvIb2eG1YWnNbP7O6UNC28HgE8hHjDFFdUi9gw9ZpcWfcsUYWOMMBC502b2TQ-WaS6A8h7vWTTdQTN8b0SPE_dgW0nUtcQpdCRm79lmS2sF2O7vPqgS_ehShG1HLxSyerKs1zlK8RZP9q6aGAitLpxUyyGpwGXdj6FBFGsZmPhoQOvBAzF0PD7OqrEuLwYj4"/>
+<div class="absolute top-4 left-4 bg-secondary-container text-white text-[10px] font-bold px-2 py-1 uppercase">Case Study</div>
+</div>
+<div class="space-y-2">
+<div class="text-on-primary-container text-label-sm uppercase tracking-tighter">September 28, 2024</div>
+<h3 class="font-headline-md text-headline-md text-white group-hover:text-secondary-fixed transition-colors">Scaling Editorial Workflows with 100+ Autonomous Contributors</h3>
+<p class="text-body-md text-on-primary-container line-clamp-2">How FlowStack AI uses its own stack to manage the content verification pipeline at scale without losing human oversight.</p>
+</div>
+</div>
+<!-- Contribution Card 4 -->
+<div class="group space-y-4">
+<div class="overflow-hidden architectural-border bg-black aspect-video relative">
+<img alt="Security and LLMs" class="w-top h-full object-cover opacity-60 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" data-alt="Sleek, microscopic view of a cyber-security circuit board with glowing electric blue traces and crystalline components. The mood is clinical and precise, set against a dark premium backdrop. The image evokes organized intelligence and technical expertise, reinforcing the editorial authority of the platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrQEkAEwgvw0kQgz_h8_vkT6UD2_octu9n7Kwab-g484IAN6UWgSsXCIicB4leMwRbusQTNbiPxr4cLg9drye9NUJqSg1iu5sTJ4ppA8x8P0rnSXSlqe75btGUDIEh7ht94g-dqZ_zqWM8tgq2oIUB0OABBXf5EUMrwUaeecnfA_1_DeeAW1khobot1b-_KAMAxaYTw4n0DsoDeNN0I5XzTAwtxy50E1msB_OtK53AtCj2MerkrvM1ud0If-uld3BkP6uiwEniMHg"/>
+<div class="absolute top-4 left-4 bg-error-container text-on-error-container text-[10px] font-bold px-2 py-1 uppercase">Security Alert</div>
+</div>
+<div class="space-y-2">
+<div class="text-on-primary-container text-label-sm uppercase tracking-tighter">September 22, 2024</div>
+<h3 class="font-headline-md text-headline-md text-white group-hover:text-secondary-fixed transition-colors">Hardening LLM Prompts Against Prompt Injection Attacks</h3>
+<p class="text-body-md text-on-primary-container line-clamp-2">Mandatory security protocols for all agentic workflows utilizing third-party API toolsets and sensitive data.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar -->
+<aside class="lg:col-span-4 space-y-12">
+<!-- Author Connections -->
+<section class="space-y-6">
+<h4 class="font-headline-md text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed">share</span>
+                        Author Connections
+                    </h4>
+<div class="space-y-3">
+<a class="flex items-center justify-between p-4 architectural-border bg-primary-container hover:bg-white/5 transition-all group" href="#">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-primary-container">alternate_email</span>
+<span class="text-body-md text-on-primary-fixed">Twitter / X</span>
+</div>
+<span class="material-symbols-outlined text-on-primary-container group-hover:text-secondary-fixed">open_in_new</span>
+</a>
+<a class="flex items-center justify-between p-4 architectural-border bg-primary-container hover:bg-white/5 transition-all group" href="#">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-primary-container">code</span>
+<span class="text-body-md text-on-primary-fixed">GitHub Repository</span>
+</div>
+<span class="material-symbols-outlined text-on-primary-container group-hover:text-secondary-fixed">open_in_new</span>
+</a>
+<a class="flex items-center justify-between p-4 architectural-border bg-primary-container hover:bg-white/5 transition-all group" href="#">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-primary-container">article</span>
+<span class="text-body-md text-on-primary-fixed">Substack Archive</span>
+</div>
+<span class="material-symbols-outlined text-on-primary-container group-hover:text-secondary-fixed">open_in_new</span>
+</a>
+</div>
+</section>
+<!-- Technical Expertise -->
+<section class="space-y-6">
+<h4 class="font-headline-md text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed">terminal</span>
+                        Technical Expertise
+                    </h4>
+<div class="space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between text-label-sm uppercase tracking-tighter text-on-primary-container">
+<span>Agentic RAG Architecture</span>
+<span>98%</span>
+</div>
+<div class="h-1 bg-outline-variant/20 rounded-full overflow-hidden">
+<div class="h-full bg-secondary-fixed w-[98%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-label-sm uppercase tracking-tighter text-on-primary-container">
+<span>TypeScript / MCP SDK</span>
+<span>92%</span>
+</div>
+<div class="h-1 bg-outline-variant/20 rounded-full overflow-hidden">
+<div class="h-full bg-secondary-fixed w-[92%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-label-sm uppercase tracking-tighter text-on-primary-container">
+<span>Vector Database Optimization</span>
+<span>85%</span>
+</div>
+<div class="h-1 bg-outline-variant/20 rounded-full overflow-hidden">
+<div class="h-full bg-secondary-fixed w-[85%]"></div>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="text-[10px] border border-outline/30 px-2 py-1 text-on-primary-container uppercase">Python</span>
+<span class="text-[10px] border border-outline/30 px-2 py-1 text-on-primary-container uppercase">LangGraph</span>
+<span class="text-[10px] border border-outline/30 px-2 py-1 text-on-primary-container uppercase">Docker</span>
+<span class="text-[10px] border border-outline/30 px-2 py-1 text-on-primary-container uppercase">FastAPI</span>
+</div>
+</section>
+<!-- Editorial Standards Trust Block -->
+<section class="p-8 bg-on-primary-fixed-variant/10 architectural-border relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2 opacity-10">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'FILL' 1;">gavel</span>
+</div>
+<h4 class="font-headline-md text-white mb-4 relative z-10">Editorial Standards</h4>
+<p class="text-body-md text-on-primary-container mb-6 relative z-10">
+                        As Lead Editorial Architect, Elias enforces the "Verified Flow" standard. Every technical contribution undergoes a triple-blind code review and security audit before publication.
+                    </p>
+<ul class="space-y-4 relative z-10">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-fixed text-lg">check_circle</span>
+<span class="text-label-sm text-on-primary-fixed">100% Code Executability Check</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-fixed text-lg">check_circle</span>
+<span class="text-label-sm text-on-primary-fixed">Security Vulnerability Assessment</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-fixed text-lg">check_circle</span>
+<span class="text-label-sm text-on-primary-fixed">Enterprise Scalability Verification</span>
+</li>
+</ul>
+</section>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-primary-container border-t border-outline-variant/20 py-16 mt-20">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="col-span-1 md:col-span-2 space-y-6">
+<div class="font-headline-md text-headline-md font-bold text-on-primary-fixed">FlowStack AI</div>
+<p class="text-on-primary-container max-w-sm">Technical Editorial Authority. High-velocity insights into the future of autonomous systems and AI orchestration.</p>
+<p class="text-label-sm text-on-primary-container opacity-50 uppercase tracking-widest">© 2024 FlowStack AI. Technical Editorial Authority.</p>
+</div>
+<div class="space-y-4">
+<h5 class="text-white font-bold uppercase text-label-sm tracking-widest">Platform</h5>
+<nav class="flex flex-col space-y-3">
+<a class="text-on-primary-container hover:text-secondary-fixed transition-colors text-body-md" href="#">Workflow Verification</a>
+<a class="text-on-primary-container hover:text-secondary-fixed transition-colors text-body-md" href="#">Author Guidelines</a>
+<a class="text-on-primary-container hover:text-secondary-fixed transition-colors text-body-md" href="#">Ethics Policy</a>
+</nav>
+</div>
+<div class="space-y-4">
+<h5 class="text-white font-bold uppercase text-label-sm tracking-widest">Legal</h5>
+<nav class="flex flex-col space-y-3">
+<a class="text-on-primary-container hover:text-secondary-fixed transition-colors text-body-md" href="#">Privacy</a>
+<a class="text-on-primary-container hover:text-secondary-fixed transition-colors text-body-md" href="#">Terms</a>
+<a class="text-on-primary-container hover:text-secondary-fixed transition-colors text-body-md" href="#">Contact</a>
+</nav>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions for hovering architectural elements
+        document.querySelectorAll('.architectural-border').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                el.style.borderColor = 'rgba(49, 107, 243, 0.4)';
+                el.style.transition = 'border-color 0.3s ease';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.borderColor = 'rgba(118, 119, 125, 0.2)';
+            });
+        });
+
+        // Search shortcut simulation
+        document.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                e.preventDefault();
+                console.log('Search modal triggered');
+                // Potential search logic expansion
+            }
+        });
+    </script>
+</body></html>

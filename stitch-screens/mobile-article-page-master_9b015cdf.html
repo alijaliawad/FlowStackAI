@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlowStack AI | Mobile Technical Article</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f7f9fb",
+                        "on-tertiary-fixed-variant": "#5a00c6",
+                        "surface-container-low": "#f2f4f6",
+                        "tertiary-fixed": "#eaddff",
+                        "tertiary-container": "#25005a",
+                        "on-primary-fixed": "#1b1b1b",
+                        "on-secondary-fixed-variant": "#003ea7",
+                        "outline": "#7e7576",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "surface-container-high": "#e6e8ea",
+                        "on-surface": "#191c1e",
+                        "on-background": "#191c1e",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#316bf3",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "on-surface-variant": "#45464d",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "surface": "#f7f9fb",
+                        "surface-tint": "#5e5e5e",
+                        "on-primary-fixed-variant": "#474747",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#fefcff",
+                        "surface-dim": "#d8dadc",
+                        "tertiary-fixed-dim": "#d2bbff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#00174b",
+                        "background": "#f7f9fb",
+                        "on-tertiary-fixed": "#25005a",
+                        "inverse-primary": "#c6c6c6",
+                        "inverse-surface": "#2d3133",
+                        "outline-variant": "#cfc4c5",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-fixed": "#e2e2e2",
+                        "tertiary": "#000000",
+                        "on-primary-container": "#848484",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-tertiary-container": "#9863ff",
+                        "primary": "#000000",
+                        "secondary": "#0051d5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px",
+                        "base": "4px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Hanken Grotesk"],
+                        "label-sm": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-xs": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "headline-xl": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-xs": ["10px", {"lineHeight": "12px", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #191c1e; /* Manual dark override for background */
+            color: #eceef0;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .progress-bar-container {
+            height: 2px;
+            width: 100%;
+            background: rgba(207, 196, 197, 0.2);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+        #progress-indicator {
+            height: 100%;
+            width: 0%;
+            background-color: #316bf3;
+            transition: width 0.1s ease;
+        }
+        .bento-card {
+            border: 1px solid rgba(207, 196, 197, 0.3);
+            background: rgba(236, 238, 240, 0.03);
+        }
+        .code-block {
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+            white-space: pre;
+            scrollbar-width: none;
+        }
+        .code-block::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface selection:bg-secondary/30">
+<!-- Mobile Navigation Shell -->
+<header class="fixed top-0 w-full z-50 bg-surface/95 backdrop-blur-md border-b border-outline-variant/30 h-16 flex items-center justify-between px-margin-mobile">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="menu">menu</span>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-on-primary-fixed">FlowStack AI</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+</div>
+<!-- Reading Progress Bar -->
+<div class="progress-bar-container">
+<div id="progress-indicator"></div>
+</div>
+</header>
+<main class="pt-20 pb-12">
+<!-- Article Hero -->
+<section class="px-margin-mobile mb-8">
+<div class="flex items-center gap-2 mb-4">
+<span class="px-2 py-1 bg-secondary text-on-secondary font-label-sm text-label-sm rounded-lg uppercase tracking-wider">Technical Guide</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">8 MIN READ</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface leading-tight mb-6">Optimizing Serverless Data Pipelines for High-Velocity AI Inference</h1>
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container">
+<img alt="Author profile" class="w-full h-full object-cover" data-alt="A professional headshot of a technical architect in a modern office. The lighting is crisp and cool-toned, fitting a corporate modern dark-mode aesthetic. The individual has a focused, intelligent expression, wearing high-end minimalist tech apparel. The background is softly blurred with hints of server racks and blue LED indicators." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJSi2k1iGcJS4OoVe05Xp4MbI3aAxM3hFm5Hq3ccrk49ir-sSncR-No73pdT5HAjBPlzjW2odi-QAcB083CI03da7Dfc_b80oW7KvUEwg8-Jg2F8uqZMGT3fYn6vR1bXOzrPU8TbvwlZhdq6admplMCuwgUH-EQ0Omi4fEna_MoymMnEcdgIOsuVAuf9W1afQTC0dGGTLL0T3o_xyq0e_f7uNQj8pk5PlzY_aGXiU04AcctnTZWLJcYzUIMonsnXhv6-3SqXBrBfg"/>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface font-semibold">Dr. Elias Thorne</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Principal Engineer, Core Flow</p>
+</div>
+</div>
+<div class="w-full h-56 rounded-xl overflow-hidden bento-card mb-8">
+<img alt="Technical visualization" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="A complex 3D technical visualization of a neural network architecture represented by glowing blue and silver nodes connected by crystalline threads. The scene is set in a dark, infinite void with subtle atmospheric dust and lens flares. The lighting is high-contrast, highlighting the intricate structural precision and technical authority of the system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNgHDu1Ee0uWuMMWPGH-eikA4G1sBZHVJPXmJpYNAD_Q99XCxaCe6s-hNIrVpuX9cqYI-PdgYGjYxmAkf3QvmN-bArdCt9m2YStBswi8mTmZ37LFgB_sf4rxR2aqf5weJySLroASn4oSYZ5LXHJLRbVoC_PUL9lWwJ5oAVN_hPtg708INopaGbhucQJApm9NLRrRihBsg23GjKnFzDbyT5J36RHC-7iylFu5cJeKqW1P6ewMSgOTON_jXVYq1qSPw9vpeJTjyx450"/>
+</div>
+</section>
+<!-- Collapsible Table of Contents -->
+<section class="px-margin-mobile mb-10">
+<details class="bento-card rounded-xl overflow-hidden group">
+<summary class="flex items-center justify-between p-4 cursor-pointer list-none bg-surface-container-low">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-widest text-secondary">Table of Contents</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180" data-icon="expand_more">expand_more</span>
+</summary>
+<nav class="p-4 space-y-3 bg-surface-container-lowest">
+<a class="block font-body-md text-body-md text-on-surface hover:text-secondary transition-colors" href="#intro">Architecting for Throughput</a>
+<a class="block font-body-md text-body-md text-on-surface hover:text-secondary transition-colors" href="#patterns">Event-Driven Bottlenecks</a>
+<a class="block font-body-md text-body-md text-on-surface hover:text-secondary transition-colors" href="#code">Implementation Strategy</a>
+<a class="block font-body-md text-body-md text-on-surface hover:text-secondary transition-colors" href="#comparison">Benchmarking Latency</a>
+</nav>
+</details>
+</section>
+<!-- Main Content Canvas -->
+<article class="px-margin-mobile space-y-8">
+<div class="space-y-4" id="intro">
+<h2 class="font-headline-md text-headline-md text-on-surface border-l-4 border-secondary pl-4">Architecting for Throughput</h2>
+<p class="text-on-surface-variant leading-relaxed">
+                    Modern AI applications demand data at velocities that traditional batch processing cannot sustain. When building on <span class="text-secondary font-semibold">FlowStack AI</span>, the goal is to eliminate cold starts and minimize the distance between raw event ingestion and model inference.
+                </p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border-l-4 border-primary">
+<p class="font-body-lg text-body-lg text-on-surface italic">
+                    "The bottleneck in technical automation isn't compute power—it's the friction of data movement within the orchestration layer."
+                </p>
+</div>
+<!-- Code Block Component -->
+<div class="space-y-4" id="code">
+<div class="flex items-center justify-between">
+<h3 class="font-label-sm text-label-sm font-bold uppercase tracking-widest text-on-surface-variant">Worker Configuration</h3>
+<span class="font-label-xs text-label-xs text-secondary-container bg-secondary/10 px-2 py-0.5 rounded">PYTHON 3.10</span>
+</div>
+<div class="rounded-xl overflow-hidden bg-zinc-950 p-4 border border-outline-variant/20 shadow-xl">
+<div class="flex gap-1.5 mb-4">
+<div class="w-3 h-3 rounded-full bg-red-500/20"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-500/20"></div>
+<div class="w-3 h-3 rounded-full bg-green-500/20"></div>
+</div>
+<code class="code-block text-[13px] text-zinc-300 block">
+def init_flow_stack(config):
+    # Optimize worker pool for async inference
+    stack = FlowStack(
+        provider="autonomous",
+        concurrency=128,
+        timeout=0.045 # ms
+    )
+    
+    return stack.deploy_pipeline(
+        hook="on_event_stream",
+        strategy="hot-reload"
+    )
+                    </code>
+<button class="mt-4 w-full py-2 bg-surface-container-high text-on-surface font-label-sm text-label-sm rounded hover:bg-outline-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[16px]" data-icon="content_copy">content_copy</span>
+                        Copy Code
+                    </button>
+</div>
+</div>
+<!-- Comparison Table Component -->
+<div class="space-y-4" id="comparison">
+<h3 class="font-headline-md text-headline-md text-on-surface">Benchmarking Latency</h3>
+<div class="overflow-x-auto rounded-xl border border-outline-variant/30">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-high">
+<tr>
+<th class="p-4 font-label-sm text-label-sm text-on-surface-variant border-b border-outline-variant/30">Architecture</th>
+<th class="p-4 font-label-sm text-label-sm text-on-surface-variant border-b border-outline-variant/30">P99 Latency</th>
+<th class="p-4 font-label-sm text-label-sm text-on-surface-variant border-b border-outline-variant/30">Throughput</th>
+</tr>
+</thead>
+<tbody class="bg-surface-container-lowest">
+<tr>
+<td class="p-4 border-b border-outline-variant/10 font-label-sm text-label-sm">Standard API</td>
+<td class="p-4 border-b border-outline-variant/10 font-body-md text-body-md">1.2s</td>
+<td class="p-4 border-b border-outline-variant/10 font-body-md text-body-md">5k/s</td>
+</tr>
+<tr class="bg-secondary/5">
+<td class="p-4 border-b border-outline-variant/10 font-label-sm text-label-sm text-secondary font-bold">FlowStack V2</td>
+<td class="p-4 border-b border-outline-variant/10 font-body-md text-body-md text-secondary">42ms</td>
+<td class="p-4 border-b border-outline-variant/10 font-body-md text-body-md text-secondary">250k/s</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Inline Mobile CTA -->
+<div class="bento-card p-6 rounded-xl flex flex-col gap-4 relative overflow-hidden">
+<div class="absolute -right-10 -top-10 w-32 h-32 bg-secondary/10 rounded-full blur-3xl"></div>
+<h4 class="font-headline-md text-headline-md text-on-surface">Ready to scale?</h4>
+<p class="text-on-surface-variant text-body-md">Access our enterprise SDK and start deploying high-velocity pipelines today.</p>
+<button class="bg-secondary text-on-secondary px-6 py-3 font-label-sm text-label-sm uppercase tracking-widest rounded transition-transform active:scale-[0.98]">
+                    Start Free Trial
+                </button>
+</div>
+</article>
+<!-- Related Articles Slider -->
+<section class="mt-16">
+<div class="px-margin-mobile flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Deep Dives</h3>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant"><span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span></button>
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant"><span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+<div class="flex overflow-x-auto gap-gutter px-margin-mobile no-scrollbar pb-4">
+<!-- Card 1 -->
+<div class="flex-shrink-0 w-72 bento-card rounded-xl overflow-hidden group">
+<div class="h-40 overflow-hidden">
+<img alt="Security" class="w-full h-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-105" data-alt="A macro shot of a sleek carbon fiber surface with futuristic holographic security emblems and glowing green digital matrix patterns. The image has a cold, cinematic feel with high-contrast shadows and surgical lighting, conveying a sense of robust technical authority and cybersecurity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnzJ4mDMdum2NZF3xHXjtNvELyrswDK99YHaupZKilOYJQkq7Mz3_Xbt35_ONEwYfLxJh_nhpHX5gdZ_DPjYSPCOakvDEEHIEswUYAbQ5cSxvJMBAbEidhhUKWDbEucRJDlnX_qZW9riy4snm1Hw-_5mNduN0SyiYcWnSiQ1AHK90ukSvbVenG0RcNuffyX_ff4w2SnL5SX6X5SzOpUk6AjN3EMoMUwrPldcPIWgZcvE79tJmkjS3KMB1_EJluJ5w_jD3ihQkuK0g"/>
+</div>
+<div class="p-4 space-y-2">
+<span class="font-label-xs text-label-xs text-secondary-fixed-dim bg-secondary/20 px-2 py-0.5 rounded">SECURITY</span>
+<h4 class="font-label-sm text-label-sm font-bold text-on-surface leading-tight">Securing Edge Endpoints with OAuth 4.0</h4>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="flex-shrink-0 w-72 bento-card rounded-xl overflow-hidden group">
+<div class="h-40 overflow-hidden">
+<img alt="Hardware" class="w-full h-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-105" data-alt="Close-up of high-performance server hardware components with pulsing blue LED fiber-optic cables weaving through metallic heat sinks. The atmosphere is dense with technical complexity, utilizing a dark-mode palette of midnight blue and brushed steel. The focus is razor-sharp on the hardware textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmiaEdX9CfhiHmYaALfOvWhV39iqJVw_nrLpUeS1gvZ-hVWpLCMfzu5Zzg3a0N8-_koL77ZsWgyCZUFWDJ3pTLN3mv8D0BRE9gvBGUcNQhGpsrAQG7xOoX_ECpY30oUowJyZWxlX6WEtgEIgadPR9AUOqxxRDbsOnedNmsV6NimSuoEQufK-MEhD7Wr1cNlGbkY326T6EMOi9muhdMuSz7Xlpt2mnVbHnvUrh07e8fN-OQbIxd2nMjQKT5fowUV4YckkDaTRQ7lfo"/>
+</div>
+<div class="p-4 space-y-2">
+<span class="font-label-xs text-label-xs text-secondary-fixed-dim bg-secondary/20 px-2 py-0.5 rounded">INFRA</span>
+<h4 class="font-label-sm text-label-sm font-bold text-on-surface leading-tight">Bare-metal vs Containers: 2024 Report</h4>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Shell -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant py-12 px-margin-mobile">
+<div class="flex flex-col items-center gap-8 w-full">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-on-primary-fixed">FlowStack AI</span>
+<nav class="flex flex-wrap justify-center gap-x-8 gap-y-4">
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md text-body-md" href="#">Documentation</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md text-body-md" href="#">Privacy</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md text-body-md" href="#">Terms</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md text-body-md" href="#">Support</a>
+</nav>
+<div class="flex gap-6">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-secondary cursor-pointer" data-icon="terminal">terminal</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-secondary cursor-pointer" data-icon="hub">hub</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-secondary cursor-pointer" data-icon="monitoring">monitoring</span>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md text-center opacity-70">
+                © 2024 FlowStack AI. Built for technical authority.
+            </p>
+</div>
+</footer>
+<!-- FAB for quick actions (Contextual to Home/Article) -->
+<button class="fixed bottom-6 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center z-40 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+</button>
+<script>
+        // Reading Progress Indicator Logic
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progress-indicator').style.width = scrolled + '%';
+        });
+
+        // Simple Smooth Scroll for ToC
+        document.querySelectorAll('details a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                const offset = 80;
+                const bodyRect = document.body.getBoundingClientRect().top;
+                const elementRect = targetElement.getBoundingClientRect().top;
+                const elementPosition = elementRect - bodyRect;
+                const offsetPosition = elementPosition - offset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+                
+                // Close details menu after click
+                this.closest('details').removeAttribute('open');
+            });
+        });
+    </script>
+</body></html>

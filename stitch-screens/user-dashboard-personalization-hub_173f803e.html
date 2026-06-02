@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlowStack AI | User Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#316bf3",
+                    "secondary-fixed": "#dbe1ff",
+                    "on-secondary": "#ffffff",
+                    "inverse-surface": "#2d3133",
+                    "on-secondary-fixed-variant": "#003ea7",
+                    "tertiary-fixed": "#eaddff",
+                    "primary-fixed": "#e2e2e2",
+                    "surface-bright": "#f7f9fb",
+                    "tertiary-fixed-dim": "#d2bbff",
+                    "outline-variant": "#c6c6cd",
+                    "on-tertiary-fixed-variant": "#5a00c6",
+                    "on-surface": "#191c1e",
+                    "surface-container-low": "#f2f4f6",
+                    "on-primary-container": "#848484",
+                    "primary-container": "#1b1b1b",
+                    "surface-tint": "#5e5e5e",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-container": "#9863ff",
+                    "on-primary-fixed": "#1b1b1b",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-dim": "#d8dadc",
+                    "on-tertiary-fixed": "#25005a",
+                    "on-surface-variant": "#45464d",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#e0e3e5",
+                    "outline": "#7e7576",
+                    "on-secondary-container": "#fefcff",
+                    "on-primary-fixed-variant": "#474747",
+                    "on-background": "#191c1e",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed": "#00174b",
+                    "secondary": "#0051d5",
+                    "error-container": "#ffdad6",
+                    "surface": "#f7f9fb",
+                    "surface-variant": "#e0e3e5",
+                    "error": "#ba1a1a",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#000000",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "tertiary-container": "#25005a",
+                    "surface-container": "#eceef0",
+                    "inverse-primary": "#c6c6c6",
+                    "inverse-on-surface": "#eff1f3",
+                    "tertiary": "#000000",
+                    "background": "#f7f9fb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "margin-mobile": "16px",
+                    "container-max": "1280px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "headline-xl": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "label-xs": ["Geist"],
+                    "label-sm": ["Geist"],
+                    "headline-md": ["Geist"],
+                    "headline-lg": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-xs": ["10px", {"lineHeight": "12px", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #f7f9fb; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c6c6cd;
+            border-radius: 10px;
+        }
+        .search-overlay {
+            display: none;
+            backdrop-filter: blur(8px);
+        }
+        .search-overlay.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 max-w-container-max mx-auto bg-surface/95 border-b border-outline-variant backdrop-blur-md">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-primary">FlowStack AI</span>
+<nav class="hidden md:flex gap-6">
+<a class="font-body-md text-body-md text-secondary border-b-2 border-secondary pb-1" href="#">Dashboard</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Workflows</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Automations</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center gap-4 flex-1 max-w-md mx-8 relative">
+<div class="relative w-full group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container border border-outline-variant rounded focus:outline-none focus:border-secondary transition-all font-body-md text-body-md" id="main-search" placeholder="Search resources (Cmd+K)" type="text"/>
+<div class="absolute right-3 top-1/2 -translate-y-1/2 flex gap-1 pointer-events-none">
+<kbd class="px-1.5 py-0.5 bg-surface-container-highest text-label-xs font-label-xs rounded border border-outline-variant">⌘</kbd>
+<kbd class="px-1.5 py-0.5 bg-surface-container-highest text-label-xs font-label-xs rounded border border-outline-variant">K</kbd>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low transition-colors rounded">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low transition-colors rounded">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJNSvgWPv62tPLfTkrlxarKM7OeCzBLJCD6tbins-1Q4TqUhN_XzGS6fg7qAZ4p0z18HtqbnqB5r6cG3Qa7jMnxb90gXTZHyI0o4Rx-n3E7or0RYM_oVIs7u6_ToTUBQSrjGwo9Hbw_jn44PenxcWPc0wYMezesh-Hwg5pHtR72qsCi66CUUBy9-hLbsPLKCQOPULMXLyj8AtmLygbPf5IDpn9_01k5jcVZBkK9Zu18EfZkhq9fdw91zDRCj9F6WWvo_YmdFEpXQg"/>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 font-label-sm text-label-sm active:scale-[0.98] transition-transform">Deploy</button>
+</div>
+</header>
+<!-- Search Suggestions Overlay -->
+<div class="search-overlay fixed inset-0 z-[60] bg-on-surface/20" id="search-overlay">
+<div class="max-w-2xl mx-auto mt-24 bg-surface-container-lowest border border-outline-variant shadow-lg rounded-xl overflow-hidden">
+<div class="p-4 border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">search</span>
+<input class="flex-1 bg-transparent border-none focus:ring-0 font-headline-md text-headline-md" placeholder="Type to filter..." type="text"/>
+<button class="text-on-surface-variant hover:text-primary" id="close-search"><span class="material-symbols-outlined">close</span></button>
+</div>
+</div>
+<div class="p-6 grid grid-cols-2 gap-8">
+<div>
+<h3 class="font-label-xs text-label-xs uppercase tracking-widest text-on-surface-variant mb-4">Trending Searches</h3>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 group cursor-pointer">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary text-[20px]">trending_up</span>
+<span class="font-body-md text-body-md group-hover:text-secondary">Neural Logic Gates</span>
+</li>
+<li class="flex items-center gap-3 group cursor-pointer">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary text-[20px]">trending_up</span>
+<span class="font-body-md text-body-md group-hover:text-secondary">Low-Code API Hooks</span>
+</li>
+<li class="flex items-center gap-3 group cursor-pointer">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary text-[20px]">trending_up</span>
+<span class="font-body-md text-body-md group-hover:text-secondary">Vector DB Optimization</span>
+</li>
+</ul>
+</div>
+<div>
+<h3 class="font-label-xs text-label-xs uppercase tracking-widest text-on-surface-variant mb-4">Recent Searches</h3>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 group cursor-pointer">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary text-[20px]">history</span>
+<span class="font-body-md text-body-md group-hover:text-secondary">Kubernetes Autoscaling</span>
+</li>
+<li class="flex items-center gap-3 group cursor-pointer">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary text-[20px]">history</span>
+<span class="font-body-md text-body-md group-hover:text-secondary">Redis Cache Policy</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="bg-surface-container-low p-3 flex justify-between items-center px-6 border-t border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant">42 results found</span>
+<div class="flex gap-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant"><kbd class="bg-surface-container-high px-1 rounded">ESC</kbd> to close</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content Area -->
+<main class="pt-24 pb-12 px-margin-desktop max-w-container-max mx-auto min-h-screen flex flex-col">
+<!-- Header Section -->
+<section class="mb-10">
+<div class="flex justify-between items-end">
+<div>
+<h1 class="font-headline-xl text-headline-xl text-primary">Technical Dashboard</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2 max-w-2xl">Manage your technical repository, tracked automations, and engineering bookmarks in a unified high-density workspace.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 border border-outline-variant font-label-sm text-label-sm hover:bg-surface-container-low transition-all">Export JSON</button>
+<button class="px-4 py-2 bg-secondary text-on-secondary font-label-sm text-label-sm active:scale-[0.98] transition-transform flex items-center gap-2 uppercase tracking-wider">
+<span class="material-symbols-outlined text-[18px]">add</span> New Asset
+                    </button>
+</div>
+</div>
+</section>
+<!-- Bento Grid Dashboard -->
+<div class="bento-grid">
+<!-- Followed Categories (Col 4) -->
+<div class="col-span-12 lg:col-span-3 space-y-6">
+<div class="bg-surface-container-low border border-outline-variant p-6 rounded-lg h-full">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-label-sm text-label-sm uppercase tracking-widest font-bold text-primary">Followed Categories</h2>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">filter_list</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="bg-secondary text-on-secondary px-3 py-1.5 rounded-full font-label-sm text-label-sm flex items-center gap-2">#automation <span class="material-symbols-outlined text-[14px]">close</span></button>
+<button class="bg-surface-container-high text-on-surface px-3 py-1.5 rounded-full font-label-sm text-label-sm border border-outline-variant hover:border-secondary transition-colors">#kubernetes</button>
+<button class="bg-surface-container-high text-on-surface px-3 py-1.5 rounded-full font-label-sm text-label-sm border border-outline-variant hover:border-secondary transition-colors">#typescript</button>
+<button class="bg-surface-container-high text-on-surface px-3 py-1.5 rounded-full font-label-sm text-label-sm border border-outline-variant hover:border-secondary transition-colors">#machine_learning</button>
+<button class="bg-surface-container-high text-on-surface px-3 py-1.5 rounded-full font-label-sm text-label-sm border border-outline-variant hover:border-secondary transition-colors">#cloud_native</button>
+<button class="bg-surface-container-high text-on-surface px-3 py-1.5 rounded-full font-label-sm text-label-sm border border-outline-variant hover:border-secondary transition-colors">#serverless</button>
+<button class="border border-dashed border-outline-variant text-on-surface-variant px-3 py-1.5 rounded-full font-label-sm text-label-sm hover:border-primary hover:text-primary transition-all flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">add</span> Explore</button>
+</div>
+<div class="mt-8">
+<h3 class="font-label-xs text-label-xs uppercase tracking-widest text-on-surface-variant mb-4">Intelligence Feed</h3>
+<div class="space-y-4">
+<div class="flex gap-3 group cursor-pointer">
+<div class="w-10 h-10 bg-primary-container rounded flex-shrink-0 flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm group-hover:text-secondary transition-colors line-clamp-1">New Workflow: Vercel Edge Cache</p>
+<span class="font-label-xs text-label-xs text-on-surface-variant">2m ago • @admin</span>
+</div>
+</div>
+<div class="flex gap-3 group cursor-pointer">
+<div class="w-10 h-10 bg-secondary-container rounded flex-shrink-0 flex items-center justify-center text-on-secondary">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm group-hover:text-secondary transition-colors line-clamp-1">Anomaly detected in Cluster-B</p>
+<span class="font-label-xs text-label-xs text-on-surface-variant">14m ago • System</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Saved Articles (Col 6) -->
+<div class="col-span-12 lg:col-span-6 space-y-6">
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-lg relative overflow-hidden">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-label-sm text-label-sm uppercase tracking-widest font-bold text-primary">Saved Articles</h2>
+<a class="font-label-sm text-label-sm text-secondary hover:underline" href="#">View All</a>
+</div>
+<div class="space-y-4">
+<!-- Article Card -->
+<div class="group border border-outline-variant p-4 hover:border-secondary transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-tertiary-container text-on-tertiary-container px-2 py-0.5 font-label-xs text-label-xs rounded uppercase tracking-wider">Tutorial</span>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</div>
+<h3 class="font-headline-md text-headline-md group-hover:text-secondary transition-colors mb-2">Architecting Multi-Region Event Driven Systems</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 line-clamp-2">Exploring the complexities of cross-region data consistency and latency optimization in modern serverless architectures using AWS EventBridge.</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="Author" class="w-6 h-6 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHUi7fB46P351AaHViJx5yYY1DCwXf5w4Iij2EvKaxJBNUZkBHfqmmMRjFbhBK8ksgLQvS2pHkRe5QtnL_ZDWnDBVHhXmdtPQgK_FXKPCgYxApuIRNmCtP_wckHQQBVS9XL-vbrqHRaC658UA-ULbQ6ng9s9oHS6Cw6jYU6TfLGaeGPbGhz1-VA4HujmqPLOVzxwyMkf_2nhS6OmhqjAsZ9s1mL1lE3iv3S0U7ikkQlbuUaafE_4t3q8WAodNPKJficpfNKin484E"/>
+<span class="font-label-sm text-label-sm text-on-surface">Felix Vane</span>
+<span class="text-on-surface-variant">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">12 min read</span>
+</div>
+<div class="flex gap-2">
+<span class="font-label-xs text-label-xs border border-outline-variant px-1.5 py-0.5 text-on-surface-variant">#aws</span>
+<span class="font-label-xs text-label-xs border border-outline-variant px-1.5 py-0.5 text-on-surface-variant">#serverless</span>
+</div>
+</div>
+</div>
+<!-- Article Card 2 -->
+<div class="group border border-outline-variant p-4 hover:border-secondary transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 font-label-xs text-label-xs rounded uppercase tracking-wider">Setup</span>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</div>
+<h3 class="font-headline-md text-headline-md group-hover:text-secondary transition-colors mb-2">Optimizing PostgreSQL for 10M+ Operations</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 line-clamp-2">A deep dive into indexing strategies, connection pooling, and the impact of SSD latency on high-throughput database clusters.</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="Author" class="w-6 h-6 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUbBtYgy7gTrysVQpIlsXbB4k0jnBscS8p3lfBuQV7TzeWb3oMPWcJqqCF8UfpRNLt3opF4mzqiviNFAJWyu0UTfEFRSqzm6pUMwZ9zgBk13qGei0FX6cMubBvD-WMdsaqmGb2JZg-pEn6n8Xa6CoGQMSM4T9rK878z0kwhuMDHGZg16F4H8mEA_a_RU1CqsDCXfAFWQkMriG5oA1qW0DSI7KmuS1xM1jCymD5n-Vdkbexh_MTYBA94zAOkHynxt4_MTCOwB7Izwc"/>
+<span class="font-label-sm text-label-sm text-on-surface">Sarah Connor</span>
+<span class="text-on-surface-variant">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">8 min read</span>
+</div>
+<div class="flex gap-2">
+<span class="font-label-xs text-label-xs border border-outline-variant px-1.5 py-0.5 text-on-surface-variant">#db</span>
+<span class="font-label-xs text-label-xs border border-outline-variant px-1.5 py-0.5 text-on-surface-variant">#perf</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bookmarked Tools (Col 3) -->
+<div class="col-span-12 lg:col-span-3 space-y-6">
+<div class="bg-surface-container border border-outline-variant p-6 rounded-lg">
+<h2 class="font-label-sm text-label-sm uppercase tracking-widest font-bold text-primary mb-6">Bookmarked Tools</h2>
+<div class="grid grid-cols-1 gap-3">
+<div class="flex items-center gap-3 p-3 bg-surface-container-lowest border border-outline-variant hover:border-secondary transition-all cursor-pointer group">
+<div class="w-10 h-10 bg-primary flex items-center justify-center text-on-primary rounded">
+<span class="material-symbols-outlined">terminal</span>
+</div>
+<div class="flex-1">
+<p class="font-label-sm text-label-sm group-hover:text-secondary">StackShell CLI</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">v2.4.1 • Active</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary text-[18px]">launch</span>
+</div>
+<div class="flex items-center gap-3 p-3 bg-surface-container-lowest border border-outline-variant hover:border-secondary transition-all cursor-pointer group">
+<div class="w-10 h-10 bg-secondary flex items-center justify-center text-on-secondary rounded">
+<span class="material-symbols-outlined">monitoring</span>
+</div>
+<div class="flex-1">
+<p class="font-label-sm text-label-sm group-hover:text-secondary">MetricFlow Pro</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">Dashboard • Internal</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary text-[18px]">launch</span>
+</div>
+<div class="flex items-center gap-3 p-3 bg-surface-container-lowest border border-outline-variant hover:border-secondary transition-all cursor-pointer group">
+<div class="w-10 h-10 bg-tertiary-container flex items-center justify-center text-on-tertiary-container rounded">
+<span class="material-symbols-outlined">api</span>
+</div>
+<div class="flex-1">
+<p class="font-label-sm text-label-sm group-hover:text-secondary">EdgeAPI Gateway</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">API Explorer</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary text-[18px]">launch</span>
+</div>
+<button class="w-full py-3 mt-2 border border-dashed border-outline-variant text-on-surface-variant font-label-sm text-label-sm hover:border-primary hover:text-primary transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">settings_input_component</span> Configure Tools
+                        </button>
+</div>
+</div>
+<!-- Reading History Mini Widget -->
+<div class="bg-surface-container-low border border-outline-variant p-6 rounded-lg">
+<h2 class="font-label-sm text-label-sm uppercase tracking-widest font-bold text-primary mb-4">Reading History</h2>
+<div class="space-y-4">
+<div class="border-l-2 border-outline-variant pl-4 py-1">
+<p class="font-label-sm text-label-sm text-on-surface-variant line-clamp-1 italic">Understanding Raft Consensus...</p>
+<p class="font-label-xs text-label-xs text-on-primary-container mt-1">2h ago • 80% read</p>
+</div>
+<div class="border-l-2 border-secondary pl-4 py-1">
+<p class="font-label-sm text-label-sm text-on-surface line-clamp-1 font-medium">Bento Grid Design Patterns</p>
+<p class="font-label-xs text-label-xs text-secondary mt-1">Today • Completed</p>
+</div>
+<div class="border-l-2 border-outline-variant pl-4 py-1">
+<p class="font-label-sm text-label-sm text-on-surface-variant line-clamp-1 italic">Grommet UI Framework...</p>
+<p class="font-label-xs text-label-xs text-on-primary-container mt-1">Yesterday • 15% read</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Technical Reading History (Full Section - Col 12) -->
+<div class="col-span-12">
+<div class="bg-surface-container-lowest border border-outline-variant p-8 rounded-lg">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Technical Reading History</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Continuous logs of your research and documentation sessions.</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex border border-outline-variant rounded overflow-hidden">
+<button class="px-3 py-1.5 bg-surface-container-high text-on-surface font-label-sm text-label-sm">Daily</button>
+<button class="px-3 py-1.5 text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-low">Weekly</button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- History Card -->
+<div class="relative group p-5 border border-outline-variant hover:bg-surface-container-low transition-all cursor-pointer">
+<div class="mb-4 aspect-video bg-surface-container overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+<img class="w-full h-full object-cover" data-alt="A macro photograph of high-end circuit boards with neon blue traces of light flowing through the paths. The aesthetic is clean and corporate modern, emphasizing technical precision and organized intelligence. Dark professional tones are balanced by soft light-mode elements, creating a sleek editorial look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPnQxqORDSCkVQ6QOxjgWPuBj6XXgzpD_fw4sF9eTXnq0DvzkVk8Mou8MiD7YtK2nwthT5t1XoehUoPrt1ACShsAryjMHkqoGAomlmG9WmzDc8PLOMQRy6urqhv8Cd_C3TSTGD-h05eC9drtiE4-zNurjOo1KJ_SFq1WuGblWxKKXqyZMWO3agC66sbLJG-IeFI0_jLafQUH6OyFn-vSokW9hpCBhdTjmBamzjPp3OTpiKVguYgG-EF0X-uTQjWQVkonINopxNVmo"/>
+</div>
+<span class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-tighter">Research Phase • 24 Oct</span>
+<h4 class="font-label-sm text-label-sm font-bold text-primary mt-1 group-hover:text-secondary">Distributed Tracing in Microservices</h4>
+<div class="mt-4 flex items-center justify-between">
+<div class="w-full bg-surface-container-high h-1 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 65%;"></div>
+</div>
+<span class="ml-3 font-label-xs text-label-xs text-on-surface-variant shrink-0">65%</span>
+</div>
+</div>
+<!-- History Card 2 -->
+<div class="relative group p-5 border border-outline-variant hover:bg-surface-container-low transition-all cursor-pointer">
+<div class="mb-4 aspect-video bg-surface-container overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+<img class="w-full h-full object-cover" data-alt="An abstract visualization of global data networks with glowing interconnections over a dark blue planetary background. The style is highly technical and precise, featuring a 1px border grid pattern. The mood is sophisticated and evokes high-velocity engineering and professional SaaS aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFT91b5UJ-YSkYfMgXe7ql-RwOBDZDYfTlcTGA0aLgpwR7o8bcsYpX3eZrAVQTIwZoB5oaARi5BuxL-wHd_cbQ6dYR1seOWMhUCzPbgBu7VUKxx53kikcH1kBoMYbvKYIJFWBL1oHqs9HrQZX3gHUiwcllLx6MSEBfeBgSNPbTx6r3gfxrNfZSLloZZirxUautyPAATNRkUwc9odDxdlv_SOZNL2OSnxTfMAskg7AlnkBGZo2fMtTKLD3gVW_huSLSzIPInN0YVVU"/>
+</div>
+<span class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-tighter">Configuration • 23 Oct</span>
+<h4 class="font-label-sm text-label-sm font-bold text-primary mt-1 group-hover:text-secondary">Nginx Load Balancing Patterns</h4>
+<div class="mt-4 flex items-center justify-between">
+<div class="w-full bg-surface-container-high h-1 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 100%;"></div>
+</div>
+<span class="ml-3 font-label-xs text-label-xs text-on-surface-variant shrink-0">100%</span>
+</div>
+</div>
+<!-- History Card 3 -->
+<div class="relative group p-5 border border-outline-variant hover:bg-surface-container-low transition-all cursor-pointer">
+<div class="mb-4 aspect-video bg-surface-container overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+<img class="w-full h-full object-cover" data-alt="A clean server room with neatly organized fiber optic cables glowing with soft blue and white lights. The scene is shot with high-key lighting to maintain a bright light-mode feel. The visual style is premium editorial, focusing on high density of information and engineering authority." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATl02rnltAo9dM_peO8LVZNI8mjLkkxV5HPSPXPvRGxINJP_fOY5Uvhc6FmpNUQmK6Wovs9OT02SgY5o6rkBcEO86SxHewv31zjBLHc2zXS19s97HZmvRw0nuTv-SrAkb8pOwAqQ6OV2WcO8cVSLwd18sU1q0OghgfoDbUzOZ-IAEUgvETZm3qyNsaB3PNgd_MQvG9NJZTq9PY6SxzpexlZKLmjX78sLcRyGbJosBxqJjiGnWXhSQ7FEtEaBcu0S-0kX-YxsP07Zg"/>
+</div>
+<span class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-tighter">Security • 22 Oct</span>
+<h4 class="font-label-sm text-label-sm font-bold text-primary mt-1 group-hover:text-secondary">Zero Trust Architecture for CI/CD</h4>
+<div class="mt-4 flex items-center justify-between">
+<div class="w-full bg-surface-container-high h-1 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 42%;"></div>
+</div>
+<span class="ml-3 font-label-xs text-label-xs text-on-surface-variant shrink-0">42%</span>
+</div>
+</div>
+<!-- History Card 4 -->
+<div class="relative group p-5 border border-outline-variant hover:bg-surface-container-low transition-all cursor-pointer">
+<div class="mb-4 aspect-video bg-surface-container overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+<img class="w-full h-full object-cover" data-alt="A futuristic workspace featuring multiple glass screens displaying complex code and data analytics in a minimalist white room. The style is Corporate Modern with a technical edge, using a palette of blacks, whites, and blue accents. Every element feels intentional and high-impact." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDd2CDj_9V5XRM5Aqu0Ww1WjeL9loH9QBPBYCXxHJ7JO1ipawcn_SO0lTYReS_3jPcYQ68jhZHOcEhH4GL8abQ_ZGw0T9NsFogOr6qO0k3WJXF6FhPqZcSDPeQmuS9_ZvrKv9odCD73uPio7NdpJ1bm79RScJn8bgC20ewUnhefhftx7OLT6Uz-U0jSwpl2ZX-xiOmnkVuLNeFVRYNEHybRIWfu5Z-gPe6Nypoo4761V6IlaonjzB2kZPBsn736pnwuJhkdsL8ppjk"/>
+</div>
+<span class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-tighter">Optimization • 21 Oct</span>
+<h4 class="font-label-sm text-label-sm font-bold text-primary mt-1 group-hover:text-secondary">JavaScript V8 Engine Internals</h4>
+<div class="mt-4 flex items-center justify-between">
+<div class="w-full bg-surface-container-high h-1 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 90%;"></div>
+</div>
+<span class="ml-3 font-label-xs text-label-xs text-on-surface-variant shrink-0">90%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Component -->
+<footer class="w-full py-8 px-margin-desktop flex justify-between items-center mt-auto bg-surface-container-highest border-t border-outline-variant">
+<div class="flex items-center gap-8">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-widest text-primary">FlowStack AI</span>
+<p class="font-label-xs text-label-xs text-on-surface-variant">© 2024 FlowStack AI. Technical Authority in Automation.</p>
+</div>
+<div class="flex gap-6">
+<a class="font-label-xs text-label-xs text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-xs text-label-xs text-on-surface-variant hover:text-secondary transition-colors" href="#">Terms of Service</a>
+<a class="font-label-xs text-label-xs text-on-surface-variant hover:text-secondary transition-colors" href="#">Security</a>
+<a class="font-label-xs text-label-xs text-on-surface-variant hover:text-secondary transition-colors" href="#">Status</a>
+</div>
+</footer>
+<script>
+        // Search Overlay Logic
+        const searchInput = document.getElementById('main-search');
+        const overlay = document.getElementById('search-overlay');
+        const closeBtn = document.getElementById('close-search');
+
+        searchInput.addEventListener('click', () => {
+            overlay.classList.add('active');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            overlay.classList.remove('active');
+        });
+
+        // Cmd+K shortcut
+        document.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                e.preventDefault();
+                overlay.classList.add('active');
+            }
+            if (e.key === 'Escape') {
+                overlay.classList.remove('active');
+            }
+        });
+
+        // Close overlay when clicking outside
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) {
+                overlay.classList.remove('active');
+            }
+        });
+
+        // Simple interactive hover effect for bento items
+        const articles = document.querySelectorAll('.group');
+        articles.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>

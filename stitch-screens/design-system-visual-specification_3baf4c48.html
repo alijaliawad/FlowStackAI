@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlowStack AI | Design System &amp; Visual Language</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed": "#dbe1ff",
+                    "tertiary": "#000000",
+                    "surface-dim": "#d8dadc",
+                    "on-secondary-container": "#fefcff",
+                    "on-primary-fixed": "#1b1b1b",
+                    "on-tertiary": "#ffffff",
+                    "on-surface": "#191c1e",
+                    "on-background": "#191c1e",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#cfc4c5",
+                    "on-secondary-fixed": "#00174b",
+                    "inverse-primary": "#c6c6c6",
+                    "tertiary-container": "#25005a",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#5a00c6",
+                    "primary": "#000000",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "on-secondary-fixed-variant": "#003ea7",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#eceef0",
+                    "outline": "#7e7576",
+                    "surface-container-highest": "#e0e3e5",
+                    "error": "#ba1a1a",
+                    "surface-tint": "#5e5e5e",
+                    "secondary": "#0051d5",
+                    "surface-bright": "#f7f9fb",
+                    "on-surface-variant": "#45464d",
+                    "on-tertiary-container": "#9863ff",
+                    "on-tertiary-fixed": "#25005a",
+                    "inverse-surface": "#2d3133",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#316bf3",
+                    "on-primary-container": "#848484",
+                    "surface-container-high": "#e6e8ea",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed-variant": "#474747",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "tertiary-fixed-dim": "#d2bbff",
+                    "tertiary-fixed": "#eaddff",
+                    "surface-variant": "#e0e3e5",
+                    "inverse-on-surface": "#eff1f3",
+                    "primary-container": "#1b1b1b",
+                    "background": "#f7f9fb",
+                    "primary-fixed": "#e2e2e2",
+                    "surface-container-low": "#f2f4f6",
+                    "surface": "#f7f9fb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "base": "4px",
+                    "margin-desktop": "64px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "label-sm": ["Geist"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "label-xs": ["Geist"],
+                    "headline-xl": ["Geist"],
+                    "body-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-xs": ["10px", {"lineHeight": "12px", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .code-block {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .glass-panel {
+            background: rgba(247, 249, 251, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid #cfc4c5;
+        }
+        .dark .glass-panel {
+            background: rgba(25, 28, 30, 0.8);
+            border: 1px solid #45464d;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cfc4c5;
+            border-radius: 10px;
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface/95 dark:bg-surface-container/95 border-b border-outline-variant backdrop-blur-md px-margin-desktop h-16 flex justify-between items-center max-w-container-max mx-auto">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-primary">FlowStack AI</span>
+<nav class="hidden md:flex gap-6">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Workflows</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Automations</a>
+<a class="font-body-md text-body-md text-secondary border-b-2 border-secondary pb-1" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="bg-surface-container-low border border-outline-variant rounded py-1.5 pl-10 pr-4 text-label-sm focus:outline-none focus:border-secondary transition-colors w-64" placeholder="Cmd+K to search" type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-2 rounded transition-all">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-2 rounded transition-all">settings</button>
+<button class="bg-primary text-on-primary px-4 py-2 font-label-sm text-label-sm active:scale-[0.98] transition-transform">Deploy</button>
+</div>
+</header>
+<!-- Sidebar Documentation Nav -->
+<aside class="hidden lg:flex flex-col h-screen fixed left-0 top-16 py-8 px-8 w-72 bg-surface-container-low border-r border-outline-variant overflow-y-auto">
+<div class="mb-10">
+<h3 class="font-label-xs text-label-xs uppercase tracking-widest text-on-surface-variant mb-4">Core Principles</h3>
+<ul class="space-y-2">
+<li><a class="flex items-center gap-3 font-label-sm text-label-sm text-secondary bg-secondary/10 px-3 py-2 rounded-lg" href="#identity"><span class="material-symbols-outlined text-[18px]">fingerprint</span> Brand Identity</a></li>
+<li><a class="flex items-center gap-3 font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all px-3 py-2" href="#typography"><span class="material-symbols-outlined text-[18px]">text_fields</span> Typography</a></li>
+<li><a class="flex items-center gap-3 font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all px-3 py-2" href="#colors"><span class="material-symbols-outlined text-[18px]">palette</span> Color Universe</a></li>
+<li><a class="flex items-center gap-3 font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all px-3 py-2" href="#spacing"><span class="material-symbols-outlined text-[18px]">grid_view</span> Spacing &amp; Grid</a></li>
+</ul>
+</div>
+<div class="mb-10">
+<h3 class="font-label-xs text-label-xs uppercase tracking-widest text-on-surface-variant mb-4">Atomic Elements</h3>
+<ul class="space-y-2">
+<li><a class="flex items-center gap-3 font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all px-3 py-2" href="#components"><span class="material-symbols-outlined text-[18px]">extension</span> Components</a></li>
+<li><a class="flex items-center gap-3 font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all px-3 py-2" href="#cards"><span class="material-symbols-outlined text-[18px]">dashboard_customize</span> Cards &amp; Bento</a></li>
+<li><a class="flex items-center gap-3 font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all px-3 py-2" href="#code"><span class="material-symbols-outlined text-[18px]">code</span> Data &amp; Code</a></li>
+</ul>
+</div>
+<div class="mt-auto">
+<div class="p-4 bg-surface-container-high rounded-xl border border-outline-variant">
+<p class="font-label-xs text-label-xs text-on-surface-variant mb-2">VERSION</p>
+<p class="font-headline-md text-headline-md font-bold">v2.4.0-beta</p>
+<div class="mt-4 flex gap-2">
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+<span class="font-label-xs text-label-xs">Production Ready</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-72 pt-24 pb-20 px-8 md:px-12 max-w-7xl">
+<!-- Hero Section -->
+<section class="mb-20">
+<div class="flex items-center gap-2 mb-4">
+<span class="bg-secondary/10 text-secondary font-label-sm text-label-sm px-2 py-0.5 rounded">SYSTEM GUIDELINES</span>
+<span class="text-outline-variant">•</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Updated Oct 2024</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl mb-6">The visual language of <span class="text-secondary">automated intelligence.</span></h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">FlowStack AI provides a precise, information-dense environment for engineers. Our system prioritizes structural clarity over decorative elements, using a strict 8px grid and technical typography.</p>
+</section>
+<!-- Identity Section -->
+<section class="mb-24 scroll-mt-24" id="identity">
+<div class="flex items-end justify-between border-b border-outline-variant pb-4 mb-10">
+<h2 class="font-headline-lg text-headline-lg">Brand Identity</h2>
+<span class="font-label-xs text-label-xs text-on-surface-variant">01 / IDENTITY</span>
+</div>
+<div class="bento-grid">
+<div class="col-span-12 md:col-span-8 bg-surface-container-low border border-outline-variant p-8 relative overflow-hidden group">
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md mb-2">Technical Editorial Ethos</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-lg">We blend the high-velocity feel of a developer console with the typographic precision of a technical journal.</p>
+<div class="mt-12 flex gap-12">
+<div>
+<p class="font-label-xs text-label-xs text-on-surface-variant mb-4 uppercase">PRIMARY LOGOTYPE</p>
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tight">FlowStack AI</span>
+</div>
+<div>
+<p class="font-label-xs text-label-xs text-on-surface-variant mb-4 uppercase">MARK ONLY</p>
+<div class="w-12 h-12 bg-primary flex items-center justify-center">
+<span class="text-on-primary font-black text-xl">FS</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Background aesthetic element -->
+<div class="absolute right-0 top-0 w-1/2 h-full opacity-10 pointer-events-none translate-x-1/4">
+<div class="grid grid-cols-10 h-full border-l border-primary">
+<div class="border-r border-primary"></div><div class="border-r border-primary"></div><div class="border-r border-primary"></div>
+</div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-4 bg-primary text-on-primary p-8 flex flex-col justify-between overflow-hidden relative">
+
+<div class="relative z-10">
+<p class="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed mb-8">VOICE</p>
+<ul class="space-y-4">
+<li class="font-headline-md text-headline-md">Precise</li>
+<li class="font-headline-md text-headline-md opacity-60">High-Density</li>
+<li class="font-headline-md text-headline-md opacity-30">Structural</li>
+</ul>
+</div>
+<span class="relative z-10 material-symbols-outlined text-[48px]">terminal</span>
+</div>
+</div>
+</section>
+<!-- Typography Section -->
+<section class="mb-24 scroll-mt-24" id="typography">
+<div class="flex items-end justify-between border-b border-outline-variant pb-4 mb-10">
+<h2 class="font-headline-lg text-headline-lg">Typography</h2>
+<span class="font-label-xs text-label-xs text-on-surface-variant">02 / TYPE</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant divide-y divide-outline-variant">
+<div class="p-12 flex flex-col md:flex-row md:items-baseline gap-8">
+<span class="font-label-xs text-label-xs text-on-surface-variant w-32 shrink-0">DISPLAY XL</span>
+<h1 class="font-headline-xl text-headline-xl">Mastering the stack through modular logic.</h1>
+</div>
+<div class="p-12 flex flex-col md:flex-row md:items-baseline gap-8">
+<span class="font-label-xs text-label-xs text-on-surface-variant w-32 shrink-0">HEADING LG</span>
+<h2 class="font-headline-lg text-headline-lg">Scale your infrastructure with zero latency overhead.</h2>
+</div>
+<div class="p-12 flex flex-col md:flex-row md:items-baseline gap-8">
+<span class="font-label-xs text-label-xs text-on-surface-variant w-32 shrink-0">BODY MD</span>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">The quick brown fox jumps over the lazy dog. Designers use this text to visualize the rhythm and weight of the body copy within a container. It ensures legibility across various screen sizes and resolutions.</p>
+</div>
+<div class="p-12 flex flex-col md:flex-row md:items-baseline gap-8">
+<span class="font-label-xs text-label-xs text-on-surface-variant w-32 shrink-0">MONO DATA</span>
+<p class="font-body-md text-body-md code-block bg-surface-container p-4 rounded border border-outline-variant w-full">
+                        const node = stack.init({<br/>
+                          cluster: "us-east-1",<br/>
+                          scaling: "dynamic"<br/>
+                        });
+                    </p>
+</div>
+</div>
+</section>
+<!-- Color Section -->
+<section class="mb-24 scroll-mt-24" id="colors">
+<div class="flex items-end justify-between border-b border-outline-variant pb-4 mb-10">
+<h2 class="font-headline-lg text-headline-lg">Color Universe</h2>
+<span class="font-label-xs text-label-xs text-on-surface-variant">03 / PALETTE</span>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+<!-- Primary -->
+<div class="space-y-3">
+<div class="h-32 w-full bg-primary rounded border border-outline-variant"></div>
+<p class="font-label-sm text-label-sm font-bold">Primary (Solid Black)</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant uppercase">#000000</p>
+</div>
+<!-- Secondary -->
+<div class="space-y-3">
+<div class="h-32 w-full bg-secondary rounded border border-outline-variant"></div>
+<p class="font-label-sm text-label-sm font-bold">Secondary (Electric Blue)</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant uppercase">#0051D5</p>
+</div>
+<!-- Success -->
+<div class="space-y-3">
+<div class="h-32 w-full bg-[#1b5e20] rounded border border-outline-variant"></div>
+<p class="font-label-sm text-label-sm font-bold">System Success</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant uppercase">#1B5E20</p>
+</div>
+<!-- Error -->
+<div class="space-y-3">
+<div class="h-32 w-full bg-error rounded border border-outline-variant"></div>
+<p class="font-label-sm text-label-sm font-bold">System Error</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant uppercase">#BA1A1A</p>
+</div>
+<!-- Background -->
+<div class="space-y-3">
+<div class="h-32 w-full bg-background rounded border border-outline-variant"></div>
+<p class="font-label-sm text-label-sm font-bold">App Surface</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant uppercase">#F7F9FB</p>
+</div>
+</div>
+</section>
+<!-- Components Section -->
+<section class="mb-24 scroll-mt-24" id="components">
+<div class="flex items-end justify-between border-b border-outline-variant pb-4 mb-10">
+<h2 class="font-headline-lg text-headline-lg">Component Library</h2>
+<span class="font-label-xs text-label-xs text-on-surface-variant">04 / ATOMS</span>
+</div>
+<div class="space-y-12">
+<!-- Buttons -->
+<div>
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-6">Interactive Triggers</h3>
+<div class="flex flex-wrap gap-6 items-center">
+<button class="bg-primary text-on-primary px-6 py-2.5 font-label-sm text-label-sm uppercase tracking-wider active:scale-[0.98] transition-all">Primary Action</button>
+<button class="bg-secondary text-on-secondary px-6 py-2.5 font-label-sm text-label-sm uppercase tracking-wider active:scale-[0.98] transition-all shadow-sm">Secondary CTA</button>
+<button class="border border-outline px-6 py-2.5 font-label-sm text-label-sm uppercase tracking-wider hover:bg-surface-container transition-all">Ghost Neutral</button>
+<button class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">play_circle</span> Text Link
+                        </button>
+<button class="w-10 h-10 border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Inputs -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<div>
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-6">Input Fields</h3>
+<div class="space-y-6">
+<div class="space-y-2">
+<label class="font-label-xs text-label-xs uppercase">Deployment ID</label>
+<input class="w-full bg-surface-container-low border border-outline-variant px-4 py-3 text-body-md focus:border-secondary focus:ring-0 rounded-none transition-all" placeholder="e.g. fs-992-alpha" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-xs text-label-xs uppercase">Region</label>
+<select class="w-full bg-surface-container-low border border-outline-variant px-4 py-3 text-body-md focus:border-secondary focus:ring-0 rounded-none appearance-none">
+<option>North America (East)</option>
+<option>Europe (Central)</option>
+<option>Asia Pacific (Tokyo)</option>
+</select>
+</div>
+</div>
+</div>
+<div>
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-6">Status Chips</h3>
+<div class="flex flex-wrap gap-4">
+<span class="bg-surface-container-highest text-on-surface px-3 py-1 font-label-sm text-label-sm border border-outline-variant">DRAFT</span>
+<span class="bg-secondary/10 text-secondary px-3 py-1 font-label-sm text-label-sm border border-secondary/30">ACTIVE</span>
+<span class="bg-error/10 text-error px-3 py-1 font-label-sm text-label-sm border border-error/30">CRITICAL</span>
+<span class="bg-surface-container-lowest text-on-surface-variant px-3 py-1 rounded-full font-label-sm text-label-sm border border-outline-variant">Pill Tag</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Cards Section -->
+<section class="mb-24 scroll-mt-24" id="cards">
+<div class="flex items-end justify-between border-b border-outline-variant pb-4 mb-10">
+<h2 class="font-headline-lg text-headline-lg">Cards &amp; Bento Grid</h2>
+<span class="font-label-xs text-label-xs text-on-surface-variant">05 / LAYOUT</span>
+</div>
+<div class="bento-grid">
+<div class="col-span-12 lg:col-span-4 border border-outline-variant p-6 hover:shadow-sm transition-all group cursor-default">
+<div class="h-40 w-full bg-surface-container-highest mb-6 overflow-hidden">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-105 group-hover:scale-100" data-alt="A macro close-up of a high-tech computer motherboard with glowing blue circuitry and sophisticated metallic components. The lighting is crisp and cool, creating a sense of advanced engineering and digital precision. The composition is structured and architectural, aligning with a professional light-mode design system with navy and black accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbcPVCLl6PIhkB9Fug-00PHhs-GIu3w_EAO3Z-RoI3w1SO_B_f_lguR3nsMZlFLZgpy_EWzOlIAky4U-jxEh5r-VtEaILTadYq8pxsmxC-PVltaSVoCexRmZFHpQ48OoUiavpVfGNlcVupPFpF0hq1Mwi9k8nRIcawW2x9gWoOjsvOCxljLe-J44jhlA86Gj3MARHUFURC8Ks3QcqPM34JyUnTWK_futysjB4Zuhb4UJyy5MtVB5Rv5bs-aeFwNgYSA9_oWKOdMQg"/>
+</div>
+<h4 class="font-headline-md text-headline-md mb-2">Static Asset Card</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Base container for documentation articles and resource links.</p>
+<button class="font-label-sm text-label-sm text-secondary flex items-center gap-2 group-hover:translate-x-1 transition-transform">VIEW REPO <span class="material-symbols-outlined text-[16px]">arrow_forward</span></button>
+</div>
+<div class="col-span-12 lg:col-span-8 glass-panel p-8 relative">
+<div class="flex justify-between items-start mb-12">
+<div>
+<h4 class="font-headline-md text-headline-md mb-1">Overlays &amp; Glassmorphism</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">For high-level insights on complex backgrounds.</p>
+</div>
+<span class="material-symbols-outlined text-secondary text-[32px]">blur_on</span>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div class="p-6 bg-white/40 border border-white/20 rounded-lg">
+<p class="font-label-xs text-label-xs uppercase text-on-surface-variant mb-2">BLUR INTENSITY</p>
+<p class="font-headline-md text-headline-md">12px</p>
+</div>
+<div class="p-6 bg-white/40 border border-white/20 rounded-lg">
+<p class="font-label-xs text-label-xs uppercase text-on-surface-variant mb-2">SATURATION</p>
+<p class="font-headline-md text-headline-md">120%</p>
+</div>
+</div>
+<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-secondary rounded-full blur-[80px] opacity-20"></div>
+</div>
+</div>
+</section>
+<!-- Data Section -->
+<section class="mb-24 scroll-mt-24" id="code">
+<div class="flex items-end justify-between border-b border-outline-variant pb-4 mb-10">
+<h2 class="font-headline-lg text-headline-lg">Data &amp; Code</h2>
+<span class="font-label-xs text-label-xs text-on-surface-variant">06 / TECHNICAL</span>
+</div>
+<div class="space-y-8">
+<div class="overflow-x-auto">
+<table class="w-full border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-y border-outline-variant">
+<th class="text-left font-label-xs text-label-xs uppercase py-4 px-6">Endpoint</th>
+<th class="text-left font-label-xs text-label-xs uppercase py-4 px-6">Method</th>
+<th class="text-left font-label-xs text-label-xs uppercase py-4 px-6">Status</th>
+<th class="text-right font-label-xs text-label-xs uppercase py-4 px-6">Latency</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-4 px-6 font-body-md code-block">/api/v1/auth/login</td>
+<td class="py-4 px-6"><span class="bg-secondary text-white text-[10px] px-2 py-0.5 font-bold">POST</span></td>
+<td class="py-4 px-6 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-500"></span> 200 OK</td>
+<td class="py-4 px-6 text-right font-body-md text-on-surface-variant">12ms</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-4 px-6 font-body-md code-block">/api/v1/user/profile</td>
+<td class="py-4 px-6"><span class="bg-surface-container-highest text-on-surface text-[10px] px-2 py-0.5 font-bold">GET</span></td>
+<td class="py-4 px-6 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-500"></span> 200 OK</td>
+<td class="py-4 px-6 text-right font-body-md text-on-surface-variant">8ms</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-4 px-6 font-body-md code-block">/api/v1/system/reboot</td>
+<td class="py-4 px-6"><span class="bg-error text-white text-[10px] px-2 py-0.5 font-bold">PATCH</span></td>
+<td class="py-4 px-6 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-error"></span> 403 Forbidden</td>
+<td class="py-4 px-6 text-right font-body-md text-on-surface-variant">--</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Motion Principles -->
+<section class="mb-24 scroll-mt-24" id="motion">
+<div class="flex items-end justify-between border-b border-outline-variant pb-4 mb-10">
+<h2 class="font-headline-lg text-headline-lg">Motion &amp; Interactivity</h2>
+<span class="font-label-xs text-label-xs text-on-surface-variant">07 / FLOW</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-surface-container-low border border-outline-variant p-6 flex flex-col items-center justify-center text-center">
+<div class="w-16 h-1 w-full bg-outline-variant rounded-full mb-8 relative overflow-hidden">
+<div class="shimmer absolute inset-0 w-full h-full"></div>
+</div>
+<p class="font-label-sm text-label-sm font-bold mb-1">State: Processing</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">Subtle linear shimmer</p>
+</div>
+<div class="bg-surface-container-low border border-outline-variant p-6 flex flex-col items-center justify-center text-center">
+<button class="w-20 h-20 rounded-full border-2 border-dashed border-secondary flex items-center justify-center hover:rotate-180 transition-all duration-700 ease-in-out mb-4">
+<span class="material-symbols-outlined text-secondary text-[32px]">sync</span>
+</button>
+<p class="font-label-sm text-label-sm font-bold mb-1">State: Interaction</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">700ms Bezier transition</p>
+</div>
+<div class="bg-surface-container-low border border-outline-variant p-6 flex flex-col items-center justify-center text-center">
+<div class="flex gap-1 mb-8">
+<div class="w-3 h-3 bg-secondary animate-bounce"></div>
+<div class="w-3 h-3 bg-secondary animate-bounce [animation-delay:0.2s]"></div>
+<div class="w-3 h-3 bg-secondary animate-bounce [animation-delay:0.4s]"></div>
+</div>
+<p class="font-label-sm text-label-sm font-bold mb-1">State: Awaiting</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">Syncopated rhythm bounce</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-margin-desktop bg-surface-container-highest flex flex-col md:flex-row justify-between items-center border-t border-outline-variant">
+<div class="flex flex-col gap-4 mb-8 md:mb-0">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-widest text-primary">FlowStack AI</span>
+<p class="font-label-xs text-label-xs text-on-surface-variant max-w-xs">© 2024 FlowStack AI. Technical Authority in Automation. Built for engineers, by engineers.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-label-xs text-label-xs text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-xs text-label-xs text-on-surface-variant hover:text-secondary transition-colors" href="#">Terms of Service</a>
+<a class="font-label-xs text-label-xs text-on-surface-variant hover:text-secondary transition-colors" href="#">Security</a>
+<a class="font-label-xs text-label-xs text-on-surface-variant hover:text-secondary transition-colors" href="#">Status</a>
+</div>
+</footer>
+<script>
+        // Micro-interaction for sidebar navigation
+        const navLinks = document.querySelectorAll('aside a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                navLinks.forEach(l => {
+                    l.classList.remove('text-secondary', 'bg-secondary/10');
+                    l.classList.add('text-on-surface-variant');
+                });
+                link.classList.remove('text-on-surface-variant');
+                link.classList.add('text-secondary', 'bg-secondary/10');
+            });
+        });
+
+        // Command + K shortcut simulation
+        document.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                e.preventDefault();
+                document.querySelector('input[type="text"]').focus();
+            }
+        });
+    </script>
+</body></html>

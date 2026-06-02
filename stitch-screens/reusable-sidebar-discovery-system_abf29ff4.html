@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-sticky {
+            position: sticky;
+            top: 5rem;
+            height: calc(100vh - 6rem);
+            overflow-y: auto;
+        }
+        /* Custom scrollbar for sidebars */
+        .sidebar-sticky::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar-sticky::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .sidebar-sticky::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#0f172a",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-bright": "#1e293b",
+                        "outline": "#334155",
+                        "secondary-container": "#3b82f6",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-tertiary-fixed": "#25005a",
+                        "inverse-surface": "#f8fafc",
+                        "surface-container-lowest": "#020617",
+                        "tertiary-fixed": "#eaddff",
+                        "tertiary-container": "#25005a",
+                        "on-primary-container": "#94a3b8",
+                        "primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "background": "#0f172a",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#1e293b",
+                        "secondary": "#3b82f6",
+                        "surface-variant": "#334155",
+                        "surface-container-highest": "#475569",
+                        "primary-fixed": "#dae2fd",
+                        "on-tertiary-container": "#9863ff",
+                        "secondary-fixed": "#dbe1ff",
+                        "tertiary-fixed-dim": "#d2bbff",
+                        "on-surface-variant": "#94a3b8",
+                        "on-secondary-container": "#ffffff",
+                        "tertiary": "#ffffff",
+                        "surface-container-high": "#1e293b",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "inverse-primary": "#bec6e0",
+                        "surface-container-low": "#0f172a",
+                        "surface-dim": "#0f172a",
+                        "outline-variant": "#1e293b",
+                        "on-surface": "#f8fafc",
+                        "surface-tint": "#565e74",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#0f172a",
+                        "on-secondary-fixed-variant": "#3b82f6",
+                        "on-primary": "#0f172a",
+                        "error": "#ef4444",
+                        "primary-container": "#1e293b",
+                        "on-secondary-fixed": "#00174b",
+                        "on-background": "#f8fafc",
+                        "on-tertiary-fixed-variant": "#5a00c6",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#bec6e0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "margin-mobile": "16px",
+                        "base": "4px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Geist"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Geist"],
+                        "headline-xl": ["Geist"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Geist"],
+                        "headline-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-secondary/30 selection:text-secondary">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest border-b border-outline-variant">
+<div class="flex justify-between items-center px-margin-desktop h-16 w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tight">FlowStack AI</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-secondary border-b-2 border-secondary pb-1 font-label-sm text-label-sm" href="#">Claude</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-200 font-label-sm text-label-sm" href="#">Cursor</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-200 font-label-sm text-label-sm" href="#">MCP</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-200 font-label-sm text-label-sm" href="#">AI Coding</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">search</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">account_circle</span>
+<button class="bg-secondary text-white px-4 py-2 font-label-sm text-label-sm rounded hover:bg-opacity-90 transition-all">Subscribe</button>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-20 px-margin-desktop max-w-container-max mx-auto">
+<div class="mb-12">
+<h1 class="font-headline-xl text-headline-xl mb-4">Sidebar Infrastructure Design</h1>
+<p class="text-on-surface-variant font-body-lg text-body-lg max-w-3xl">Architecting high-density information discovery for technical media hubs. Explore our reusable patterns for content curation, directory navigation, and hub monetization.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- COLUMN 1: STANDARD ARTICLE SIDEBAR -->
+<div class="md:col-span-4 space-y-gutter">
+<div class="sidebar-sticky space-y-gutter pr-2">
+<h2 class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold mb-4">01 Article Context</h2>
+<!-- Author Card -->
+<div class="bg-surface-container-low border border-outline-variant p-6 rounded-lg transition-all hover:border-secondary/50">
+<div class="flex items-center gap-4 mb-4">
+<img alt="Elias Sterling" class="w-12 h-12 rounded-full object-cover border border-outline" data-alt="A professional headshot of a middle-aged man with sharp features and thoughtful expression, set against a blurred minimalist architectural background. The lighting is crisp and cool, highlighting the textures of his dark sweater. The overall aesthetic is professional, modern, and aligned with a high-end technical editorial hub." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrcEYpUdmADBeaPIMAKcLJXKGz897NpAk0E3ynH49bI6qsEl2GBeMtkVmAaCkH4xQgRQQDk2WBzgsnzrpxhr62bwOdvhRekqYETdDXjw9k6nj7ARzu7x6iOrVnW2oSQ4JQ2Ms_knFO0dqpOKKd8Z_Cknx-7O-ar-RfcWlk6bZ0RWLTdgFA2z5WOrQwlHao8WlDY9B0d8-OixwNmWAozOc2gvr78gFzgTTRUdxMLZLnZlDqqwknHS3oXG7i21_Hho9KgTfgfTb0Vzo"/>
+<div>
+<h3 class="font-headline-md text-base font-bold">Elias Sterling</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Lead Editorial Architect</p>
+</div>
+</div>
+<p class="text-label-sm text-on-surface-variant mb-4">Specializing in AI-driven dev-workflows and automated documentation pipelines at FlowStack.</p>
+<button class="w-full py-2 border border-secondary text-secondary font-label-sm text-label-sm hover:bg-secondary/10 transition-colors">Follow Updates</button>
+</div>
+<!-- Trending Tutorials -->
+<div class="bg-surface-container-low border border-outline-variant p-6 rounded-lg">
+<h4 class="font-headline-md text-base font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">trending_up</span>
+                            Trending Tutorials
+                        </h4>
+<ul class="space-y-4">
+<li class="group cursor-pointer">
+<span class="font-label-sm text-label-sm text-secondary mb-1 block">01 / CLAUDE</span>
+<h5 class="font-body-md text-body-md font-bold group-hover:text-secondary transition-colors">Mastering Artifacts: Collaborative UI Design</h5>
+</li>
+<li class="group cursor-pointer">
+<span class="font-label-sm text-label-sm text-secondary mb-1 block">02 / MCP</span>
+<h5 class="font-body-md text-body-md font-bold group-hover:text-secondary transition-colors">MCP Connector Hub Guide: Full Setup</h5>
+</li>
+<li class="group cursor-pointer">
+<span class="font-label-sm text-label-sm text-secondary mb-1 block">03 / COMPARISON</span>
+<h5 class="font-body-md text-body-md font-bold group-hover:text-secondary transition-colors">v0.dev vs Lovable: Which is Faster?</h5>
+</li>
+</ul>
+</div>
+<!-- Newsletter Signup (Sticky bottom of this col) -->
+<div class="bg-secondary-container p-6 rounded-lg text-on-secondary-container">
+<h4 class="font-headline-md text-base font-bold mb-2">Technical Digest</h4>
+<p class="text-label-sm mb-4 opacity-90">Get weekly AI coding workflows and system updates delivered to your terminal.</p>
+<div class="space-y-3">
+<input class="w-full bg-white/10 border border-white/20 rounded px-3 py-2 text-sm focus:ring-1 focus:ring-white outline-none placeholder:text-white/50" placeholder="user@domain.com" type="email"/>
+<button class="w-full bg-white text-surface py-2 font-bold font-label-sm text-label-sm rounded hover:bg-opacity-90 transition-all">Sign Up</button>
+</div>
+</div>
+</div>
+</div>
+<!-- COLUMN 2: DIRECTORY & DISCOVERY SIDEBAR -->
+<div class="md:col-span-4 space-y-gutter">
+<div class="sidebar-sticky space-y-gutter pr-2">
+<h2 class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold mb-4">02 Discovery Layer</h2>
+<!-- Popular Categories -->
+<div class="bg-surface-container-low border border-outline-variant p-6 rounded-lg">
+<h4 class="font-headline-md text-base font-bold mb-6">Popular Categories</h4>
+<div class="grid grid-cols-2 gap-3">
+<a class="flex items-center gap-2 p-2 bg-surface hover:bg-secondary/10 border border-outline-variant rounded transition-all" href="#">
+<span class="material-symbols-outlined text-secondary text-sm">smart_toy</span>
+<span class="text-label-sm">Claude</span>
+</a>
+<a class="flex items-center gap-2 p-2 bg-surface hover:bg-secondary/10 border border-outline-variant rounded transition-all" href="#">
+<span class="material-symbols-outlined text-secondary text-sm">code_blocks</span>
+<span class="text-label-sm">Cursor</span>
+</a>
+<a class="flex items-center gap-2 p-2 bg-surface hover:bg-secondary/10 border border-outline-variant rounded transition-all" href="#">
+<span class="material-symbols-outlined text-secondary text-sm">terminal</span>
+<span class="text-label-sm">MCP</span>
+</a>
+<a class="flex items-center gap-2 p-2 bg-surface hover:bg-secondary/10 border border-outline-variant rounded transition-all" href="#">
+<span class="material-symbols-outlined text-secondary text-sm">bolt</span>
+<span class="text-label-sm">AI Coding</span>
+</a>
+</div>
+</div>
+<!-- Latest Comparisons -->
+<div class="bg-surface-container-low border border-outline-variant p-6 rounded-lg">
+<h4 class="font-headline-md text-base font-bold mb-4">Head-to-Head</h4>
+<div class="space-y-4">
+<div class="flex items-center justify-between group cursor-pointer border-b border-outline-variant pb-3 last:border-0 last:pb-0">
+<div class="flex flex-col">
+<span class="text-body-md font-bold">Cursor vs Windsurf</span>
+<span class="text-label-sm text-on-surface-variant">Best AI IDE for 2024?</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transform group-hover:translate-x-1 transition-all">chevron_right</span>
+</div>
+<div class="flex items-center justify-between group cursor-pointer border-b border-outline-variant pb-3 last:border-0 last:pb-0">
+<div class="flex flex-col">
+<span class="text-body-md font-bold">Replit vs Bolt</span>
+<span class="text-label-sm text-on-surface-variant">Cloud deployment speed</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transform group-hover:translate-x-1 transition-all">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Featured Tools Widget -->
+<div class="relative overflow-hidden group rounded-lg border border-outline-variant aspect-video">
+<img alt="MCP Connectors" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A macro shot of a complex circuit board with glowing blue light trails representing data flow. The aesthetic is dark, futuristic, and high-tech, with sharp focus on the metallic components and soft bokeh on the background elements. Deep blacks and vibrant electric blues dominate the color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0pOa6-O6gs7w4iPflfYJU2VNyFzEqTy08CwMPspBdhpTV2KOVKeI8KZdiJLgv7h1YA78WRZUfZmnp3SeNcyNohsmiTS63QjfpqQOW-C9GF_fQWwxRZyFrkOPhNbL5wPt2B0M8Ngs63ZBzlt1D9SG8gWps9ZqoBvTvAbU-jeG83NIrAj7xlMGanMq2Vaj3pxo6ypsidFJu-qRMcdUdXbxcnwBUThefDnpxUJWJHr-Qj79C0j25NQfisDjw6zwcW5cHz_vDWJ-FoPY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-80"></div>
+<div class="absolute bottom-0 left-0 p-6">
+<span class="bg-secondary text-white text-[10px] px-2 py-0.5 rounded font-bold uppercase mb-2 inline-block">Featured Tool</span>
+<h4 class="text-white font-bold text-lg mb-2">MCP Connector Hub</h4>
+<a class="text-secondary text-sm font-bold flex items-center gap-1 hover:underline" href="#">Explore Directory <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+</div>
+</div>
+</div>
+</div>
+<!-- COLUMN 3: MONETIZED SIDEBAR -->
+<div class="md:col-span-4 space-y-gutter">
+<div class="sidebar-sticky space-y-gutter pr-2">
+<h2 class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold mb-4">03 Network Utility</h2>
+<!-- Sponsored Block -->
+<div class="border border-outline-variant rounded-lg overflow-hidden bg-surface-container-low">
+<div class="p-2 border-b border-outline-variant flex justify-between items-center bg-surface">
+<span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider">Sponsored Partnership</span>
+<span class="material-symbols-outlined text-xs text-on-surface-variant cursor-help">info</span>
+</div>
+<div class="p-6">
+<div class="w-full aspect-square bg-surface border border-outline-variant flex flex-col items-center justify-center text-center p-4 mb-4 rounded">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant mb-2">token</span>
+<h5 class="text-label-sm font-bold">CloudGPU v2</h5>
+<p class="text-[11px] text-on-surface-variant">Training clusters at 40% less cost.</p>
+</div>
+<button class="w-full py-2 bg-primary text-on-primary font-bold font-label-sm text-label-sm rounded hover:bg-opacity-80 transition-all">Claim Credits</button>
+</div>
+</div>
+<!-- Social Follow Widget -->
+<div class="bg-surface-container-low border border-outline-variant p-6 rounded-lg">
+<h4 class="font-headline-md text-base font-bold mb-6">Join the Collective</h4>
+<div class="space-y-3">
+<a class="flex items-center justify-between p-3 border border-outline-variant rounded hover:bg-secondary/5 transition-all group" href="#">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 flex items-center justify-center bg-surface-container rounded border border-outline-variant">
+<svg class="w-4 h-4 fill-on-surface" viewbox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+</div>
+<span class="text-label-sm font-bold">Twitter / X</span>
+</div>
+<span class="text-xs text-on-surface-variant group-hover:text-secondary">@FlowStackAI</span>
+</a>
+<a class="flex items-center justify-between p-3 border border-outline-variant rounded hover:bg-secondary/5 transition-all group" href="#">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 flex items-center justify-center bg-surface-container rounded border border-outline-variant">
+<svg class="w-4 h-4 fill-on-surface" viewbox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>
+</div>
+<span class="text-label-sm font-bold">GitHub</span>
+</div>
+<span class="text-xs text-on-surface-variant group-hover:text-secondary">Open Source</span>
+</a>
+</div>
+</div>
+<!-- Secondary Ad Slot -->
+<div class="bg-surface-container-high/30 border border-dashed border-outline rounded-lg h-32 flex flex-col items-center justify-center text-on-surface-variant p-4">
+<span class="material-symbols-outlined mb-2 opacity-50">ad_group</span>
+<span class="text-[10px] uppercase font-bold tracking-tighter opacity-50">Placement Opportunity</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-outline-variant bg-surface-container-lowest">
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-gutter px-margin-desktop py-20 w-full max-w-container-max mx-auto">
+<div class="col-span-2">
+<span class="font-headline-md text-headline-md font-black text-primary mb-4 block">FlowStack AI</span>
+<p class="text-on-surface-variant font-label-sm text-label-sm max-w-xs mb-6">Technical Media Hub. Elevating the standard of AI implementation and editorial authority.</p>
+<p class="text-on-surface-variant font-label-sm text-label-sm opacity-50">© 2024 FlowStack AI. All rights reserved.</p>
+</div>
+<div>
+<h6 class="font-bold font-label-sm text-label-sm text-primary mb-6 uppercase tracking-widest">Resources</h6>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors font-label-sm text-label-sm underline-offset-4 hover:underline" href="#">Tutorials</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors font-label-sm text-label-sm underline-offset-4 hover:underline" href="#">Workflows</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors font-label-sm text-label-sm underline-offset-4 hover:underline" href="#">API Docs</a></li>
+</ul>
+</div>
+<div>
+<h6 class="font-bold font-label-sm text-label-sm text-primary mb-6 uppercase tracking-widest">Company</h6>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors font-label-sm text-label-sm underline-offset-4 hover:underline" href="#">About</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors font-label-sm text-label-sm underline-offset-4 hover:underline" href="#">Privacy</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors font-label-sm text-label-sm underline-offset-4 hover:underline" href="#">Contact</a></li>
+</ul>
+</div>
+</div>
+</footer>
+<script>
+        // Simple intersection observer to highlight sidebars as they enter view
+        const sidebars = document.querySelectorAll('.sidebar-sticky');
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                }
+            });
+        }, observerOptions);
+
+        sidebars.forEach(sidebar => {
+            sidebar.classList.add('transition-opacity', 'duration-1000', 'opacity-90');
+            observer.observe(sidebar);
+        });
+
+        // Search shortcut demo
+        document.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                e.preventDefault();
+                alert('Search triggered (FlowStack AI Global Discovery)');
+            }
+        });
+    </script>
+</body></html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Monetization &amp; Ad System | FlowStack AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Geist Font approximation using Inter/System for the high-end technical look as per style guide -->
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        :root {
+            --font-geist: 'Inter', sans-serif;
+            --font-hanken: 'Hanken Grotesk', sans-serif;
+        }
+        .font-headline-md, .font-headline-lg, .font-headline-xl, .font-label-sm { font-family: var(--font-geist); }
+        .font-body-md, .font-body-lg { font-family: var(--font-hanken); }
+        
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        
+        /* Custom scrollbar for technical density */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e0e3e5; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #c6c6cd; }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#25005a",
+                      "on-error": "#ffffff",
+                      "on-tertiary-container": "#9863ff",
+                      "on-surface": "#191c1e",
+                      "inverse-on-surface": "#eff1f3",
+                      "surface-container-highest": "#e0e3e5",
+                      "surface-tint": "#565e74",
+                      "outline": "#76777d",
+                      "error": "#ba1a1a",
+                      "error-container": "#ffdad6",
+                      "surface": "#f7f9fb",
+                      "surface-container-low": "#f2f4f6",
+                      "on-tertiary-fixed-variant": "#5a00c6",
+                      "background": "#f7f9fb",
+                      "on-secondary-fixed": "#00174b",
+                      "surface-bright": "#f7f9fb",
+                      "on-error-container": "#93000a",
+                      "surface-variant": "#e0e3e5",
+                      "primary-fixed": "#dae2fd",
+                      "secondary-container": "#316bf3",
+                      "on-primary": "#ffffff",
+                      "primary": "#000000",
+                      "on-tertiary-fixed": "#25005a",
+                      "outline-variant": "#c6c6cd",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary": "#000000",
+                      "surface-dim": "#d8dadc",
+                      "surface-container": "#eceef0",
+                      "on-surface-variant": "#45464d",
+                      "on-primary-container": "#7c839b",
+                      "on-secondary-fixed-variant": "#003ea8",
+                      "secondary": "#0051d5",
+                      "inverse-primary": "#bec6e0",
+                      "tertiary-fixed": "#eaddff",
+                      "primary-container": "#131b2e",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed": "#dbe1ff",
+                      "on-secondary-container": "#fefcff",
+                      "on-background": "#191c1e",
+                      "inverse-surface": "#2d3133",
+                      "on-secondary": "#ffffff",
+                      "surface-container-high": "#e6e8ea",
+                      "primary-fixed-dim": "#bec6e0",
+                      "tertiary-fixed-dim": "#d2bbff",
+                      "secondary-fixed-dim": "#b4c5ff",
+                      "on-primary-fixed": "#131b2e"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "container-max": "1280px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "64px",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Inter"],
+                      "body-md": ["Hanken Grotesk"],
+                      "headline-xl": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "body-lg": ["Hanken Grotesk"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface selection:bg-secondary-fixed-dim">
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-margin-desktop h-16 bg-surface/95 backdrop-blur-md border-b border-outline-variant dark:border-on-surface-variant">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-on-primary-fixed">FlowStack AI</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-primary-fixed-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Workflows</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-primary-fixed-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Tutorials</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-primary-fixed-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Directories</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-primary-fixed-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Community</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center bg-surface-container-low px-3 py-1.5 rounded border border-outline-variant">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant mr-2">search</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant/60">Search for workflows...</span>
+<span class="ml-4 px-1.5 py-0.5 bg-surface-container-high text-[10px] rounded border border-outline-variant text-on-surface-variant">⌘K</span>
+</div>
+<button class="bg-primary text-on-primary px-4 py-1.5 rounded font-label-sm text-label-sm hover:opacity-80 active:scale-[0.98] transition-all">Sign In</button>
+</div>
+</header>
+<!-- SideNavBar (Shared Component) -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-16 bottom-0 w-64 p-4 bg-surface-container-low dark:bg-primary-container border-r border-outline-variant dark:border-on-surface-variant">
+<div class="mb-8">
+<div class="flex items-center gap-3 mb-6">
+<img alt="User Profile" class="w-10 h-10 rounded-full border border-outline-variant" data-alt="A close-up professional headshot of a person with a neutral expression, set against a blurred studio background. The lighting is soft and directional, highlighting facial features with a clean, high-end editorial look. The color palette is composed of natural skin tones and subtle grey backgrounds, fitting a modern technical media brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGoLhjXjcPTBDsxMJeAa66ilG80Xc7pl04JBoEAK7FAvP4_-qhYcCZLog44db7g5tdDBAwUGFl6idcR_XYxQyvmvTjKMUOnxjczYuyVL624-C1QpOeseXm0Qa8cTUsp6N43ePkaMeCe6_t5F3ptmdJfuMwdEFriDsfW_n81cDNbPUAwCyZDcnDEHzNes1Ajo4AVKIG3XNrsG09kiWBu3wwyVr3vSHSLN8Vy9i9SSQTiNzllLVwOb_jv5sd3Aeud2cAl_VptlQY0GA"/>
+<div>
+<h4 class="font-label-sm text-label-sm font-bold text-primary">Alex Chen</h4>
+<p class="text-[10px] text-on-surface-variant">Automation Engineer</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">code</span>
+<span class="font-label-sm text-label-sm">AI Coding</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">auto_mode</span>
+<span class="font-label-sm text-label-sm">Automation</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">business_center</span>
+<span class="font-label-sm text-label-sm">AI Business</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-sm text-label-sm">Monetization</span>
+</a>
+</nav>
+</div>
+<button class="w-full py-2 bg-primary text-on-primary rounded font-label-sm text-label-sm mb-auto">Submit Workflow</button>
+<div class="border-t border-outline-variant pt-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-sm text-label-sm">Help</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="lg:ml-64 pt-24 pb-32 px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto">
+<!-- 1. Hero Leaderboard Ad -->
+<div class="w-full mb-12">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-[10px] uppercase tracking-widest text-on-surface-variant/60">Premium Placement</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant/40">AdSense Placeholder: Leaderboard_Top</span>
+</div>
+<div class="w-full h-[150px] md:h-[250px] bg-surface-container border border-outline-variant flex items-center justify-center relative overflow-hidden group">
+<div class="absolute inset-0 opacity-10 bg-[radial-gradient(#0051d5_1px,transparent_1px)] [background-size:20px_20px]"></div>
+<div class="z-10 text-center">
+<span class="material-symbols-outlined text-on-surface-variant/20 text-5xl mb-2">branding_watermark</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant/60">High-Impact Display Ad (970x250)</p>
+</div>
+<div class="absolute bottom-2 right-2 px-2 py-0.5 bg-surface/80 backdrop-blur border border-outline-variant rounded text-[9px] uppercase text-on-surface-variant">Advertisement</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Main Content Stream (8 cols) -->
+<div class="lg:col-span-8 space-y-16">
+<!-- Content Header -->
+<section>
+<h1 class="font-headline-xl text-headline-xl mb-4">Ad Inventory &amp; System</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Visualizing the monetization framework for FlowStack AI. Placements are designed to respect the editorial integrity of long-form technical content while maximizing partner conversion.</p>
+</section>
+<!-- 2. Native Sponsored Article Card -->
+<section>
+<h3 class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mb-6 border-b border-outline-variant pb-2">Native Integration</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Real Article -->
+<article class="bg-surface-container-lowest border border-outline-variant group cursor-pointer hover:border-secondary transition-all">
+<div class="aspect-video overflow-hidden">
+<img alt="AI Workflow" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A clean, high-tech workspace featuring multiple monitors displaying complex code and artificial intelligence neural network visualizations. The room is dimly lit with cool blue and slate grey tones, creating a professional and focused atmosphere. Soft ambient light from the screens illuminates a modern mechanical keyboard and a minimalist desk setup. The aesthetic is sophisticated and technically grounded." src="https://lh3.googleusercontent.com/aida-public/AB6AXuApb7NRPYep1Oyyh8ARz6HUBXMYmuteGQWW6Mojn23v2Q8SUS-82OgVob0AAz_4e4q0qto91p9zhfsz0kKZ3qSxDOzzrVc4VohURBtZu6cdD47GUIGRvB04DztdnBWmI9AIi7eFL95yYt4Hzk1L9y5ZK68e3I7cZmgGKviKUgSfRmHDqc_3FlqUiqfZnnf8VqZoWgLmDSZjoaqowhk70MauEs6R8qf9cR4k6NJ-Ir8si0LNb6TNtTAXAoe3xhPoe31QC6X7Jn1E7ng"/>
+</div>
+<div class="p-4">
+<span class="bg-secondary/10 text-secondary text-[10px] font-bold px-2 py-0.5 rounded-full mb-3 inline-block uppercase">Workflow</span>
+<h4 class="font-headline-md text-headline-md mb-2 group-hover:text-secondary transition-colors">Optimizing LLM Inference on Edge Devices</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">A technical deep-dive into quantization techniques and local deployment for latency-critical applications.</p>
+</div>
+</article>
+<!-- Sponsored Article -->
+<article class="bg-surface-container-lowest border-2 border-secondary/20 group cursor-pointer relative">
+<div class="absolute top-3 left-3 z-20">
+<span class="bg-primary text-on-primary text-[10px] font-bold px-2 py-0.5 rounded shadow-sm flex items-center gap-1 uppercase">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                                        Partner
+                                    </span>
+</div>
+<div class="aspect-video overflow-hidden bg-surface-container">
+<img alt="Sponsored" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" data-alt="An abstract digital representation of high-speed cloud computing servers in a futuristic data center. Dynamic light trails in shades of electric blue and violet flow through organized rows of server racks. The lighting is cinematic, with high contrast between deep shadows and glowing technical elements. The style is ultra-modern and represents high-performance enterprise technology." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_dXnHMXAyAdr6IG2x6YLGJ_ZlS8TFLFZJSritQ1Du4GViyjMLsdbrHWgiWrjZZh-UMr90-c-qbDVgRnMDNAP0Nlb15RgreODx7TUSBkn3iQqzBD8VSPcdoDrhahb4PLX1ZxCpXIZSjGJaIVK0HFqXEkUuk3_cemekXextQ8dcjV-fBko7uBOSaGhc9MecwAZMy2E_IJa4lBTrpTyax9_DYN789mitl8C3KfLUd16QYB7R9lYCSK2Zg6EJEAMMZD0UhgXCBzqXlO8"/>
+</div>
+<div class="p-4 bg-secondary/5">
+<span class="text-on-surface-variant text-[10px] font-bold mb-3 inline-block uppercase tracking-tight">Promoted by ComputeStack</span>
+<h4 class="font-headline-md text-headline-md mb-2 group-hover:text-secondary transition-colors">Scale your AI deployments with 0ms latency</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Learn how ComputeStack's new global GPU mesh handles 100k+ concurrent requests without breaking a sweat.</p>
+<div class="mt-4 flex items-center justify-between">
+<span class="font-label-sm text-[10px] text-on-surface-variant/40 italic">AdSense Placeholder: Native_Card_1</span>
+<span class="material-symbols-outlined text-secondary">arrow_forward</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- 3. In-Article Ad Blocks -->
+<section class="border-y border-outline-variant py-16">
+<div class="max-w-xl mx-auto space-y-6">
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+                                Technical documentation often requires long stretches of text. Our monetization strategy embeds responsive ad units directly into the narrative flow, utilizing the same vertical rhythm as our core typography. This prevents "ad blindness" by making the units feel like a natural pause in the content.
+                            </p>
+<!-- Middle Ad Unit -->
+<div class="my-10 bg-surface-container-low border border-outline-variant p-1 flex flex-col items-center">
+<div class="w-full h-[250px] bg-white border border-outline-variant/30 flex flex-col items-center justify-center relative">
+<div class="text-center opacity-30 px-8">
+<span class="material-symbols-outlined text-4xl mb-2">aspect_ratio</span>
+<p class="font-label-sm text-label-sm uppercase">AdSense Placeholder: Mid_Article_300x250</p>
+<p class="text-[10px] mt-1">Responsive Display Unit - Fills available container width</p>
+</div>
+<div class="absolute top-1 left-1 px-1.5 py-0.5 text-[8px] border border-outline-variant text-on-surface-variant/40 uppercase">Ad</div>
+</div>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+                                By ensuring that ads do not exceed the width of the text column, we maintain the "technical manual" aesthetic that our users trust. Overlays and disruptive pop-ups are strictly prohibited to ensure maximum technical focus.
+                            </p>
+</div>
+</section>
+<!-- 4. Affiliate Product Widget -->
+<section class="bg-primary-container p-8 rounded-xl border border-outline-variant text-on-primary-fixed">
+<div class="flex flex-col md:flex-row gap-8 items-center">
+<div class="w-32 h-32 bg-white rounded-lg flex-shrink-0 flex items-center justify-center p-4 border border-outline-variant/20">
+<img alt="Product" class="max-w-full max-h-full object-contain" data-alt="A professional product shot of a high-end, minimalist mechanical keyboard with a slate grey aluminum frame and clean white keycaps. The lighting is soft and even, highlighting the premium texture and precision engineering of the device. Set against a pure white background, the image conveys a sense of high-performance utility and clean modern design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkvyla1T37Q3mlahk5WnhCB2sZjUBTWBx18f08zQNZzr2VkdnFItVdZ4XdnkzggKu9IxYPRS4l7IlCOHDDC6Efyt9c6oRkr-MjUgqHcEhmbhfKmFw_C69hQXOZ608Vz965lAMm7EyyhHCKHMfdOg9rQXZ58tGzjoMDNs68DzwnVjDGVymOL8c_SqUQw_5XRqJy7vqMfWEVsT6mhkAX4aC0_D4fPjA-b2yuducVPC8FlNVexPxNFNvxEW52vZMRfy168whwAlceeQE"/>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-tertiary-container text-on-tertiary-container text-[10px] font-bold px-2 py-0.5 rounded uppercase">Recommended Tool</span>
+<div class="flex text-secondary-fixed">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">FlowMaster Pro 2.0</h3>
+<p class="font-body-md text-body-md text-on-primary-fixed-variant mb-4">The essential IDE extension for FlowStack developers. Includes auto-completion for 50+ AI frameworks and real-time cost estimation for LLM calls.</p>
+<div class="flex items-center gap-4">
+<button class="bg-secondary text-on-secondary px-6 py-2 rounded font-bold hover:opacity-90 transition-opacity">Get 20% Off Now</button>
+<span class="font-label-sm text-label-sm text-on-primary-fixed-variant">Affiliate Link: aff_flowpro_01</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- 5. Sidebar Ad Widgets (4 cols) -->
+<aside class="lg:col-span-4 space-y-8 sticky top-24">
+<!-- Search Widget (Utility) -->
+<div class="bg-surface-container-high p-6 border border-outline-variant">
+<h4 class="font-label-sm text-label-sm font-bold mb-4 uppercase text-on-surface-variant">Find Solutions</h4>
+<div class="relative">
+<input class="w-full bg-surface border border-outline-variant px-4 py-2 text-sm focus:border-secondary focus:ring-0" placeholder="Search API docs..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant/40">search</span>
+</div>
+</div>
+<!-- Skyscraper Ad -->
+<div class="space-y-2">
+<div class="flex justify-between items-center px-1">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant/40">Advertisement</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant/30">AdSense: Sidebar_Skyscraper</span>
+</div>
+<div class="w-full aspect-[300/600] bg-surface-container border border-outline-variant flex flex-col items-center justify-center p-8 group relative overflow-hidden">
+<div class="absolute inset-0 opacity-5 bg-[linear-gradient(45deg,#000_25%,transparent_25%,transparent_50%,#000_50%,#000_75%,transparent_75%,transparent)] [background-size:20px_20px]"></div>
+<span class="material-symbols-outlined text-5xl text-on-surface-variant/20 mb-4">ads_click</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant/40 text-center">Premium Vertical Placement (300x600)</p>
+<div class="mt-8 px-4 py-2 border border-on-surface-variant/20 text-on-surface-variant/40 font-label-sm text-[10px] uppercase">Partner Display</div>
+</div>
+</div>
+<!-- Sponsored Link List -->
+<div class="bg-surface-container-low border border-outline-variant p-6">
+<h4 class="font-label-sm text-label-sm font-bold mb-4 uppercase text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+                            Sponsored Links
+                        </h4>
+<ul class="space-y-4">
+<li>
+<a class="block group" href="#">
+<p class="font-label-sm text-label-sm text-secondary group-hover:underline">VectorDB: The fastest way to store embeddings</p>
+<p class="text-[11px] text-on-surface-variant mt-1">Start your free 14-day trial today.</p>
+</a>
+</li>
+<li class="border-t border-outline-variant/30 pt-4">
+<a class="block group" href="#">
+<p class="font-label-sm text-label-sm text-secondary group-hover:underline">Join the AI Engineering Summit 2024</p>
+<p class="text-[11px] text-on-surface-variant mt-1">Early bird tickets available until Friday.</p>
+</a>
+</li>
+<li class="border-t border-outline-variant/30 pt-4">
+<a class="block group" href="#">
+<p class="font-label-sm text-label-sm text-secondary group-hover:underline">Mastering Prompt Engineering: New Course</p>
+<p class="text-[11px] text-on-surface-variant mt-1">By Google &amp; OpenAI veterans.</p>
+</a>
+</li>
+</ul>
+</div>
+</aside>
+</div>
+<!-- 6. Newsletter Sponsorship Block -->
+<section class="mt-24 bg-surface-container-highest p-12 text-center border border-outline-variant">
+<div class="max-w-2xl mx-auto">
+<h2 class="font-headline-lg text-headline-lg mb-4">The Stack Dispatch</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">Join 45k+ AI engineers getting weekly workflow teardowns and technical news.</p>
+<form class="flex flex-col md:flex-row gap-2 mb-10">
+<input class="flex-grow bg-white border border-outline-variant px-4 py-3 focus:border-secondary focus:ring-0" placeholder="work-email@company.com" type="email"/>
+<button class="bg-primary text-on-primary px-8 py-3 font-bold">Subscribe</button>
+</form>
+<!-- Sponsorship Integration -->
+<div class="flex flex-col items-center gap-3 pt-8 border-t border-outline-variant/50">
+<span class="font-label-sm text-[10px] text-on-surface-variant/60 uppercase tracking-widest">Brought to you by</span>
+<div class="flex items-center gap-6 opacity-60 grayscale hover:grayscale-0 transition-all cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-3xl">token</span>
+<span class="font-headline-md text-headline-md tracking-tighter">ChainLinker</span>
+</div>
+<div class="w-px h-6 bg-outline-variant"></div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-3xl">hub</span>
+<span class="font-headline-md text-headline-md tracking-tighter">ModelHub</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- 7. Mobile Sticky Footer Ad (Visible only on mobile) -->
+<div class="md:hidden fixed bottom-0 left-0 w-full z-[100] bg-white border-t border-outline-variant shadow-[0_-4px_12px_rgba(0,0,0,0.05)] h-[60px] flex items-center justify-between px-4 animate-in slide-in-from-bottom duration-500">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface-container-high rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant/40">image</span>
+</div>
+<div>
+<p class="text-[11px] font-bold leading-tight">Master AI Automation</p>
+<p class="text-[9px] text-on-surface-variant">Join the waitlist for v2.0</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="bg-secondary text-on-secondary px-3 py-1.5 rounded text-[11px] font-bold">Learn More</button>
+<button class="p-1 text-on-surface-variant/40 hover:text-on-surface" onclick="this.closest('.md\\:hidden').remove()">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="absolute -top-4 left-2 px-1.5 py-0.5 bg-white/90 border border-outline-variant rounded text-[7px] uppercase tracking-tighter text-on-surface-variant">Mobile Anchor 320x50</div>
+</div>
+<!-- Footer (Shared Component) -->
+<footer class="w-full py-12 px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter bg-surface-container-highest dark:bg-primary-container border-t border-outline-variant dark:border-on-surface-variant">
+<div class="md:col-span-2">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-on-primary-fixed mb-4 block">FlowStack AI</span>
+<p class="text-on-surface-variant dark:text-on-primary-fixed-variant font-body-md text-body-md max-w-sm mb-6">Editorial authority meets technical automation. Leading the conversation on AI workflows and deployment strategies.</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant/60">© 2024 FlowStack AI. All rights reserved.</p>
+</div>
+<div>
+<h5 class="font-label-sm text-label-sm font-bold text-primary mb-4 uppercase">Company</h5>
+<ul class="space-y-3">
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">About</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Careers</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Privacy Policy</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-sm text-label-sm font-bold text-primary mb-4 uppercase">Advertise</h5>
+<ul class="space-y-3">
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Media Kit</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Ad Specs</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Partner Program</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Contact Sales</a></li>
+</ul>
+</div>
+</footer>
+<!-- AdSense Helper Micro-Interaction -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Log detected ad placements for developer visibility (simulation)
+            const placeholders = document.querySelectorAll('[class*="text-on-surface-variant/"]');
+            placeholders.forEach(ph => {
+                if(ph.textContent.includes('AdSense Placeholder')) {
+                    ph.classList.add('cursor-help');
+                    ph.title = "This is a designated advertising hook for the production ad server.";
+                }
+            });
+
+            // Smooth scroll for anchors
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body></html>
